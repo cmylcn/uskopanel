@@ -42,16 +42,24 @@ const prev = loadPrev();
 try {
   const res = await fetch(SOURCE_URL, {
     headers: {
-      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
       "accept-language": "tr-TR,tr;q=0.9,en;q=0.8"
     }
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const html = await res.text();
-  const items = parseRows(html);
 
+  const html = await res.text();
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const title = titleMatch ? cleanText(titleMatch[1]) : "(title yok)";
+  const hasCf = /cf-browser-verification|challenge-platform|__cf_chl|cloudflare/i.test(html);
+  const nextDataMatch = html.match(/<script[^>]*id=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);
+
+  console.log(`HTTP=${res.status} len=${html.length} title="${title}" cf=${hasCf} nextData=${Boolean(nextDataMatch)}`);
+
+  const items = parseRows(html);
   if (!items.length) {
     console.warn("Bos veri geldi, eski gb-prices.json korundu.");
+    console.warn("Snippet:", cleanText(html).slice(0, 350));
     process.exit(0);
   }
 
