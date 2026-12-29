@@ -253,6 +253,7 @@
     ];
     const $ = id => document.getElementById(id);
     const state = { active: JSON.parse(localStorage.getItem('usko_alarms_neon') || '{}'), fired: {} };
+    let burstTimers = [];
 
     // Presets
     [400, 800, 1200, 1600, 2000, 2400, 3200].forEach(kc => {
@@ -326,7 +327,17 @@
       });
       setTimeout(() => ctx.close(), 1500);
     }
-    $('testSoundBtn').onclick = () => playAlarmSound();
+
+    function playAlarmBurst(seconds = 3, type = $('soundSelect').value) {
+      burstTimers.forEach(clearTimeout);
+      burstTimers = [];
+      playAlarmSound(type);
+      for (let i = 1; i < seconds; i++) {
+        burstTimers.push(setTimeout(() => playAlarmSound(type), i * 1000));
+      }
+    }
+
+    $('testSoundBtn').onclick = () => playAlarmBurst(3);
     $('permBtn').onclick = async () => {
       if (!('Notification' in window)) return;
       const r = await Notification.requestPermission();
@@ -397,7 +408,7 @@
         const key = `${ev.id}_${t}`, trig = lead * 60, stamp = `${new Date().toDateString()}_${key}_${lead}`;
         if (state.active[key] && diff <= trig && diff > trig - 3 && !state.fired[stamp]) {
           state.fired[stamp] = true;
-          playAlarmSound();
+          playAlarmBurst(3);
           if ('Notification' in window && Notification.permission === 'granted') {
             new Notification(`${ev.name} (${t})`, { body: `${lead} dakika sonra başlıyor!` });
           }
