@@ -43,6 +43,16 @@
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.25); border-radius: 999px; }
+
+    @media (min-width: 1280px) {
+      .left-equal-panel { font-size: 1.04rem; }
+      .left-equal-panel table { font-size: 0.9rem; }
+      .left-equal-panel th,
+      .left-equal-panel td {
+        padding-top: 0.55rem;
+        padding-bottom: 0.55rem;
+      }
+    }
   </style>
 </head>
 <body class="flex flex-col xl:min-h-dvh">
@@ -74,8 +84,8 @@
     </div>
   </header>
 
-  <main class="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 gap-3 p-3 xl:grid-cols-12">
-    <section class="flex flex-col gap-3 xl:col-span-7">
+  <main class="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 gap-3 p-3 xl:grid-cols-2">
+    <section class="left-equal-panel flex min-w-0 flex-col gap-3">
       <div class="glass rounded-2xl p-3.5">
         <div class="mb-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -127,7 +137,7 @@
           </div>
         </div>
 
-        <div class="max-h-52 overflow-x-auto overflow-y-auto rounded-xl border border-white/10 bg-slate-950/40">
+        <div class="max-h-56 overflow-x-auto overflow-y-auto rounded-xl border border-white/10 bg-slate-950/40">
           <table class="w-full border-collapse text-xs">
             <thead class="sticky top-0 bg-slate-950/95">
               <tr class="border-b border-white/15 text-left uppercase text-slate-400">
@@ -188,7 +198,7 @@
       </div>
     </section>
 
-    <aside class="flex flex-col gap-3 xl:col-span-5">
+    <aside class="flex min-w-0 flex-col gap-3">
       <div class="glass shrink-0 rounded-2xl p-3.5">
         <div class="mb-2 flex items-center justify-between">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Pazar Kesinti</h2>
@@ -625,49 +635,49 @@
         bestSellEl.textContent = bestSell?.sell != null ? `${Number(bestSell.sell).toFixed(2)} TL` : '-';
         bestSellSiteEl.textContent = bestSell?.label || bestSell?.site || '-';
 
-       const SITE_URLS = {
-  sonteklif: 'https://www.sonteklif.com',
-  bynogame: 'https://www.bynogame.com',
-  kopazar: 'https://www.kopazar.com',
-  klasgame: 'https://www.klasgame.com',
-  gamesatis: 'https://www.gamesatis.com',
-  kabasakal: 'https://www.kabasakalonline.com',
-  oyunfor: 'https://www.oyunfor.com'
-};
+        const SITE_URLS = {
+          sonteklif: 'https://www.sonteklif.com',
+          bynogame: 'https://www.bynogame.com',
+          kopazar: 'https://www.kopazar.com',
+          klasgame: 'https://www.klasgame.com',
+          gamesatis: 'https://www.gamesatis.com',
+          kabasakal: 'https://www.kabasakalonline.com',
+          oyunfor: 'https://www.oyunfor.com'
+        };
 
-const getSiteUrl = offer => {
-  if (typeof offer?.url === 'string' && /^https?:\/\//i.test(offer.url)) return offer.url;
-  const key = String(offer?.label || offer?.site || '')
-  .toLowerCase()
-  .replace(/ı/g, 'i')
-  .replace(/ğ/g, 'g')
-  .replace(/ü/g, 'u')
-  .replace(/ş/g, 's')
-  .replace(/ö/g, 'o')
-  .replace(/ç/g, 'c')
-  .normalize('NFD')
-  .replace(/[\u0300-\u036f]/g, '')
-  .replace(/[^a-z0-9]/g, '');
-  if (SITE_URLS[key]) return SITE_URLS[key];
-  const found = Object.keys(SITE_URLS).find(k => key.includes(k));
-  return found ? SITE_URLS[found] : null;
-};
+        const getSiteUrl = offer => {
+          if (typeof offer?.url === 'string' && /^https?:\/\//i.test(offer.url)) return offer.url;
+          const key = String(offer?.label || offer?.site || '')
+            .toLowerCase()
+            .replace(/ı/g, 'i')
+            .replace(/ğ/g, 'g')
+            .replace(/ü/g, 'u')
+            .replace(/ş/g, 's')
+            .replace(/ö/g, 'o')
+            .replace(/ç/g, 'c')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9]/g, '');
+          if (SITE_URLS[key]) return SITE_URLS[key];
+          const found = Object.keys(SITE_URLS).find(k => key.includes(k));
+          return found ? SITE_URLS[found] : null;
+        };
 
-tbody.innerHTML = offers.map(o => {
-  const name = o.label || o.site || '-';
-  const href = getSiteUrl(o);
-  const siteCell = href
-    ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 underline-offset-2 transition hover:text-amber-300 hover:decoration-amber-300">${name}</a>`
-    : name;
+        tbody.innerHTML = offers.map(o => {
+          const name = o.label || o.site || '-';
+          const href = getSiteUrl(o);
+          const siteCell = href
+            ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 underline-offset-2 transition hover:text-amber-300 hover:decoration-amber-300">${name}</a>`
+            : name;
 
-  return `
-    <tr>
-      <td class="px-3 py-1.5 font-semibold text-white">${siteCell}</td>
-      <td class="mono px-3 py-1.5 text-emerald-300">${o.buy ?? '-'}</td>
-      <td class="mono px-3 py-1.5 text-amber-300">${o.sell ?? '-'}</td>
-    </tr>
-  `;
-}).join('');
+          return `
+            <tr>
+              <td class="px-3 py-1.5 font-semibold text-white">${siteCell}</td>
+              <td class="mono px-3 py-1.5 text-emerald-300">${o.buy ?? '-'}</td>
+              <td class="mono px-3 py-1.5 text-amber-300">${o.sell ?? '-'}</td>
+            </tr>
+          `;
+        }).join('');
 
         // GB hesaplayıcısını sitenin alış fiyatından (bestBuy.buy) güncelle
         const siteBuyPrice = Number(bestSell?.sell ?? bestBuy?.buy ?? s.gb_tl ?? 0);
@@ -712,3 +722,4 @@ tbody.innerHTML = offers.map(o => {
   </script>
 </body>
 </html>
+```[cite: 8]
