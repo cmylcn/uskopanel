@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>USKOPANEL — Neon KO Suite</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fde047'/%3E%3Cstop offset='50%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%2305070e'%3EUP%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
@@ -215,7 +217,7 @@
     </aside>
   </main>
 
-  <!-- Auth Modal (Register + Login with SHA-256) -->
+  <!-- Auth Modal (Supabase Auth) -->
   <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-md">
     <div class="glass w-full max-w-sm rounded-2xl p-5">
       <div class="mb-3 flex items-center justify-between">
@@ -227,13 +229,14 @@
       </div>
       <form id="authForm" class="space-y-2.5">
         <label class="block rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 focus-within:border-amber-400">
-          <span class="block text-[10px] font-bold uppercase text-slate-400">Kullanıcı Adı</span>
-          <input id="authUser" type="text" required placeholder="Trickster" class="mt-0.5 w-full bg-transparent text-sm text-white outline-none" />
+          <span class="block text-[10px] font-bold uppercase text-slate-400">E-posta veya Kullanıcı Adı</span>
+          <input id="authUser" type="text" required placeholder="oyuncu@mail.com veya Trickster" class="mt-0.5 w-full bg-transparent text-sm text-white outline-none" />
         </label>
         <label class="block rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 focus-within:border-cyan-400">
           <span class="block text-[10px] font-bold uppercase text-slate-400">Şifre</span>
           <input id="authPass" type="password" required placeholder="en az 6 karakter" class="mt-0.5 w-full bg-transparent text-sm text-white outline-none" />
         </label>
+        <p id="authMsg" class="hidden text-xs font-semibold text-emerald-300"></p>
         <p id="authErr" class="hidden text-xs font-semibold text-rose-400"></p>
         <button id="authSubmitBtn" type="submit" class="w-full rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 py-2.5 text-xs font-black text-slate-950 hover:brightness-110">
           Giriş Yap
@@ -243,6 +246,13 @@
   </div>
 
   <script>
+    // === SUPABASE AYARLARI ===
+    const SUPABASE_URL = 'https://YOUR_PROJECT_REF.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const hasSupabaseConfig =
+      !SUPABASE_URL.includes('YOUR_PROJECT_REF') && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
+    const sb = hasSupabaseConfig ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
     const EVENTS = [
       { id: 'jr', name: 'Juraid Mountain', tag: 'JR', times: ['07:40', '22:40'] },
       { id: 'bdw', name: 'Border Defense War', tag: 'BDW', times: ['02:00', '13:00', '19:00'] },
@@ -252,7 +262,7 @@
       { id: 'bf', name: 'Bifrost', tag: 'BF', times: ['02:00', '21:00'] }
     ];
     const $ = id => document.getElementById(id);
-    const state = { active: JSON.parse(localStorage.getItem('usko_alarms_neon') || '{}'), fired: {} };
+    const state = { active: JSON.parse(localStorage.getItem('usko_alarms_neon') || '{}'), fired: {}, user: null };
     let burstTimers = [];
 
     // Presets
@@ -419,58 +429,119 @@
     $('enableAllBtn').onclick = () => { EVENTS.forEach(e => e.times.forEach(t => state.active[`${e.id}_${t}`] = true)); localStorage.setItem('usko_alarms_neon', JSON.stringify(state.active)); renderEvents(); tick(); };
     $('disableAllBtn').onclick = () => { state.active = {}; localStorage.setItem('usko_alarms_neon', '{}'); renderEvents(); tick(); };
 
-    // Auth (SHA-256 local account store)
-    const USERS_KEY = 'usko_users_v1', SESSION_KEY = 'usko_session_v1';
+    // Supabase Auth
     let authMode = 'login';
-    const sha256 = async txt => {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
-      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    const normalizeEmail = input => {
+      const v = input.trim().toLowerCase();
+      return v.includes('@') ? v : `${v.replace(/[^a-z0-9._-]/g, '')}@uskopanel.local`;
+    };
+    const clearAuthMessages = () => {
+      $('authErr').classList.add('hidden');
+      $('authMsg').classList.add('hidden');
     };
     const setTab = mode => {
       authMode = mode;
       $('tabLogin').className = mode === 'login' ? 'rounded-lg bg-amber-400 px-3 py-1 text-xs font-extrabold text-slate-950' : 'rounded-lg px-3 py-1 text-xs font-bold text-slate-300';
       $('tabRegister').className = mode === 'register' ? 'rounded-lg bg-cyan-400 px-3 py-1 text-xs font-extrabold text-slate-950' : 'rounded-lg px-3 py-1 text-xs font-bold text-slate-300';
       $('authSubmitBtn').textContent = mode === 'login' ? 'Giriş Yap' : 'Hesap Oluştur';
-      $('authErr').classList.add('hidden');
+      clearAuthMessages();
     };
     const renderAuth = () => {
-      const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-      $('loginBtn').textContent = s?.user ? `${s.user} · Çıkış` : 'Giriş / Kayıt';
-      $('loginBtn').className = s?.user
+      const label = state.user?.user_metadata?.username || state.user?.email?.split('@')[0];
+      $('loginBtn').textContent = label ? `${label} · Çıkış` : 'Giriş / Kayıt';
+      $('loginBtn').className = label
         ? 'rounded-xl border border-emerald-400/50 bg-emerald-500/20 px-3.5 py-1.5 text-xs font-extrabold text-emerald-200'
         : 'rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-3.5 py-1.5 text-xs font-extrabold text-slate-950 transition hover:brightness-110';
     };
+    const closeModal = () => { $('authModal').classList.add('hidden'); $('authModal').classList.remove('flex'); };
+
     $('tabLogin').onclick = () => setTab('login');
     $('tabRegister').onclick = () => setTab('register');
-    $('loginBtn').onclick = () => {
-      if (localStorage.getItem(SESSION_KEY)) { localStorage.removeItem(SESSION_KEY); renderAuth(); return; }
+    $('loginBtn').onclick = async () => {
+      if (state.user && sb) {
+        await sb.auth.signOut();
+        state.user = null;
+        renderAuth();
+        return;
+      }
       setTab('login');
-      $('authModal').classList.remove('hidden'); $('authModal').classList.add('flex');
+      if (!hasSupabaseConfig) {
+        $('authErr').textContent = 'Önce SUPABASE_URL ve SUPABASE_ANON_KEY gir.';
+        $('authErr').classList.remove('hidden');
+      }
+      $('authModal').classList.remove('hidden');
+      $('authModal').classList.add('flex');
       $('authUser').focus();
     };
-    const closeModal = () => { $('authModal').classList.add('hidden'); $('authModal').classList.remove('flex'); };
     $('closeAuthBtn').onclick = closeModal;
     $('authModal').onclick = e => { if (e.target === $('authModal')) closeModal(); };
+
     $('authForm').onsubmit = async e => {
       e.preventDefault();
-      const user = $('authUser').value.trim().toLowerCase();
-      const pass = $('authPass').value;
-      const err = $('authErr');
-      if (user.length < 3 || pass.length < 6) { err.textContent = 'Kullanıcı adı ≥3, şifre ≥6 karakter olmalı.'; err.classList.remove('hidden'); return; }
-      const users = JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
-      const hash = await sha256(`${user}:${pass}`);
-      if (authMode === 'register') {
-        if (users[user]) { err.textContent = 'Bu kullanıcı adı zaten kayıtlı.'; err.classList.remove('hidden'); return; }
-        users[user] = hash;
-        localStorage.setItem(USERS_KEY, JSON.stringify(users));
-      } else if (!users[user] || users[user] !== hash) {
-        err.textContent = 'Kullanıcı adı veya şifre hatalı (önce Kayıt Ol).'; err.classList.remove('hidden'); return;
+      clearAuthMessages();
+      if (!hasSupabaseConfig || !sb) {
+        $('authErr').textContent = 'Supabase bilgileri eksik.';
+        $('authErr').classList.remove('hidden');
+        return;
       }
-      localStorage.setItem(SESSION_KEY, JSON.stringify({ user: $('authUser').value.trim() }));
-      renderAuth(); $('authForm').reset(); closeModal();
+      const raw = $('authUser').value.trim();
+      const email = normalizeEmail(raw);
+      const password = $('authPass').value;
+      if (raw.length < 3 || password.length < 6) {
+        $('authErr').textContent = 'En az 3 karakter kullanıcı/mail ve 6 karakter şifre gir.';
+        $('authErr').classList.remove('hidden');
+        return;
+      }
+      const btn = $('authSubmitBtn');
+      btn.disabled = true;
+      try {
+        if (authMode === 'register') {
+          const { data, error } = await sb.auth.signUp({
+            email,
+            password,
+            options: { data: { username: raw.split('@')[0] } }
+          });
+          if (error) throw error;
+          if (data.session) {
+            state.user = data.session.user;
+            renderAuth();
+            $('authForm').reset();
+            closeModal();
+          } else {
+            $('authMsg').textContent = 'Kayıt alındı; e-posta onayı açıksa gelen kutunu kontrol et.';
+            $('authMsg').classList.remove('hidden');
+          }
+        } else {
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          state.user = data.user;
+          renderAuth();
+          $('authForm').reset();
+          closeModal();
+        }
+      } catch (err) {
+        $('authErr').textContent = err.message || 'İşlem başarısız.';
+        $('authErr').classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
     };
 
-    recalc(); renderEvents(); renderAuth(); tick(); setInterval(tick, 1000);
+    async function initAuth() {
+      if (!hasSupabaseConfig || !sb) {
+        renderAuth();
+        return;
+      }
+      const { data } = await sb.auth.getSession();
+      state.user = data.session?.user || null;
+      renderAuth();
+      sb.auth.onAuthStateChange((_event, session) => {
+        state.user = session?.user || null;
+        renderAuth();
+      });
+    }
+
+    recalc(); renderEvents(); initAuth(); tick(); setInterval(tick, 1000);
   </script>
 </body>
 </html>
