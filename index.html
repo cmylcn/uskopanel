@@ -204,6 +204,7 @@ input[type="number"]{-moz-appearance:textfield}
         </select>
         <button type="button" class="mini-btn" onclick="testAlarm()">Ses Testi</button>
         <button type="button" class="mini-btn danger" onclick="requestNotif()">Bildirim İzni</button>
+        <input id="alarmVol" type="range" min="0" max="1" step="0.05" value="0.7" title="Alarm Sesi" style="width:72px;accent-color:#f5b041;cursor:pointer">
       </div>
       <div class="alarm-banner" id="alarmBanner">
         <span id="alarmBannerText">ALARM!</span>
@@ -408,7 +409,7 @@ function tone(freq, duration, type, delay, peak) {
   osc.type = type || "triangle";
   osc.frequency.setValueAtTime(freq, start);
   gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(peak || 0.18, start + 0.02);
+  gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, (peak || 0.18) * getAlarmVol()), start + 0.02);
   gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
   osc.connect(gain);
   gain.connect(audioCtx.destination);
@@ -466,7 +467,22 @@ function requestNotif() {
     Notification.requestPermission();
   }
 }
+function getAlarmVol() {
+  var el = document.getElementById("alarmVol");
+  var v = el ? parseFloat(el.value) : parseFloat(localStorage.getItem("ko_alarm_vol"));
+  if (isNaN(v)) v = 0.7;
+  return Math.max(0, Math.min(1, v));
+}
 
+(function initAlarmVol() {
+  var volEl = document.getElementById("alarmVol");
+  if (!volEl) return;
+  var saved = parseFloat(localStorage.getItem("ko_alarm_vol"));
+  if (!isNaN(saved)) volEl.value = String(saved);
+  volEl.addEventListener("input", function () {
+    localStorage.setItem("ko_alarm_vol", volEl.value);
+  });
+})();
 function updateClocks() {
   var t = getTurkeyNow();
   document.getElementById("tsiClock").textContent = "TSİ " + String(t.h).padStart(2, "0") + ":" + String(t.m).padStart(2, "0") + ":" + String(t.s).padStart(2, "0");
