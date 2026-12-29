@@ -688,6 +688,46 @@
     meta.textContent = "Fiyatlar yüklenemedi: " + e.message;
   }
 })();
+    async function syncPanelPrices() {
+  const readNum = (obj, keys) => {
+    for (const k of keys) {
+      const v = Number(obj?.[k]);
+      if (Number.isFinite(v) && v > 0) return v;
+    }
+    return null;
+  };
+
+  try {
+    const res = await fetch('/prices.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+
+    const kcTl = readNum(data, ['kc_tl', 'kcPrice', 'kc', 'cash_tl']);
+    const gbTl = readNum(data, ['gb_tl', 'gbPrice', 'gb', 'goldbar_tl']);
+    const mTl = gbTl ? gbTl / 100 : readNum(data, ['m_tl', 'mPrice', 'coins_m_tl']);
+
+    if (kcTl) window.USKOPANEL_KC_TL = kcTl;
+    if (mTl) window.USKOPANEL_M_TL = mTl;
+
+    const kcEl = document.querySelector('[data-price="kc-tl"]');
+    const mEl = document.querySelector('[data-price="m-tl"]');
+    const updEl = document.querySelector('[data-price="updated-at"]');
+
+    if (kcEl && kcTl) kcEl.textContent = kcTl.toFixed(4);
+    if (mEl && mTl) mEl.textContent = mTl.toFixed(2);
+    if (updEl && data.updated_at) updEl.textContent = data.updated_at;
+
+    if (typeof window.recalc === 'function') window.recalc();
+
+    window.dispatchEvent(new CustomEvent('uskopanel:prices', {
+      detail: { kcTl, gbTl, mTl, raw: data }
+    }));
+  } catch {
+    // Sessiz fallback: mevcut sabit katsayılar korunur
+  }
+}
+
+syncPanelPrices();
 </script>
 </body>
 </html>
