@@ -634,7 +634,7 @@
         `).join('');
 
         // GB hesaplayıcısını sitenin alış fiyatından (bestBuy.buy) güncelle
-        const siteBuyPrice = Number(bestBuy?.buy ?? s.gb_tl ?? 0);
+        const siteBuyPrice = Number(bestSell?.sell ?? bestBuy?.buy ?? s.gb_tl ?? 0);
         if (siteBuyPrice > 0 && $('gbPriceInput')) {
           $('gbPriceInput').value = siteBuyPrice;
           window.recalc?.();
