@@ -16,7 +16,7 @@
       --card: rgba(14, 20, 38, 0.72);
       --border: rgba(255, 255, 255, 0.11);
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: 'Outfit', system-ui, sans-serif;
@@ -45,8 +45,7 @@
     ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.25); border-radius: 999px; }
   </style>
 </head>
-<body class="flex flex-col xl:h-dvh xl:overflow-hidden">
-  <!-- Compact Topbar -->
+<body class="flex flex-col xl:min-h-dvh">
   <header class="shrink-0 border-b border-white/10 bg-[#05070e]/75 backdrop-blur-xl">
     <div class="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-2">
       <div class="flex items-center gap-2.5">
@@ -75,18 +74,15 @@
     </div>
   </header>
 
-  <!-- Single-Screen Workspace -->
-  <main class="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 gap-3 p-3 xl:min-h-0 xl:grid-cols-12">
-    <!-- Left: Calculators (7 cols) -->
-    <section class="flex flex-col gap-3 xl:col-span-7 xl:min-h-0 xl:justify-between">
-      <!-- PUS + Presets -->
+  <main class="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 gap-3 p-3 xl:grid-cols-12">
+    <section class="flex flex-col gap-3 xl:col-span-7 xl:justify-between">
       <div class="glass rounded-2xl p-3.5">
         <div class="mb-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <h1 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Power Up Store</h1>
             <span id="pusStatus" class="text-[11px] font-semibold text-emerald-300">Hazır</span>
           </div>
-          <span id="kcUnitBadge" class="mono rounded-lg bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold text-amber-200 ring-1 ring-amber-400/35">
+          <span id="kcUnitBadge" data-price="kc-tl" class="mono rounded-lg bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold text-amber-200 ring-1 ring-amber-400/35">
             1 KC = 0.6000 TL
           </span>
         </div>
@@ -105,7 +101,6 @@
         <div id="kcPresets" class="mt-2.5 flex flex-wrap gap-1.5"></div>
       </div>
 
-      <!-- Sponsor Strip -->
       <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-fuchsia-400/25 bg-gradient-to-r from-fuchsia-500/10 via-amber-500/10 to-cyan-500/10 px-3.5 py-2 text-[11px]">
         <span class="text-slate-200">
           <strong class="text-amber-300">Reklam & İletişim</strong> · Mail: cmylcn33@gmail.com · Discord: <strong class="text-cyan-300">tricksterwashere</strong>
@@ -113,11 +108,10 @@
         <span class="rounded bg-white/10 px-2 py-0.5 text-[10px] font-bold text-fuchsia-200">SPONSOR</span>
       </div>
 
-      <!-- GB & Conversion -->
       <div class="glass rounded-2xl p-3.5">
         <div class="mb-2.5 flex items-center justify-between gap-2">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">1 GB (100M) & Dönüşüm</h2>
-          <span id="mUnitBadge" class="mono rounded-lg bg-cyan-400/15 px-2.5 py-1 text-[11px] font-bold text-cyan-200 ring-1 ring-cyan-400/35">
+          <span id="mUnitBadge" data-price="m-tl" class="mono rounded-lg bg-cyan-400/15 px-2.5 py-1 text-[11px] font-bold text-cyan-200 ring-1 ring-cyan-400/35">
             1M = 13.00 TL
           </span>
         </div>
@@ -125,7 +119,7 @@
         <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
           <label class="flex items-center justify-between rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 focus-within:border-cyan-400">
             <span class="text-[11px] font-bold text-cyan-300">1 GB</span>
-            <input id="gbPriceInput" type="number" min="1" value="1300" class="mono w-20 bg-transparent text-right text-base font-bold text-white outline-none" />
+            <input id="gbPriceInput" data-gb-price type="number" min="1" value="1300" class="mono w-20 bg-transparent text-right text-base font-bold text-white outline-none" />
           </label>
           <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
             <div class="text-[10px] text-slate-400">10M</div>
@@ -142,7 +136,6 @@
         </div>
       </div>
 
-      <!-- Item KC Valuation -->
       <div class="glass rounded-2xl p-3.5">
         <h2 class="mb-2 text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">Item KC Karşılığı</h2>
         <div class="grid grid-cols-3 gap-2.5">
@@ -162,9 +155,7 @@
       </div>
     </section>
 
-    <!-- Right: Market + Alarms (5 cols) -->
-    <aside class="flex flex-col gap-3 xl:col-span-5 xl:min-h-0">
-      <!-- Market Tax -->
+    <aside class="flex flex-col gap-3 xl:col-span-5">
       <div class="glass shrink-0 rounded-2xl p-3.5">
         <div class="mb-2 flex items-center justify-between">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Pazar Kesinti</h2>
@@ -189,8 +180,7 @@
         </div>
       </div>
 
-      <!-- Event Alarm (toggle-switch cards, larger timers) -->
-      <div class="glass flex flex-1 flex-col rounded-2xl p-3.5 xl:min-h-0">
+      <div class="glass flex flex-1 flex-col rounded-2xl p-3.5">
         <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
           <h2 id="alarmHeading" class="text-sm font-extrabold uppercase tracking-wider text-cyan-300">Event Alarm (1DK)</h2>
           <div class="flex flex-wrap items-center gap-1.5">
@@ -217,7 +207,48 @@
     </aside>
   </main>
 
-  <!-- Auth Modal (Supabase Auth) -->
+  <!-- USKOPANEL GB FİYAT PANELİ -->
+  <section id="gbPricesSection" class="mx-auto my-3 w-full max-w-[1600px] px-3">
+    <div class="glass rounded-2xl p-4">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-amber-300">Canlı GB Fiyatları (1 GB / 100M)</h2>
+          <small id="gbSyncMeta" data-price="updated-at" class="text-xs text-slate-400">Yükleniyor...</small>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="gbServerSelect" class="text-xs font-bold text-slate-300">Sunucu:</label>
+          <select id="gbServerSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-3 py-1.5 text-xs font-bold text-white outline-none"></select>
+        </div>
+      </div>
+
+      <div class="mb-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div class="rounded-xl border border-white/10 bg-slate-950/60 p-3">
+          <div class="text-xs text-slate-400">En İyi Alış (Site Alır)</div>
+          <div id="gbBestBuy" class="mono mt-1 text-xl font-extrabold text-emerald-300">-</div>
+          <div id="gbBestBuySite" class="text-xs text-slate-400">-</div>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-slate-950/60 p-3">
+          <div class="text-xs text-slate-400">En İyi Satış (Site Satar)</div>
+          <div id="gbBestSell" class="mono mt-1 text-xl font-extrabold text-amber-300">-</div>
+          <div id="gbBestSellSite" class="text-xs text-slate-400">-</div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-white/15 text-left text-xs uppercase text-slate-400">
+              <th class="px-2 py-2">Site</th>
+              <th class="px-2 py-2">Alış (TL)</th>
+              <th class="px-2 py-2">Satış (TL)</th>
+            </tr>
+          </thead>
+          <tbody id="gbOffersBody" class="divide-y divide-white/10"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-md">
     <div class="glass w-full max-w-sm rounded-2xl p-5">
       <div class="mb-3 flex items-center justify-between">
@@ -246,7 +277,6 @@
   </div>
 
   <script>
-    // === SUPABASE AYARLARI ===
     const SUPABASE_URL = 'https://utbjjmuhewhiykqigurs.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_G-ybjrb7aa2mspFwWbgu7Q_TZPmAQvS';
     const hasSupabaseConfig =
@@ -265,7 +295,6 @@
     const state = { active: JSON.parse(localStorage.getItem('usko_alarms_neon') || '{}'), fired: {}, user: null };
     let burstTimers = [];
 
-    // Presets
     [400, 800, 1200, 1600, 2000, 2400, 3200].forEach(kc => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -315,9 +344,9 @@
       $('marketNetM').textContent = `${netM.toFixed(2)} M`;
       $('marketNetTl').textContent = `${(netM * mPrice).toFixed(2)} TL`;
     }
+    window.recalc = recalc;
     ['kcInput', 'tlInput', 'gbPriceInput', 'itemKcInput', 'marketCoinsInput', 'marketTaxInput'].forEach(id => $(id).addEventListener('input', recalc));
 
-    // Audio
     function playAlarmSound(type = $('soundSelect').value) {
       const vol = Number($('volumeSlider').value);
       if (vol <= 0) return;
@@ -354,7 +383,6 @@
       $('permBtn').textContent = r === 'granted' ? 'Açık' : 'Red';
     };
 
-    // Alarms with explicit switch/tick buttons
     function renderEvents() {
       const wrap = $('eventList');
       wrap.innerHTML = '';
@@ -429,7 +457,6 @@
     $('enableAllBtn').onclick = () => { EVENTS.forEach(e => e.times.forEach(t => state.active[`${e.id}_${t}`] = true)); localStorage.setItem('usko_alarms_neon', JSON.stringify(state.active)); renderEvents(); tick(); };
     $('disableAllBtn').onclick = () => { state.active = {}; localStorage.setItem('usko_alarms_neon', '{}'); renderEvents(); tick(); };
 
-    // Supabase Auth
     let authMode = 'login';
     const normalizeEmail = input => {
       const v = input.trim().toLowerCase();
@@ -543,151 +570,124 @@
 
     recalc(); renderEvents(); initAuth(); tick(); setInterval(tick, 1000);
   </script>
+
   <script>
-<!-- USKOPANEL GB FİYAT PANELİ -->
-<section id="gbPricesSection" style="max-width:1100px;margin:24px auto;padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(15,18,28,.88);color:#f3f5f8;font-family:system-ui,sans-serif;">
-  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;">
-    <div>
-      <h2 style="margin:0;font-size:18px;">Canlı GB Fiyatları (1 GB / 100M)</h2>
-      <small id="gbSyncMeta" style="opacity:.75;">Yükleniyor...</small>
-    </div>
-    <div style="display:flex;gap:8px;align-items:center;">
-      <label for="gbServerSelect" style="font-size:13px;opacity:.85;">Sunucu:</label>
-      <select id="gbServerSelect" style="padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#10131d;color:#fff;"></select>
-    </div>
-  </div>
+    (async function initGbBoard() {
+      const select = document.getElementById('gbServerSelect');
+      const meta = document.getElementById('gbSyncMeta');
+      const bestBuyEl = document.getElementById('gbBestBuy');
+      const bestBuySiteEl = document.getElementById('gbBestBuySite');
+      const bestSellEl = document.getElementById('gbBestSell');
+      const bestSellSiteEl = document.getElementById('gbBestSellSite');
+      const tbody = document.getElementById('gbOffersBody');
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;">
-    <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.05);">
-      <div style="font-size:12px;opacity:.75;">En İyi Alış (Site Alır)</div>
-      <div id="gbBestBuy" style="font-size:22px;font-weight:700;margin-top:4px;">-</div>
-      <div id="gbBestBuySite" style="font-size:12px;opacity:.75;">-</div>
-    </div>
-    <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.05);">
-      <div style="font-size:12px;opacity:.75;">En İyi Satış (Site Satar)</div>
-      <div id="gbBestSell" style="font-size:22px;font-weight:700;margin-top:4px;">-</div>
-      <div id="gbBestSellSite" style="font-size:12px;opacity:.75;">-</div>
-    </div>
-  </div>
+      try {
+        const res = await fetch('/prices.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        window.__USKOPANEL_PRICES__ = data;
 
-  <div style="overflow-x:auto;">
-    <table style="width:100%;border-collapse:collapse;font-size:14px;">
-      <thead>
-        <tr style="border-bottom:1px solid rgba(255,255,255,.15);text-align:left;opacity:.8;">
-          <th style="padding:8px;">Site</th>
-          <th style="padding:8px;">Alış (TL)</th>
-          <th style="padding:8px;">Satış (TL)</th>
-        </tr>
-      </thead>
-      <tbody id="gbOffersBody"></tbody>
-    </table>
-  </div>
-</section>
+        const stamp = data.syncedAt || data.updated_at;
+        meta.textContent = stamp ? 'Son güncelleme: ' + new Date(stamp).toLocaleString('tr-TR') : 'Güncel';
 
-<script>
-<!-- USKOPANEL GB FİYAT PANELİ -->
-<section id="gbPricesSection" style="max-width:1100px;margin:24px auto;padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(15,18,28,.88);color:#f3f5f8;font-family:system-ui,sans-serif;">
-  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;">
-    <div>
-      <h2 style="margin:0;font-size:18px;">Canlı GB Fiyatları (1 GB / 100M)</h2>
-      <small id="gbSyncMeta" style="opacity:.75;">Yükleniyor...</small>
-    </div>
-    <div style="display:flex;gap:8px;align-items:center;">
-      <label for="gbServerSelect" style="font-size:13px;opacity:.85;">Sunucu:</label>
-      <select id="gbServerSelect" style="padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#10131d;color:#fff;"></select>
-    </div>
-  </div>
+        const servers = data?.servers && typeof data.servers === 'object' ? data.servers : null;
+        if (!servers || !Object.keys(servers).length) {
+          select.innerHTML = '<option value="default">Genel</option>';
+          const buy = Number(data.gb_tl ?? data.gbPrice ?? data.gb ?? 0) || null;
+          const sell = Number(data.gb_sell_tl ?? data.gb_tl ?? 0) || null;
+          bestBuyEl.textContent = buy ? `${buy.toFixed(2)} TL` : '-';
+          bestBuySiteEl.textContent = 'prices.json';
+          bestSellEl.textContent = sell ? `${sell.toFixed(2)} TL` : '-';
+          bestSellSiteEl.textContent = 'prices.json';
+          if (buy && $('gbPriceInput')) {
+            $('gbPriceInput').value = buy;
+            window.recalc?.();
+          }
+          return;
+        }
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;">
-    <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.05);">
-      <div style="font-size:12px;opacity:.75;">En İyi Alış (Site Alır)</div>
-      <div id="gbBestBuy" style="font-size:22px;font-weight:700;margin-top:4px;">-</div>
-      <div id="gbBestBuySite" style="font-size:12px;opacity:.75;">-</div>
-    </div>
-    <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.05);">
-      <div style="font-size:12px;opacity:.75;">En İyi Satış (Site Satar)</div>
-      <div id="gbBestSell" style="font-size:22px;font-weight:700;margin-top:4px;">-</div>
-      <div id="gbBestSellSite" style="font-size:12px;opacity:.75;">-</div>
-    </div>
-  </div>
+        const names = Object.keys(servers);
+        select.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join('');
 
-  <div style="overflow-x:auto;">
-    <table style="width:100%;border-collapse:collapse;font-size:14px;">
-      <thead>
-        <tr style="border-bottom:1px solid rgba(255,255,255,.15);text-align:left;opacity:.8;">
-          <th style="padding:8px;">Site</th>
-          <th style="padding:8px;">Alış (TL)</th>
-          <th style="padding:8px;">Satış (TL)</th>
-        </tr>
-      </thead>
-      <tbody id="gbOffersBody"></tbody>
-    </table>
-  </div>
-</section>
+        const render = name => {
+          const s = servers[name] || {};
+          const offers = Array.isArray(s.offers) ? s.offers : [];
+          const bestBuy = offers.reduce((a, b) => (Number(b.buy) > Number(a?.buy ?? -1) ? b : a), null);
+          const bestSell = offers.reduce((a, b) => {
+            const bv = Number(b.sell);
+            const av = Number(a?.sell ?? Infinity);
+            return Number.isFinite(bv) && bv > 0 && bv < av ? b : a;
+          }, null);
 
-<script>
-(async function initGbBoard() {
-  const select = document.getElementById("gbServerSelect");
-  const meta = document.getElementById("gbSyncMeta");
-  const bestBuyEl = document.getElementById("gbBestBuy");
-  const bestBuySiteEl = document.getElementById("gbBestBuySite");
-  const bestSellEl = document.getElementById("gbBestSell");
-  const bestSellSiteEl = document.getElementById("gbBestSellSite");
-  const tbody = document.getElementById("gbOffersBody");
+          bestBuyEl.textContent = bestBuy?.buy != null ? `${Number(bestBuy.buy).toFixed(2)} TL` : '-';
+          bestBuySiteEl.textContent = bestBuy?.label || bestBuy?.site || '-';
+          bestSellEl.textContent = bestSell?.sell != null ? `${Number(bestSell.sell).toFixed(2)} TL` : '-';
+          bestSellSiteEl.textContent = bestSell?.label || bestSell?.site || '-';
 
-  try {
-    const res = await fetch("/prices.json?t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    const servers = data?.servers || {};
-    const names = Object.keys(servers);
-    if (!names.length) return;
+          tbody.innerHTML = offers.map(o => `
+            <tr>
+              <td class="px-2 py-2 font-semibold text-white">${o.label || o.site || '-'}</td>
+              <td class="mono px-2 py-2 text-emerald-300">${o.buy ?? '-'}</td>
+              <td class="mono px-2 py-2 text-amber-300">${o.sell ?? '-'}</td>
+            </tr>
+          `).join('');
 
-    window.__USKOPANEL_PRICES__ = data;
-    meta.textContent = "Son güncelleme: " + new Date(data.syncedAt).toLocaleString("tr-TR");
+          const gbPrice = Number(bestSell?.sell ?? bestBuy?.buy ?? s.gb_tl ?? 0);
+          if (gbPrice > 0 && $('gbPriceInput')) {
+            $('gbPriceInput').value = gbPrice;
+            window.recalc?.();
+          }
+        };
 
-    select.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join("");
-
-    const render = (name) => {
-      const s = servers[name];
-      if (!s) return;
-
-      const buy = s.cheapestBuy;
-      const sell = s.bestSell;
-
-      bestBuyEl.textContent = buy?.price != null ? `${buy.price} TL` : "-";
-      bestBuySiteEl.textContent = buy?.label || buy?.site || "-";
-
-      bestSellEl.textContent = sell?.price != null ? `${sell.price} TL` : "-";
-      bestSellSiteEl.textContent = sell?.label || sell?.site || "-";
-
-      const offers = Array.isArray(s.offers) ? s.offers : [];
-      tbody.innerHTML = offers.map(o => `
-        <tr style="border-bottom:1px solid rgba(255,255,255,.07);">
-          <td style="padding:8px;">${o.label || o.site}</td>
-          <td style="padding:8px;">${o.buy ?? "-"}</td>
-          <td style="padding:8px;">${o.sell ?? "-"}</td>
-        </tr>
-      `).join("");
-
-      // Sayfada mevcut komisyon/GB hesaplayıcı inputu varsa otomatik besle
-      const gbInput = document.querySelector("#gbPriceInput, #gbPrice, input[data-gb-price]");
-      if (gbInput && sell?.price != null) {
-        gbInput.value = sell.price;
-        gbInput.dispatchEvent(new Event("input", { bubbles: true }));
-        gbInput.dispatchEvent(new Event("change", { bubbles: true }));
+        const preferred = names.includes('Agartha') ? 'Agartha' : names[0];
+        select.value = preferred;
+        select.addEventListener('change', () => render(select.value));
+        render(preferred);
+      } catch (e) {
+        meta.textContent = 'Fiyatlar yüklenemedi: ' + e.message;
       }
-      if (typeof window.recalc === "function") window.recalc();
-    };
+    })();
 
-    const preferred = names.includes("Agartha") ? "Agartha" : names[0];
-    select.value = preferred;
-    select.addEventListener("change", () => render(select.value));
-    render(preferred);
-  } catch (e) {
-    meta.textContent = "Fiyatlar yüklenemedi: " + e.message;
-  }
-})();
-</script>
+    async function syncPanelPrices() {
+      const readNum = (obj, keys) => {
+        for (const k of keys) {
+          const v = Number(obj?.[k]);
+          if (Number.isFinite(v) && v > 0) return v;
+        }
+        return null;
+      };
+
+      try {
+        const res = await fetch('/prices.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+
+        const kcTl = readNum(data, ['kc_tl', 'kcPrice', 'kc', 'cash_tl']);
+        const gbTl = readNum(data, ['gb_tl', 'gbPrice', 'gb', 'goldbar_tl']);
+        const mTl = gbTl ? gbTl / 100 : readNum(data, ['m_tl', 'mPrice', 'coins_m_tl']);
+
+        if (kcTl) window.USKOPANEL_KC_TL = kcTl;
+        if (mTl) window.USKOPANEL_M_TL = mTl;
+
+        if (kcTl && $('kcInput') && $('tlInput')) {
+          const kc = Number($('kcInput').value) || 400;
+          $('tlInput').value = (kc * kcTl).toFixed(2);
+        }
+        if (gbTl && $('gbPriceInput')) {
+          $('gbPriceInput').value = gbTl;
+        }
+        if (data.updated_at && $('gbSyncMeta')) {
+          $('gbSyncMeta').textContent = 'Son güncelleme: ' + data.updated_at;
+        }
+
+        window.recalc?.();
+        window.dispatchEvent(new CustomEvent('uskopanel:prices', {
+          detail: { kcTl, gbTl, mTl, raw: data }
+        }));
+      } catch {}
+    }
+
+    syncPanelPrices();
+  </script>
 </body>
 </html>
