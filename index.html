@@ -543,5 +543,68 @@
 
     recalc(); renderEvents(); initAuth(); tick(); setInterval(tick, 1000);
   </script>
+  <script>
+(async function syncUskoPanelPrices() {
+  const URL = "./prices.json?t=" + Date.now();
+  try {
+    const res = await fetch(URL, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const servers = data?.servers || {};
+
+    window.__USKOPANEL_PRICES__ = data;
+
+    // Sayfadaki sunucu seçici varsa adını yakala, yoksa ilk sunucuyu al
+    const selectEl =
+      document.querySelector("#serverSelect, [data-server-select], select[name*='server' i]");
+    const activeServer =
+      (selectEl && selectEl.value && servers[selectEl.value] && selectEl.value) ||
+      Object.keys(servers)[0];
+
+    const applyServer = (srvName) => {
+      const info = servers[srvName];
+      if (!info) return;
+
+      const sellPrice = info.bestSell?.price ?? null;
+      const buyPrice = info.cheapestBuy?.price ?? null;
+
+      // GB fiyat inputu varsa doldur ve hesaplamayı tetikle
+      const gbInput =
+        document.querySelector("#gbPriceInput, #gbPrice, input[name*='gb' i], input[data-gb-price]");
+      if (gbInput && sellPrice != null) {
+        gbInput.value = sellPrice;
+        gbInput.dispatchEvent(new Event("input", { bubbles: true }));
+        gbInput.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+
+      // Alış / Satış göstergeleri varsa güncelle
+      document.querySelectorAll("[data-price-sell]").forEach((el) => {
+        if (sellPrice != null) el.textContent = sellPrice;
+      });
+      document.querySelectorAll("[data-price-buy]").forEach((el) => {
+        if (buyPrice != null) el.textContent = buyPrice;
+      });
+
+      const updatedEl = document.querySelector("[data-prices-updated]");
+      if (updatedEl && data.syncedAt) {
+        updatedEl.textContent = new Date(data.syncedAt).toLocaleTimeString("tr-TR", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      if (typeof window.recalc === "function") window.recalc();
+    };
+
+    if (selectEl) {
+      selectEl.addEventListener("change", () => applyServer(selectEl.value));
+    }
+
+    if (activeServer) applyServer(activeServer);
+  } catch (err) {
+    console.warn("prices.json okunamadı:", err);
+  }
+})();
+</script>
 </body>
 </html>
