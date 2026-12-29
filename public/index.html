@@ -625,13 +625,41 @@
         bestSellEl.textContent = bestSell?.sell != null ? `${Number(bestSell.sell).toFixed(2)} TL` : '-';
         bestSellSiteEl.textContent = bestSell?.label || bestSell?.site || '-';
 
-        tbody.innerHTML = offers.map(o => `
-          <tr>
-            <td class="px-3 py-1.5 font-semibold text-white">${o.label || o.site || '-'}</td>
-            <td class="mono px-3 py-1.5 text-emerald-300">${o.buy ?? '-'}</td>
-            <td class="mono px-3 py-1.5 text-amber-300">${o.sell ?? '-'}</td>
-          </tr>
-        `).join('');
+       const SITE_URLS = {
+  sonteklif: 'https://www.sonteklif.com',
+  bynogame: 'https://www.bynogame.com',
+  kopazar: 'https://www.kopazar.com',
+  klasgame: 'https://www.klasgame.com',
+  gamesatis: 'https://www.gamesatis.com',
+  kabasakal: 'https://www.kabasakalonline.com',
+  oyunfor: 'https://www.oyunfor.com'
+};
+
+const getSiteUrl = offer => {
+  if (typeof offer?.url === 'string' && /^https?:\/\//i.test(offer.url)) return offer.url;
+  const key = String(offer?.label || offer?.site || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+  if (SITE_URLS[key]) return SITE_URLS[key];
+  const found = Object.keys(SITE_URLS).find(k => key.includes(k));
+  return found ? SITE_URLS[found] : null;
+};
+
+tbody.innerHTML = offers.map(o => {
+  const name = o.label || o.site || '-';
+  const href = getSiteUrl(o);
+  const siteCell = href
+    ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 underline-offset-2 transition hover:text-amber-300 hover:decoration-amber-300">${name}</a>`
+    : name;
+
+  return `
+    <tr>
+      <td class="px-3 py-1.5 font-semibold text-white">${siteCell}</td>
+      <td class="mono px-3 py-1.5 text-emerald-300">${o.buy ?? '-'}</td>
+      <td class="mono px-3 py-1.5 text-amber-300">${o.sell ?? '-'}</td>
+    </tr>
+  `;
+}).join('');
 
         // GB hesaplayıcısını sitenin alış fiyatından (bestBuy.buy) güncelle
         const siteBuyPrice = Number(bestSell?.sell ?? bestBuy?.buy ?? s.gb_tl ?? 0);
