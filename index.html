@@ -543,7 +543,6 @@
 
     recalc(); renderEvents(); initAuth(); tick(); setInterval(tick, 1000);
   </script>
-  <script>
 <!-- USKOPANEL GB FİYAT PANELİ -->
 <section id="gbPricesSection" style="max-width:1100px;margin:24px auto;padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(15,18,28,.88);color:#f3f5f8;font-family:system-ui,sans-serif;">
   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;">
@@ -583,48 +582,6 @@
     </table>
   </div>
 </section>
-
-<script>
-<!-- USKOPANEL GB FİYAT PANELİ -->
-<section id="gbPricesSection" style="max-width:1100px;margin:24px auto;padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(15,18,28,.88);color:#f3f5f8;font-family:system-ui,sans-serif;">
-  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;">
-    <div>
-      <h2 style="margin:0;font-size:18px;">Canlı GB Fiyatları (1 GB / 100M)</h2>
-      <small id="gbSyncMeta" style="opacity:.75;">Yükleniyor...</small>
-    </div>
-    <div style="display:flex;gap:8px;align-items:center;">
-      <label for="gbServerSelect" style="font-size:13px;opacity:.85;">Sunucu:</label>
-      <select id="gbServerSelect" style="padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#10131d;color:#fff;"></select>
-    </div>
-  </div>
-
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;">
-    <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.05);">
-      <div style="font-size:12px;opacity:.75;">En İyi Alış (Site Alır)</div>
-      <div id="gbBestBuy" style="font-size:22px;font-weight:700;margin-top:4px;">-</div>
-      <div id="gbBestBuySite" style="font-size:12px;opacity:.75;">-</div>
-    </div>
-    <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.05);">
-      <div style="font-size:12px;opacity:.75;">En İyi Satış (Site Satar)</div>
-      <div id="gbBestSell" style="font-size:22px;font-weight:700;margin-top:4px;">-</div>
-      <div id="gbBestSellSite" style="font-size:12px;opacity:.75;">-</div>
-    </div>
-  </div>
-
-  <div style="overflow-x:auto;">
-    <table style="width:100%;border-collapse:collapse;font-size:14px;">
-      <thead>
-        <tr style="border-bottom:1px solid rgba(255,255,255,.15);text-align:left;opacity:.8;">
-          <th style="padding:8px;">Site</th>
-          <th style="padding:8px;">Alış (TL)</th>
-          <th style="padding:8px;">Satış (TL)</th>
-        </tr>
-      </thead>
-      <tbody id="gbOffersBody"></tbody>
-    </table>
-  </div>
-</section>
-
 <script>
 (async function initGbBoard() {
   const select = document.getElementById("gbServerSelect");
