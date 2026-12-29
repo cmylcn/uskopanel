@@ -45,12 +45,26 @@
     ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.25); border-radius: 999px; }
 
     @media (min-width: 1280px) {
-      .left-equal-panel { font-size: 1.04rem; }
-      .left-equal-panel table { font-size: 0.9rem; }
+      .left-equal-panel .card-scale {
+        padding: 1.05rem 1.1rem;
+      }
+      .left-equal-panel .card-scale h1,
+      .left-equal-panel .card-scale h2 {
+        font-size: 0.84rem;
+      }
+      .left-equal-panel .card-scale input {
+        font-size: 1.2rem;
+      }
+      .left-equal-panel .card-scale .val-lg {
+        font-size: 1.15rem;
+      }
+      .left-equal-panel table {
+        font-size: 0.92rem;
+      }
       .left-equal-panel th,
       .left-equal-panel td {
-        padding-top: 0.55rem;
-        padding-bottom: 0.55rem;
+        padding-top: 0.45rem;
+        padding-bottom: 0.45rem;
       }
     }
   </style>
@@ -84,9 +98,9 @@
     </div>
   </header>
 
-  <main class="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 gap-3 p-3 xl:grid-cols-2">
-    <section class="left-equal-panel flex min-w-0 flex-col gap-3">
-      <div class="glass rounded-2xl p-3.5">
+  <main class="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 items-stretch gap-3 p-3 xl:grid-cols-12">
+    <section class="left-equal-panel flex min-w-0 flex-col gap-3 xl:col-span-7">
+      <div class="glass card-scale rounded-2xl p-3.5">
         <div class="mb-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <h1 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Power Up Store</h1>
@@ -98,11 +112,11 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <label class="rounded-xl border border-amber-400/25 bg-slate-950/60 px-3 py-2 focus-within:border-amber-400">
+          <label class="rounded-xl border border-amber-400/25 bg-slate-950/60 px-3.5 py-2.5 focus-within:border-amber-400">
             <span class="block text-[10px] font-bold uppercase text-amber-300/80">Cash (KC)</span>
             <input id="kcInput" type="number" min="1" value="400" class="mono mt-0.5 w-full bg-transparent text-lg font-bold text-white outline-none" />
           </label>
-          <label class="rounded-xl border border-cyan-400/25 bg-slate-950/60 px-3 py-2 focus-within:border-cyan-400">
+          <label class="rounded-xl border border-cyan-400/25 bg-slate-950/60 px-3.5 py-2.5 focus-within:border-cyan-400">
             <span class="block text-[10px] font-bold uppercase text-cyan-300/80">Karşılığı (TL)</span>
             <input id="tlInput" type="number" min="0" step="0.01" value="240" class="mono mt-0.5 w-full bg-transparent text-lg font-bold text-white outline-none" />
           </label>
@@ -112,8 +126,8 @@
       </div>
 
       <!-- USKOPANEL GB FİYAT PANELİ -->
-      <section id="gbPricesSection" class="glass rounded-2xl p-3.5">
-        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+      <section id="gbPricesSection" class="glass flex min-h-0 flex-1 flex-col rounded-2xl p-3.5">
+        <div class="mb-2.5 flex shrink-0 flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Canlı GB Fiyatları (1 GB / 100M)</h2>
             <small id="gbSyncMeta" data-price="updated-at" class="text-[11px] text-slate-400">Yükleniyor...</small>
@@ -124,7 +138,7 @@
           </div>
         </div>
 
-        <div class="mb-2.5 grid grid-cols-2 gap-2.5">
+        <div class="mb-2.5 grid shrink-0 grid-cols-2 gap-2.5">
           <div class="rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2">
             <div class="text-[10px] text-slate-400">En İyi Satış (Site Satar)</div>
             <div id="gbBestBuy" class="mono mt-0.5 text-lg font-extrabold text-emerald-300">-</div>
@@ -137,7 +151,7 @@
           </div>
         </div>
 
-        <div class="max-h-56 overflow-x-auto overflow-y-auto rounded-xl border border-white/10 bg-slate-950/40">
+        <div class="min-h-40 flex-1 overflow-x-auto overflow-y-auto rounded-xl border border-white/10 bg-slate-950/40">
           <table class="w-full border-collapse text-xs">
             <thead class="sticky top-0 bg-slate-950/95">
               <tr class="border-b border-white/15 text-left uppercase text-slate-400">
@@ -151,7 +165,7 @@
         </div>
       </section>
 
-      <div class="glass rounded-2xl p-3.5">
+      <div class="glass card-scale rounded-2xl p-3.5">
         <div class="mb-2.5 flex items-center justify-between gap-2">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">1 GB (100M) & Dönüşüm</h2>
           <span id="mUnitBadge" data-price="m-tl" class="mono rounded-lg bg-cyan-400/15 px-2.5 py-1 text-[11px] font-bold text-cyan-200 ring-1 ring-cyan-400/35">
@@ -160,45 +174,45 @@
         </div>
 
         <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
-          <label class="flex items-center justify-between rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 focus-within:border-cyan-400">
+          <label class="flex items-center justify-between rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 focus-within:border-cyan-400">
             <span class="text-[11px] font-bold text-cyan-300">1 GB</span>
-            <input id="gbPriceInput" data-gb-price type="number" min="1" value="1300" class="mono w-20 bg-transparent text-right text-base font-bold text-white outline-none" />
+            <input id="gbPriceInput" data-gb-price type="number" min="1" value="1300" class="mono w-24 bg-transparent text-right text-base font-bold text-white outline-none" />
           </label>
-          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
+          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
             <div class="text-[10px] text-slate-400">10M</div>
-            <div id="val10m" class="mono text-sm font-bold text-white">130.0 TL</div>
+            <div id="val10m" class="mono val-lg text-sm font-bold text-white">130.0 TL</div>
           </div>
-          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
+          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
             <div class="text-[10px] text-slate-400">100K</div>
-            <div id="val100k" class="mono text-sm font-bold text-white">1.30 TL</div>
+            <div id="val100k" class="mono val-lg text-sm font-bold text-white">1.30 TL</div>
           </div>
-          <div class="rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-2">
+          <div class="rounded-xl border border-amber-400/30 bg-amber-400/10 px-3.5 py-2.5">
             <div class="text-[10px] text-amber-200">KC → M</div>
-            <div id="valKcToM" class="mono text-sm font-extrabold text-amber-300">18.46 M</div>
+            <div id="valKcToM" class="mono val-lg text-sm font-extrabold text-amber-300">18.46 M</div>
           </div>
         </div>
       </div>
 
-      <div class="glass rounded-2xl p-3.5">
-        <h2 class="mb-2 text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">Item KC Karşılığı</h2>
+      <div class="glass card-scale rounded-2xl p-3.5">
+        <h2 class="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">Item KC Karşılığı</h2>
         <div class="grid grid-cols-3 gap-2.5">
-          <label class="rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 focus-within:border-fuchsia-400">
+          <label class="rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 focus-within:border-fuchsia-400">
             <span class="block text-[10px] text-slate-400">Item KC</span>
             <input id="itemKcInput" type="number" min="0" value="400" class="mono w-full bg-transparent text-base font-bold text-white outline-none" />
           </label>
-          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
+          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
             <div class="text-[10px] text-slate-400">TL</div>
-            <div id="itemTlOut" class="mono text-base font-extrabold text-white">240.00 TL</div>
+            <div id="itemTlOut" class="mono val-lg text-base font-extrabold text-white">240.00 TL</div>
           </div>
-          <div class="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3 py-2">
+          <div class="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-2.5">
             <div class="text-[10px] text-emerald-200">M / K</div>
-            <div id="itemMOut" class="mono text-base font-extrabold text-emerald-300">18.46 M</div>
+            <div id="itemMOut" class="mono val-lg text-base font-extrabold text-emerald-300">18.46 M</div>
           </div>
         </div>
       </div>
     </section>
 
-    <aside class="flex min-w-0 flex-col gap-3">
+    <aside class="flex min-w-0 flex-col gap-3 xl:col-span-5">
       <div class="glass shrink-0 rounded-2xl p-3.5">
         <div class="mb-2 flex items-center justify-between">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Pazar Kesinti</h2>
@@ -722,4 +736,3 @@
   </script>
 </body>
 </html>
-```[cite: 8]
