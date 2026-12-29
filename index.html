@@ -478,5 +478,99 @@ hesapla();
 renderAlarms();
 setInterval(updateClocks, 1000);
 </script>
+  <div id="auth-bar" style="position:fixed;top:12px;right:12px;z-index:9999;display:flex;gap:8px;align-items:center;background:#111520;border:1px solid #1e2638;padding:8px 12px;border-radius:10px;color:#e6edf7;font-size:13px;">
+  <input id="auth-email" type="email" placeholder="e-posta" style="padding:6px 8px;border-radius:6px;border:1px solid #2b354d;background:#0d111a;color:#fff;">
+  <input id="auth-pass" type="password" placeholder="şifre" style="padding:6px 8px;border-radius:6px;border:1px solid #2b354d;background:#0d111a;color:#fff;">
+  <button id="btn-login" type="button" style="padding:6px 10px;cursor:pointer;">Giriş</button>
+  <button id="btn-signup" type="button" style="padding:6px 10px;cursor:pointer;">Kayıt</button>
+  <button id="btn-save" type="button" style="padding:6px 10px;cursor:pointer;display:none;">Kaydet</button>
+  <button id="btn-logout" type="button" style="padding:6px 10px;cursor:pointer;display:none;">Çıkış</button>
+  <span id="auth-status" style="color:#94a3b8;">Misafir</span>
+</div>
+
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://utbjjmuhewhiykqigurs.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_G-ybjrb7aa2mspFwWbgu7Q_TZPmAQvS";
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const el = (id) => document.getElementById(id);
+  const setStatus = (msg) => { el("auth-status").textContent = msg; };
+
+  function collectPanelState() {
+    const inputs = {};
+    document.querySelectorAll("input[id], select[id], textarea[id]").forEach((node) => {
+      if (node.id.startsWith("auth-")) return;
+      inputs[node.id] = node.type === "checkbox" ? node.checked : node.value;
+    });
+    return { inputs };
+  }
+
+  function applyPanelState(payload) {
+    if (!payload?.inputs) return;
+    Object.entries(payload.inputs).forEach(([id, val]) => {
+      const node = document.getElementById(id);
+      if (!node) return;
+      if (node.type === "checkbox") node.checked = Boolean(val);
+      else node.value = val;
+      node.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  }
+
+  async function syncUI(session) {
+    const loggedIn = Boolean(session?.user);
+    el("btn-save").style.display = loggedIn ? "inline-block" : "none";
+    el("btn-logout").style.display = loggedIn ? "inline-block" : "none";
+    el("btn-login").style.display = loggedIn ? "none" : "inline-block";
+    el("btn-signup").style.display = loggedIn ? "none" : "inline-block";
+
+    if (!loggedIn) {
+      setStatus("Misafir");
+      return;
+    }
+
+    setStatus(session.user.email);
+    const { data, error } = await supabase
+      .from("user_panel_data")
+      .select("payload")
+      .eq("user_id", session.user.id)
+      .maybeSingle();
+
+    if (!error && data?.payload) applyPanelState(data.payload);
+  }
+
+  el("btn-signup").onclick = async () => {
+    const email = el("auth-email").value.trim();
+    const password = el("auth-pass").value;
+    const { error } = await supabase.auth.signUp({ email, password });
+    setStatus(error ? error.message : "Kayıt tamam, maili kontrol et");
+  };
+
+  el("btn-login").onclick = async () => {
+    const email = el("auth-email").value.trim();
+    const password = el("auth-pass").value;
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    setStatus(error ? error.message : "Giriş yapıldı");
+  };
+
+  el("btn-save").onclick = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    const payload = collectPanelState();
+    const { error } = await supabase
+      .from("user_panel_data")
+      .upsert({ user_id: user.id, payload, updated_at: new Date().toISOString() });
+    setStatus(error ? "Kayıt hatası" : "Buluta kaydedildi");
+  };
+
+  el("btn-logout").onclick = async () => {
+    await supabase.auth.signOut();
+  };
+
+  supabase.auth.onAuthStateChange((_event, session) => syncUI(session));
+  const { data: { session } } = await supabase.auth.getSession();
+  syncUI(session);
+</script>
 </body>
 </html>
