@@ -2,11 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const SOURCES = [
-  { name: "bynogame", url: "https://www.bynogame.com/tr/oyunlar/knight-online/gold-bar" },
-  { name: "oyuneks", url: "https://oyuneks.com/knight-online-world/goldbar" },
-  { name: "kopazar", url: "https://www.kopazar.com/knight-online-gold-bar" },
-  { name: "klasgame", url: "https://www.klasgame.com/knight-online/gold-bar" },
-  { name: "itemsatis", url: "https://www.itemsatis.com/knight-online-gold-bar.html" }
+  { name: "bynogame", url: "https://ucuzagb.com/" },
+
 ];
 
 const OUT_FILE = path.resolve("public/gb-prices.json");
