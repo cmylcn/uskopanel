@@ -544,65 +544,148 @@
     recalc(); renderEvents(); initAuth(); tick(); setInterval(tick, 1000);
   </script>
   <script>
-(async function syncUskoPanelPrices() {
-  const URL = "./prices.json?t=" + Date.now();
+<!-- USKOPANEL GB FİYAT PANELİ -->
+<section id="gbPricesSection" style="max-width:1100px;margin:24px auto;padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(15,18,28,.88);color:#f3f5f8;font-family:system-ui,sans-serif;">
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;">
+    <div>
+      <h2 style="margin:0;font-size:18px;">Canlı GB Fiyatları (1 GB / 100M)</h2>
+      <small id="gbSyncMeta" style="opacity:.75;">Yükleniyor...</small>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <label for="gbServerSelect" style="font-size:13px;opacity:.85;">Sunucu:</label>
+      <select id="gbServerSelect" style="padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#10131d;color:#fff;"></select>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;">
+    <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.05);">
+      <div style="font-size:12px;opacity:.75;">En İyi Alış (Site Alır)</div>
+      <div id="gbBestBuy" style="font-size:22px;font-weight:700;margin-top:4px;">-</div>
+      <div id="gbBestBuySite" style="font-size:12px;opacity:.75;">-</div>
+    </div>
+    <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.05);">
+      <div style="font-size:12px;opacity:.75;">En İyi Satış (Site Satar)</div>
+      <div id="gbBestSell" style="font-size:22px;font-weight:700;margin-top:4px;">-</div>
+      <div id="gbBestSellSite" style="font-size:12px;opacity:.75;">-</div>
+    </div>
+  </div>
+
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:14px;">
+      <thead>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.15);text-align:left;opacity:.8;">
+          <th style="padding:8px;">Site</th>
+          <th style="padding:8px;">Alış (TL)</th>
+          <th style="padding:8px;">Satış (TL)</th>
+        </tr>
+      </thead>
+      <tbody id="gbOffersBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+<!-- USKOPANEL GB FİYAT PANELİ -->
+<section id="gbPricesSection" style="max-width:1100px;margin:24px auto;padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(15,18,28,.88);color:#f3f5f8;font-family:system-ui,sans-serif;">
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;">
+    <div>
+      <h2 style="margin:0;font-size:18px;">Canlı GB Fiyatları (1 GB / 100M)</h2>
+      <small id="gbSyncMeta" style="opacity:.75;">Yükleniyor...</small>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <label for="gbServerSelect" style="font-size:13px;opacity:.85;">Sunucu:</label>
+      <select id="gbServerSelect" style="padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#10131d;color:#fff;"></select>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;">
+    <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.05);">
+      <div style="font-size:12px;opacity:.75;">En İyi Alış (Site Alır)</div>
+      <div id="gbBestBuy" style="font-size:22px;font-weight:700;margin-top:4px;">-</div>
+      <div id="gbBestBuySite" style="font-size:12px;opacity:.75;">-</div>
+    </div>
+    <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.05);">
+      <div style="font-size:12px;opacity:.75;">En İyi Satış (Site Satar)</div>
+      <div id="gbBestSell" style="font-size:22px;font-weight:700;margin-top:4px;">-</div>
+      <div id="gbBestSellSite" style="font-size:12px;opacity:.75;">-</div>
+    </div>
+  </div>
+
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:14px;">
+      <thead>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.15);text-align:left;opacity:.8;">
+          <th style="padding:8px;">Site</th>
+          <th style="padding:8px;">Alış (TL)</th>
+          <th style="padding:8px;">Satış (TL)</th>
+        </tr>
+      </thead>
+      <tbody id="gbOffersBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+(async function initGbBoard() {
+  const select = document.getElementById("gbServerSelect");
+  const meta = document.getElementById("gbSyncMeta");
+  const bestBuyEl = document.getElementById("gbBestBuy");
+  const bestBuySiteEl = document.getElementById("gbBestBuySite");
+  const bestSellEl = document.getElementById("gbBestSell");
+  const bestSellSiteEl = document.getElementById("gbBestSellSite");
+  const tbody = document.getElementById("gbOffersBody");
+
   try {
-    const res = await fetch(URL, { cache: "no-store" });
-    if (!res.ok) return;
+    const res = await fetch("/prices.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     const servers = data?.servers || {};
+    const names = Object.keys(servers);
+    if (!names.length) return;
 
     window.__USKOPANEL_PRICES__ = data;
+    meta.textContent = "Son güncelleme: " + new Date(data.syncedAt).toLocaleString("tr-TR");
 
-    // Sayfadaki sunucu seçici varsa adını yakala, yoksa ilk sunucuyu al
-    const selectEl =
-      document.querySelector("#serverSelect, [data-server-select], select[name*='server' i]");
-    const activeServer =
-      (selectEl && selectEl.value && servers[selectEl.value] && selectEl.value) ||
-      Object.keys(servers)[0];
+    select.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join("");
 
-    const applyServer = (srvName) => {
-      const info = servers[srvName];
-      if (!info) return;
+    const render = (name) => {
+      const s = servers[name];
+      if (!s) return;
 
-      const sellPrice = info.bestSell?.price ?? null;
-      const buyPrice = info.cheapestBuy?.price ?? null;
+      const buy = s.cheapestBuy;
+      const sell = s.bestSell;
 
-      // GB fiyat inputu varsa doldur ve hesaplamayı tetikle
-      const gbInput =
-        document.querySelector("#gbPriceInput, #gbPrice, input[name*='gb' i], input[data-gb-price]");
-      if (gbInput && sellPrice != null) {
-        gbInput.value = sellPrice;
+      bestBuyEl.textContent = buy?.price != null ? `${buy.price} TL` : "-";
+      bestBuySiteEl.textContent = buy?.label || buy?.site || "-";
+
+      bestSellEl.textContent = sell?.price != null ? `${sell.price} TL` : "-";
+      bestSellSiteEl.textContent = sell?.label || sell?.site || "-";
+
+      const offers = Array.isArray(s.offers) ? s.offers : [];
+      tbody.innerHTML = offers.map(o => `
+        <tr style="border-bottom:1px solid rgba(255,255,255,.07);">
+          <td style="padding:8px;">${o.label || o.site}</td>
+          <td style="padding:8px;">${o.buy ?? "-"}</td>
+          <td style="padding:8px;">${o.sell ?? "-"}</td>
+        </tr>
+      `).join("");
+
+      // Sayfada mevcut komisyon/GB hesaplayıcı inputu varsa otomatik besle
+      const gbInput = document.querySelector("#gbPriceInput, #gbPrice, input[data-gb-price]");
+      if (gbInput && sell?.price != null) {
+        gbInput.value = sell.price;
         gbInput.dispatchEvent(new Event("input", { bubbles: true }));
         gbInput.dispatchEvent(new Event("change", { bubbles: true }));
       }
-
-      // Alış / Satış göstergeleri varsa güncelle
-      document.querySelectorAll("[data-price-sell]").forEach((el) => {
-        if (sellPrice != null) el.textContent = sellPrice;
-      });
-      document.querySelectorAll("[data-price-buy]").forEach((el) => {
-        if (buyPrice != null) el.textContent = buyPrice;
-      });
-
-      const updatedEl = document.querySelector("[data-prices-updated]");
-      if (updatedEl && data.syncedAt) {
-        updatedEl.textContent = new Date(data.syncedAt).toLocaleTimeString("tr-TR", {
-          hour: "2-digit",
-          minute: "2-digit"
-        });
-      }
-
       if (typeof window.recalc === "function") window.recalc();
     };
 
-    if (selectEl) {
-      selectEl.addEventListener("change", () => applyServer(selectEl.value));
-    }
-
-    if (activeServer) applyServer(activeServer);
-  } catch (err) {
-    console.warn("prices.json okunamadı:", err);
+    const preferred = names.includes("Agartha") ? "Agartha" : names[0];
+    select.value = preferred;
+    select.addEventListener("change", () => render(select.value));
+    render(preferred);
+  } catch (e) {
+    meta.textContent = "Fiyatlar yüklenemedi: " + e.message;
   }
 })();
 </script>
