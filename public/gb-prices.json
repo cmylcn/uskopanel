@@ -1,0 +1,10 @@
+{
+  "updatedAt": "2026-12-29T17:57:00.000Z",
+  "source": "manual-seed",
+  "items": [
+    { "server": "Agartha", "buy": 0, "sell": 0, "site": "bynogame" },
+    { "server": "Pandora", "buy": 0, "sell": 0, "site": "bynogame" },
+    { "server": "Zero", "buy": 0, "sell": 0, "site": "bynogame" },
+    { "server": "Felis", "buy": 0, "sell": 0, "site": "bynogame" }
+  ]
+}
