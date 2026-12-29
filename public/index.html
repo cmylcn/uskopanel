@@ -101,7 +101,7 @@
         <div id="kcPresets" class="mt-2.5 flex flex-wrap gap-1.5"></div>
       </div>
 
-      <!-- USKOPANEL GB FİYAT PANELİ (eski reklam şeridi yerine) -->
+      <!-- USKOPANEL GB FİYAT PANELİ -->
       <section id="gbPricesSection" class="glass rounded-2xl p-3.5">
         <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -579,20 +579,19 @@
         return partial || names[0];
       };
 
-      try {
-        const res = await fetch('/prices.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        window.__USKOPANEL_PRICES__ = data;
+      let cachedData = null;
+
+      const render = name => {
+        const data = cachedData;
+        if (!data) return;
 
         const stamp = data.syncedAt || data.updated_at;
         meta.textContent = stamp ? 'Son güncelleme: ' + new Date(stamp).toLocaleString('tr-TR') : 'Güncel';
 
         const servers = data?.servers && typeof data.servers === 'object' ? data.servers : null;
         if (!servers || !Object.keys(servers).length) {
-          select.innerHTML = '<option value="Carnac">Carnac</option>';
           const buy = Number(data.gb_tl ?? data.gbPrice ?? data.gb ?? 0) || null;
-          const sell = Number(data.gb_sell_tl ?? data.gb_tl ?? 0) || null;
+          const sell = Number(data.gb_sell_tl ?? 0) || null;
           bestBuyEl.textContent = buy ? `${buy.toFixed(2)} TL` : '-';
           bestBuySiteEl.textContent = 'prices.json';
           bestSellEl.textContent = sell ? `${sell.toFixed(2)} TL` : '-';
@@ -604,107 +603,76 @@
           return;
         }
 
-        const names = Object.keys(servers);
-        select.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join('');
+        const s = servers[name] || {};
+        const offers = Array.isArray(s.offers) ? s.offers : [];
 
-        const render = name => {
-          const s = servers[name] || {};
-          const rawOffers = Array.isArray(s.offers) ? s.offers : [];
+        // En İyi Alış (Site Alır): en yüksek buy
+        const bestBuy = offers.reduce((a, b) => {
+          const bv = Number(b.buy);
+          const av = Number(a?.buy ?? -1);
+          return Number.isFinite(bv) && bv > av ? b : a;
+        }, null);
 
-          // Kaynakta buy/sell ters gelmişse (buy < sell iken yüksek alış / düşük satış görünüyorsa) normalize et
-          const offers = rawOffers.map(o => {
-            const rawBuy = Number(o.buy);
-            const rawSell = Number(o.sell);
-            const hasBuy = Number.isFinite(rawBuy) && rawBuy > 0;
-            const hasSell = Number.isFinite(rawSell) && rawSell > 0;
-            if (hasBuy && hasSell && rawBuy < rawSell) {
-              return { ...o, buy: rawSell, sell: rawBuy };
-            }
-            return o;
-          });
+        // En İyi Satış (Site Satar): en yüksek sell
+        const bestSell = offers.reduce((a, b) => {
+          const bv = Number(b.sell);
+          const av = Number(a?.sell ?? -1);
+          return Number.isFinite(bv) && bv > av ? b : a;
+        }, null);
 
-          const bestBuy = offers.reduce((a, b) => {
-            const bv = Number(b.buy);
-            const av = Number(a?.buy ?? -1);
-            return Number.isFinite(bv) && bv > av ? b : a;
-          }, null);
+        bestBuyEl.textContent = bestBuy?.buy != null ? `${Number(bestBuy.buy).toFixed(2)} TL` : '-';
+        bestBuySiteEl.textContent = bestBuy?.label || bestBuy?.site || '-';
+        bestSellEl.textContent = bestSell?.sell != null ? `${Number(bestSell.sell).toFixed(2)} TL` : '-';
+        bestSellSiteEl.textContent = bestSell?.label || bestSell?.site || '-';
 
-          const bestSell = offers.reduce((a, b) => {
-            const bv = Number(b.sell);
-            const av = Number(a?.sell ?? Infinity);
-            return Number.isFinite(bv) && bv > 0 && bv < av ? b : a;
-          }, null);
+        tbody.innerHTML = offers.map(o => `
+          <tr>
+            <td class="px-3 py-1.5 font-semibold text-white">${o.label || o.site || '-'}</td>
+            <td class="mono px-3 py-1.5 text-emerald-300">${o.buy ?? '-'}</td>
+            <td class="mono px-3 py-1.5 text-amber-300">${o.sell ?? '-'}</td>
+          </tr>
+        `).join('');
 
-          bestBuyEl.textContent = bestBuy?.buy != null ? `${Number(bestBuy.buy).toFixed(2)} TL` : '-';
-          bestBuySiteEl.textContent = bestBuy?.label || bestBuy?.site || '-';
-          bestSellEl.textContent = bestSell?.sell != null ? `${Number(bestSell.sell).toFixed(2)} TL` : '-';
-          bestSellSiteEl.textContent = bestSell?.label || bestSell?.site || '-';
-
-          tbody.innerHTML = offers.map(o => `
-            <tr>
-              <td class="px-3 py-1.5 font-semibold text-white">${o.label || o.site || '-'}</td>
-              <td class="mono px-3 py-1.5 text-emerald-300">${o.buy ?? '-'}</td>
-              <td class="mono px-3 py-1.5 text-amber-300">${o.sell ?? '-'}</td>
-            </tr>
-          `).join('');
-
-          const gbPrice = Number(bestBuy?.buy ?? bestSell?.sell ?? s.gb_tl ?? 0);
-          if (gbPrice > 0 && $('gbPriceInput')) {
-            $('gbPriceInput').value = gbPrice;
-            window.recalc?.();
-          }
-        };
-
-        const preferred = pickServer(names);
-        select.value = preferred;
-        select.addEventListener('change', () => render(select.value));
-        render(preferred);
-      } catch (e) {
-        meta.textContent = 'Fiyatlar yüklenemedi: ' + e.message;
-      }
-    })();
-
-    async function syncPanelPrices() {
-      const readNum = (obj, keys) => {
-        for (const k of keys) {
-          const v = Number(obj?.[k]);
-          if (Number.isFinite(v) && v > 0) return v;
+        // GB hesaplayıcısını sitenin alış fiyatından (bestBuy.buy) güncelle
+        const siteBuyPrice = Number(bestBuy?.buy ?? s.gb_tl ?? 0);
+        if (siteBuyPrice > 0 && $('gbPriceInput')) {
+          $('gbPriceInput').value = siteBuyPrice;
+          window.recalc?.();
         }
-        return null;
       };
 
-      try {
-        const res = await fetch('/prices.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
+      async function loadGb() {
+        try {
+          const res = await fetch('/prices.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          cachedData = data;
+          window.__USKOPANEL_PRICES__ = data;
 
-        const kcTl = readNum(data, ['kc_tl', 'kcPrice', 'kc', 'cash_tl']);
-        const gbTl = readNum(data, ['gb_tl', 'gbPrice', 'gb', 'goldbar_tl']);
-        const mTl = gbTl ? gbTl / 100 : readNum(data, ['m_tl', 'mPrice', 'coins_m_tl']);
+          const servers = data?.servers && typeof data.servers === 'object' ? data.servers : null;
+          if (!servers || !Object.keys(servers).length) {
+            if (!select.options.length) {
+              select.innerHTML = '<option value="Carnac">Carnac</option>';
+            }
+            render('Carnac');
+            return;
+          }
 
-        if (kcTl) window.USKOPANEL_KC_TL = kcTl;
-        if (mTl) window.USKOPANEL_M_TL = mTl;
-
-        if (kcTl && $('kcInput') && $('tlInput')) {
-          const kc = Number($('kcInput').value) || 400;
-          $('tlInput').value = (kc * kcTl).toFixed(2);
+          const names = Object.keys(servers);
+          const current = select.value;
+          select.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join('');
+          const chosen = current && names.includes(current) ? current : pickServer(names);
+          select.value = chosen;
+          render(chosen);
+        } catch (e) {
+          meta.textContent = 'Fiyatlar yüklenemedi: ' + e.message;
         }
-        if (gbTl && $('gbPriceInput')) {
-          $('gbPriceInput').value = gbTl;
-        }
-        if (data.updated_at && $('gbSyncMeta')) {
-          $('gbSyncMeta').textContent = 'Son güncelleme: ' + data.updated_at;
-        }
+      }
 
-        window.recalc?.();
-        window.dispatchEvent(new CustomEvent('uskopanel:prices', {
-          detail: { kcTl, gbTl, mTl, raw: data }
-        }));
-      } catch {}
-    }
-
-    syncPanelPrices();
-    setInterval(syncPanelPrices, 60 * 1000);
+      select.addEventListener('change', () => render(select.value));
+      await loadGb();
+      setInterval(loadGb, 60 * 1000);
+    })();
   </script>
 </body>
 </html>
