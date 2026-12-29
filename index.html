@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-0: #05070e;
@@ -61,10 +61,10 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <div class="flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs">
-          <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
-          <span class="text-[10px] font-bold uppercase text-emerald-300/80">TSİ</span>
-          <span id="tsiClock" class="mono font-bold text-emerald-200">--:--:--</span>
+        <div class="flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1.5 text-sm">
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+          <span class="text-xs font-extrabold uppercase text-emerald-300/85">TSİ</span>
+          <span id="tsiClock" class="mono text-base font-extrabold text-emerald-200">--:--:--</span>
         </div>
         <button id="loginBtn" type="button" class="rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-3.5 py-1.5 text-xs font-extrabold text-slate-950 transition hover:brightness-110">
           Giriş / Kayıt
@@ -166,10 +166,10 @@
       <div class="glass shrink-0 rounded-2xl p-3.5">
         <div class="mb-2 flex items-center justify-between">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Pazar Kesinti</h2>
-          <div class="flex items-center gap-1.5 text-[11px]">
+          <div class="flex items-center gap-1.5 text-xs">
             <span class="text-slate-400">Vergi %</span>
             <input id="marketTaxInput" type="number" min="0" max="50" step="0.5" value="3"
-              class="mono w-14 rounded-lg border border-white/15 bg-slate-950/70 px-1.5 py-0.5 text-center font-bold text-amber-300 outline-none" />
+              class="mono w-16 rounded-lg border border-white/15 bg-slate-950/70 px-2 py-0.5 text-center text-sm font-bold text-amber-300 outline-none" />
           </div>
         </div>
         <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -187,26 +187,26 @@
         </div>
       </div>
 
-      <!-- Event Alarm (toggle-switch cards) -->
+      <!-- Event Alarm (toggle-switch cards, larger timers) -->
       <div class="glass flex flex-1 flex-col rounded-2xl p-3.5 xl:min-h-0">
-        <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <h2 id="alarmHeading" class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">Event Alarm (1DK)</h2>
+        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <h2 id="alarmHeading" class="text-sm font-extrabold uppercase tracking-wider text-cyan-300">Event Alarm (1DK)</h2>
           <div class="flex flex-wrap items-center gap-1.5">
-            <select id="leadSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-2 py-1 text-[11px] font-bold text-white outline-none">
+            <select id="leadSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1.5 text-xs font-extrabold text-white outline-none">
               <option value="1" selected>1 dk</option>
               <option value="3">3 dk</option>
               <option value="5">5 dk</option>
               <option value="10">10 dk</option>
             </select>
-            <button id="enableAllBtn" type="button" class="rounded-lg bg-emerald-400 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 hover:brightness-110">Tümünü Aç</button>
-            <button id="disableAllBtn" type="button" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:bg-white/10">Kapat</button>
-            <select id="soundSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-2 py-1 text-[11px] font-bold text-white outline-none">
+            <button id="enableAllBtn" type="button" class="rounded-lg bg-emerald-400 px-2.5 py-1.5 text-xs font-extrabold text-slate-950 hover:brightness-110">Tümünü Aç</button>
+            <button id="disableAllBtn" type="button" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:bg-white/10">Kapat</button>
+            <select id="soundSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1.5 text-xs font-extrabold text-white outline-none">
               <option value="chime" selected>Çan</option>
               <option value="pulse">Bip</option>
               <option value="synth">Siren</option>
             </select>
-            <button id="testSoundBtn" type="button" class="rounded-lg border border-amber-400/40 bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold text-amber-200 hover:bg-amber-400/25">Test</button>
-            <button id="permBtn" type="button" class="rounded-lg border border-cyan-400/40 bg-cyan-400/15 px-2.5 py-1 text-[11px] font-bold text-cyan-200 hover:bg-cyan-400/25">İzin</button>
+            <button id="testSoundBtn" type="button" class="rounded-lg border border-amber-400/40 bg-amber-400/15 px-2.5 py-1.5 text-xs font-bold text-amber-200 hover:bg-amber-400/25">Test</button>
+            <button id="permBtn" type="button" class="rounded-lg border border-cyan-400/40 bg-cyan-400/15 px-2.5 py-1.5 text-xs font-bold text-cyan-200 hover:bg-cyan-400/25">İzin</button>
             <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.7" class="w-16 accent-amber-400" title="Ses" />
           </div>
         </div>
@@ -339,32 +339,32 @@
       wrap.innerHTML = '';
       EVENTS.forEach(ev => {
         const card = document.createElement('div');
-        card.className = 'rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2';
+        card.className = 'rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5';
         const slots = ev.times.map(t => {
           const key = `${ev.id}_${t}`, on = !!state.active[key];
           return `
             <button type="button" role="switch" aria-checked="${on}" data-key="${key}"
-              class="alarm-toggle mono flex items-center gap-2 rounded-xl border px-2.5 py-1 text-[11px] font-bold transition ${
+              class="alarm-toggle mono flex items-center gap-2.5 rounded-xl border px-3 py-1.5 text-sm font-bold transition ${
                 on
                   ? 'border-amber-400/60 bg-amber-400/15 text-amber-200'
                   : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/25'
               }">
-              <span class="text-white">${t}</span>
-              <span id="cd_${ev.id}_${t.replace(':','')}" class="${on ? 'text-emerald-300' : 'text-slate-500'}">--:--:--</span>
-              <span class="inline-flex h-4 w-8 items-center rounded-full p-0.5 transition ${on ? 'bg-amber-400 justify-end' : 'bg-slate-700 justify-start'}">
-                <span class="flex h-3 w-3 items-center justify-center rounded-full bg-slate-950 text-[8px] font-black text-amber-400">${on ? '✓' : ''}</span>
+              <span class="font-extrabold text-white">${t}</span>
+              <span id="cd_${ev.id}_${t.replace(':','')}" class="text-xs font-extrabold ${on ? 'text-emerald-300' : 'text-slate-500'}">--:--:--</span>
+              <span class="inline-flex h-5 w-10 items-center rounded-full p-0.5 transition ${on ? 'bg-amber-400 justify-end' : 'bg-slate-700 justify-start'}">
+                <span class="flex h-4 w-4 items-center justify-center rounded-full bg-slate-950 text-[10px] font-black text-amber-400">${on ? '✓' : ''}</span>
               </span>
             </button>
           `;
         }).join('');
         card.innerHTML = `
-          <div class="mb-1.5 flex items-center justify-between">
+          <div class="mb-2 flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="rounded bg-cyan-400/15 px-1.5 py-0.5 text-[10px] font-black text-cyan-300">${ev.tag}</span>
-              <span class="text-xs font-bold text-white">${ev.name}</span>
+              <span class="rounded bg-cyan-400/15 px-2 py-0.5 text-xs font-black text-cyan-300">${ev.tag}</span>
+              <span class="text-sm font-extrabold text-white">${ev.name}</span>
             </div>
           </div>
-          <div class="flex flex-wrap gap-1.5">${slots}</div>
+          <div class="flex flex-wrap gap-2">${slots}</div>
         `;
         wrap.appendChild(card);
       });
