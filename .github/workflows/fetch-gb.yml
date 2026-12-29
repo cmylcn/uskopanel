@@ -13,11 +13,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: node scripts/fetch-gb.mjs
-      - run: |
+
+      - name: Fetch GB prices from relay
+        env:
+          GB_FEED_URL: ${{ secrets.GB_FEED_URL }}
+        run: node scripts/fetch-gb.mjs
+
+      - name: Commit updated prices
+        run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
