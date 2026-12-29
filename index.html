@@ -478,14 +478,39 @@ hesapla();
 renderAlarms();
 setInterval(updateClocks, 1000);
 </script>
-  <div id="auth-bar" style="position:fixed;top:12px;right:12px;z-index:9999;display:flex;gap:8px;align-items:center;background:#111520;border:1px solid #1e2638;padding:8px 12px;border-radius:10px;color:#e6edf7;font-size:13px;">
-  <input id="auth-email" type="email" placeholder="e-posta" style="padding:6px 8px;border-radius:6px;border:1px solid #2b354d;background:#0d111a;color:#fff;">
-  <input id="auth-pass" type="password" placeholder="şifre" style="padding:6px 8px;border-radius:6px;border:1px solid #2b354d;background:#0d111a;color:#fff;">
-  <button id="btn-login" type="button" style="padding:6px 10px;cursor:pointer;">Giriş</button>
-  <button id="btn-signup" type="button" style="padding:6px 10px;cursor:pointer;">Kayıt</button>
-  <button id="btn-save" type="button" style="padding:6px 10px;cursor:pointer;display:none;">Kaydet</button>
-  <button id="btn-logout" type="button" style="padding:6px 10px;cursor:pointer;display:none;">Çıkış</button>
-  <span id="auth-status" style="color:#94a3b8;">Misafir</span>
+  <button id="auth-fab" type="button" style="position:fixed;bottom:16px;right:16px;z-index:9998;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid #2b354d;background:#111520;color:#e6edf7;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.45);">
+  <span id="auth-dot" style="width:8px;height:8px;border-radius:50%;background:#64748b;"></span>
+  <span id="auth-fab-text">Giriş Yap</span>
+</button>
+
+<div id="auth-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
+  <div style="width:100%;max-width:360px;background:#111520;border:1px solid #232d45;border-radius:14px;padding:20px;color:#e6edf7;box-shadow:0 20px 50px rgba(0,0,0,0.6);font-family:inherit;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <strong style="font-size:15px;color:#f59e0b;">USKO PANEL BULUT HESAP</strong>
+      <button id="auth-close" type="button" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;line-height:1;">&times;</button>
+    </div>
+
+    <div id="auth-guest-view" style="display:flex;flex-direction:column;gap:10px;">
+      <input id="auth-email" type="email" placeholder="E-posta adresin" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid #2b354d;background:#0b0f17;color:#fff;font-size:13px;outline:none;">
+      <input id="auth-pass" type="password" placeholder="Şifren" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid #2b354d;background:#0b0f17;color:#fff;font-size:13px;outline:none;">
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button id="btn-login" type="button" style="flex:1;padding:10px;border-radius:8px;border:none;background:#f59e0b;color:#0b0f17;font-weight:700;font-size:13px;cursor:pointer;">Giriş Yap</button>
+        <button id="btn-signup" type="button" style="flex:1;padding:10px;border-radius:8px;border:1px solid #2b354d;background:#1a2234;color:#e6edf7;font-weight:600;font-size:13px;cursor:pointer;">Kayıt Ol</button>
+      </div>
+    </div>
+
+    <div id="auth-user-view" style="display:none;flex-direction:column;gap:10px;">
+      <div style="padding:10px 12px;border-radius:8px;background:#0b0f17;border:1px solid #1e2638;font-size:13px;color:#94a3b8;">
+        Aktif hesap:<br><strong id="auth-user-email" style="color:#22c55e;"></strong>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button id="btn-save" type="button" style="flex:1;padding:10px;border-radius:8px;border:none;background:#22c55e;color:#052e16;font-weight:700;font-size:13px;cursor:pointer;">Buluta Kaydet</button>
+        <button id="btn-logout" type="button" style="flex:1;padding:10px;border-radius:8px;border:1px solid #3f1d24;background:#2a1217;color:#f87171;font-weight:600;font-size:13px;cursor:pointer;">Çıkış Yap</button>
+      </div>
+    </div>
+
+    <div id="auth-status" style="margin-top:12px;font-size:12px;color:#94a3b8;text-align:center;min-height:16px;"></div>
+  </div>
 </div>
 
 <script type="module">
@@ -496,7 +521,16 @@ setInterval(updateClocks, 1000);
   const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   const el = (id) => document.getElementById(id);
-  const setStatus = (msg) => { el("auth-status").textContent = msg; };
+  const setStatus = (msg, color = "#94a3b8") => {
+    el("auth-status").textContent = msg;
+    el("auth-status").style.color = color;
+  };
+
+  el("auth-fab").onclick = () => { el("auth-modal").style.display = "flex"; };
+  el("auth-close").onclick = () => { el("auth-modal").style.display = "none"; };
+  el("auth-modal").onclick = (e) => {
+    if (e.target.id === "auth-modal") el("auth-modal").style.display = "none";
+  };
 
   function collectPanelState() {
     const inputs = {};
@@ -520,17 +554,18 @@ setInterval(updateClocks, 1000);
 
   async function syncUI(session) {
     const loggedIn = Boolean(session?.user);
-    el("btn-save").style.display = loggedIn ? "inline-block" : "none";
-    el("btn-logout").style.display = loggedIn ? "inline-block" : "none";
-    el("btn-login").style.display = loggedIn ? "none" : "inline-block";
-    el("btn-signup").style.display = loggedIn ? "none" : "inline-block";
+    el("auth-guest-view").style.display = loggedIn ? "none" : "flex";
+    el("auth-user-view").style.display = loggedIn ? "flex" : "none";
+    el("auth-dot").style.background = loggedIn ? "#22c55e" : "#64748b";
+    el("auth-fab-text").textContent = loggedIn ? "Hesabım" : "Giriş Yap";
 
     if (!loggedIn) {
-      setStatus("Misafir");
+      el("auth-user-email").textContent = "";
+      setStatus("");
       return;
     }
 
-    setStatus(session.user.email);
+    el("auth-user-email").textContent = session.user.email;
     const { data, error } = await supabase
       .from("user_panel_data")
       .select("payload")
@@ -544,14 +579,14 @@ setInterval(updateClocks, 1000);
     const email = el("auth-email").value.trim();
     const password = el("auth-pass").value;
     const { error } = await supabase.auth.signUp({ email, password });
-    setStatus(error ? error.message : "Kayıt tamam, maili kontrol et");
+    setStatus(error ? error.message : "Kayıt tamam, mailini onayla!", error ? "#f87171" : "#22c55e");
   };
 
   el("btn-login").onclick = async () => {
     const email = el("auth-email").value.trim();
     const password = el("auth-pass").value;
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setStatus(error ? error.message : "Giriş yapıldı");
+    setStatus(error ? error.message : "Giriş başarılı", error ? "#f87171" : "#22c55e");
   };
 
   el("btn-save").onclick = async () => {
@@ -561,11 +596,12 @@ setInterval(updateClocks, 1000);
     const { error } = await supabase
       .from("user_panel_data")
       .upsert({ user_id: user.id, payload, updated_at: new Date().toISOString() });
-    setStatus(error ? "Kayıt hatası" : "Buluta kaydedildi");
+    setStatus(error ? "Kayıt hatası" : "Ayarlar buluta kaydedildi!", error ? "#f87171" : "#22c55e");
   };
 
   el("btn-logout").onclick = async () => {
     await supabase.auth.signOut();
+    setStatus("Çıkış yapıldı", "#94a3b8");
   };
 
   supabase.auth.onAuthStateChange((_event, session) => syncUI(session));
