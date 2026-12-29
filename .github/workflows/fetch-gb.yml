@@ -1,39 +1,34 @@
-import fs from "node:fs";
-import path from "node:path";
+name: Fetch GB Prices
 
-const FEED_URL = process.env.GB_FEED_URL;
-const OUT_FILE = path.resolve("public/gb-prices.json");
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
 
-if (!FEED_URL) {
-  console.warn("GB_FEED_URL tanimli degil, mevcut gb-prices.json korundu.");
-  process.exit(0);
-}
+permissions:
+  contents: write
 
-const res = await fetch(FEED_URL, { headers: { accept: "application/json" } });
-if (!res.ok) {
-  throw new Error(`Feed hatasi: HTTP ${res.status}`);
-}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-const data = await res.json();
-const items = Array.isArray(data?.items) ? data.items : [];
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
-if (!items.length) {
-  console.warn("Feed bos dondu, mevcut gb-prices.json korundu.");
-  process.exit(0);
-}
+      - name: Fetch GB prices from relay
+        env:
+          GB_FEED_URL: ${{ secrets.GB_FEED_URL }}
+        run: node scripts/fetch-gb.mjs
 
-fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
-fs.writeFileSync(
-  OUT_FILE,
-  JSON.stringify(
-    {
-      updatedAt: data.updatedAt || new Date().toISOString(),
-      source: data.source || "relay",
-      items
-    },
-    null,
-    2
-  )
-);
-
-console.log(`Guncellendi: ${items.length} satir`);
+      - name: Commit updated prices
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/gb-prices.json
+            git commit -m "chore: update gb prices"
+            git push
+          fi
