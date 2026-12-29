@@ -27,6 +27,7 @@
         radial-gradient(640px 420px at 52% 108%, rgba(168, 85, 247, 0.18), transparent 60%),
         var(--bg-0);
       min-height: 100dvh;
+      overflow-x: hidden;
     }
     .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
     .glass {
@@ -43,6 +44,24 @@
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.25); border-radius: 999px; }
+
+    .side-ad-rail {
+      position: fixed;
+      top: 60px;
+      bottom: 12px;
+      width: 136px;
+      z-index: 20;
+      display: none;
+    }
+    @media (min-width: 1580px) {
+      .side-ad-rail {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .side-ad-left { left: 10px; }
+      .side-ad-right { right: 10px; }
+    }
 
     @media (min-width: 1280px) {
       .left-equal-panel .card-scale {
@@ -260,6 +279,37 @@
           </div>
         </div>
         <div id="eventList" class="grid flex-1 grid-cols-1 gap-2 overflow-y-auto pr-1"></div>
+      </div>
+    </aside>
+
+    <!-- Sol ve Sağ Dikey Reklam / İş Birliği Alanları -->
+    <aside class="side-ad-rail side-ad-left glass rounded-2xl p-3 text-center" aria-label="Sol Sponsor Alanı">
+      <div class="space-y-2.5">
+        <span class="inline-block rounded bg-amber-400/15 px-2 py-0.5 text-[10px] font-black uppercase text-amber-300 ring-1 ring-amber-400/30">Sponsor</span>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-white">Reklam &amp; İş Birliği</div>
+        <p class="text-[11px] leading-snug text-slate-400">Sol dikey banner, GB/KC vitrini veya sunucu sponsorluğu.</p>
+      </div>
+      <div class="space-y-2">
+        <div class="rounded-xl border border-white/10 bg-slate-950/60 px-2 py-2 text-[10px] text-slate-400">Dikey Alan · Açık</div>
+        <a href="mailto:iletisim@uskopanel.com?subject=USKOPANEL%20Sol%20Sponsorluk"
+          class="block rounded-xl border border-amber-400/40 bg-amber-400/15 px-2.5 py-2 text-[11px] font-extrabold text-amber-200 transition hover:bg-amber-400/25">
+          Başvur
+        </a>
+      </div>
+    </aside>
+
+    <aside class="side-ad-rail side-ad-right glass rounded-2xl p-3 text-center" aria-label="Sağ Sponsor Alanı">
+      <div class="space-y-2.5">
+        <span class="inline-block rounded bg-cyan-400/15 px-2 py-0.5 text-[10px] font-black uppercase text-cyan-300 ring-1 ring-cyan-400/30">Partner</span>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-white">Klan &amp; Yayın</div>
+        <p class="text-[11px] leading-snug text-slate-400">Sağ dikey banner, etkinlik duyurusu ve özel iş birliği.</p>
+      </div>
+      <div class="space-y-2">
+        <div class="rounded-xl border border-white/10 bg-slate-950/60 px-2 py-2 text-[10px] text-slate-400">Dikey Alan · Açık</div>
+        <a href="mailto:iletisim@uskopanel.com?subject=USKOPANEL%20Sag%20Sponsorluk"
+          class="block rounded-xl border border-cyan-400/40 bg-cyan-400/15 px-2.5 py-2 text-[11px] font-extrabold text-cyan-200 transition hover:bg-cyan-400/25">
+          İletişim
+        </a>
       </div>
     </aside>
   </main>
