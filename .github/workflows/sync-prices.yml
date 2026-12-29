@@ -1,8 +1,8 @@
 name: Sync GB Prices
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
+schedule:
+      - cron: "*/1 * * * *" # her 10 dk (test için */5 yapabilirsin)
   workflow_dispatch:
 
 permissions:
