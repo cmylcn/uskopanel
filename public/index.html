@@ -56,8 +56,8 @@
     @media (min-width: 1580px) {
       .side-ad-rail {
         display: flex;
-        align-items: center;
-        justify-content: center;
+        flex-direction: column;
+        justify-content: space-between;
       }
       .side-ad-left { left: 10px; }
       .side-ad-right { right: 10px; }
@@ -282,17 +282,29 @@
       </div>
     </aside>
 
-    <!-- Sol ve Sağ Dikey Reklam / İletişim Alanları -->
-    <aside class="side-ad-rail side-ad-left glass rounded-2xl p-3 text-center" aria-label="Sol Reklam ve İletişim">
+    <!-- Sol ve Sağ Dikey Reklam / İş Birliği Alanları -->
+    <aside class="side-ad-rail side-ad-left glass rounded-2xl p-3 text-center" aria-label="Sol Sponsor Alanı">
+      <div class="space-y-2">
+        <span class="inline-block rounded bg-amber-400/15 px-2 py-0.5 text-[10px] font-black uppercase text-amber-300 ring-1 ring-amber-400/30">Sponsor</span>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-white">Reklam &amp; İş Birliği</div>
+        <p class="text-[11px] leading-snug text-slate-400">Sol dikey banner, GB/KC vitrini veya sunucu sponsorluğu.</p>
+      </div>
       <div class="break-words text-[11px] font-semibold leading-relaxed text-slate-300">
         Reklam &amp; İletişim - Mail : cmylcn33@gmail.com * Discord : tricksterwashere
       </div>
+      <div class="rounded-xl border border-white/10 bg-slate-950/60 px-2 py-2 text-[10px] text-slate-400">Dikey Alan · Açık</div>
     </aside>
 
-    <aside class="side-ad-rail side-ad-right glass rounded-2xl p-3 text-center" aria-label="Sağ Reklam ve İletişim">
+    <aside class="side-ad-rail side-ad-right glass rounded-2xl p-3 text-center" aria-label="Sağ Sponsor Alanı">
+      <div class="space-y-2">
+        <span class="inline-block rounded bg-cyan-400/15 px-2 py-0.5 text-[10px] font-black uppercase text-cyan-300 ring-1 ring-cyan-400/30">Partner</span>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-white">Klan &amp; Yayın</div>
+        <p class="text-[11px] leading-snug text-slate-400">Sağ dikey banner, etkinlik duyurusu ve özel iş birliği.</p>
+      </div>
       <div class="break-words text-[11px] font-semibold leading-relaxed text-slate-300">
         Reklam &amp; İletişim - Mail : cmylcn33@gmail.com * Discord : tricksterwashere
       </div>
+      <div class="rounded-xl border border-white/10 bg-slate-950/60 px-2 py-2 text-[10px] text-slate-400">Dikey Alan · Açık</div>
     </aside>
   </main>
 
