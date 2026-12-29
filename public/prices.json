@@ -1,0 +1,625 @@
+{
+  "updatedAt": "2026-12-29T20:11:47Z",
+  "syncedAt": "2026-12-29T20:12:07.446Z",
+  "servers": {
+    "Atlas": {
+      "unit": "1 GB (100M)",
+      "cheapestBuy": {
+        "site": "kopazar",
+        "label": "Kopazar",
+        "price": 1100,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "bestSell": {
+        "site": "sonteklif",
+        "label": "SonTeklif",
+        "price": 1000,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "offers": [
+        {
+          "site": "sonteklif",
+          "label": "SonTeklif",
+          "buy": 1150,
+          "sell": 1000,
+          "stale": false
+        },
+        {
+          "site": "bynogame",
+          "label": "ByNoGame",
+          "buy": 1170,
+          "sell": 1000,
+          "stale": false
+        },
+        {
+          "site": "kopazar",
+          "label": "Kopazar",
+          "buy": 1100,
+          "sell": 1000,
+          "stale": false
+        },
+        {
+          "site": "klasgame",
+          "label": "Klasgame",
+          "buy": 1150,
+          "sell": 950,
+          "stale": false
+        },
+        {
+          "site": "gamesatis",
+          "label": "GameSatış",
+          "buy": 1100,
+          "sell": 975,
+          "stale": false
+        },
+        {
+          "site": "kabasakal",
+          "label": "Kabasakal Online",
+          "buy": 1100,
+          "sell": 950,
+          "stale": false
+        },
+        {
+          "site": "oyunfor",
+          "label": "Oyunfor",
+          "buy": 1100,
+          "sell": 850,
+          "stale": false
+        }
+      ]
+    },
+    "Oracle": {
+      "unit": "1 GB (100M)",
+      "cheapestBuy": {
+        "site": "kopazar",
+        "label": "Kopazar",
+        "price": 1300,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "bestSell": {
+        "site": "sonteklif",
+        "label": "SonTeklif",
+        "price": 1200,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "offers": [
+        {
+          "site": "romaelit",
+          "label": "RomaElit",
+          "buy": 1300,
+          "sell": 1200,
+          "stale": false
+        },
+        {
+          "site": "sonteklif",
+          "label": "SonTeklif",
+          "buy": 1350,
+          "sell": 1200,
+          "stale": false
+        },
+        {
+          "site": "bynogame",
+          "label": "ByNoGame",
+          "buy": 1330,
+          "sell": 1180,
+          "stale": false
+        },
+        {
+          "site": "kopazar",
+          "label": "Kopazar",
+          "buy": 1300,
+          "sell": 1200,
+          "stale": false
+        },
+        {
+          "site": "klasgame",
+          "label": "Klasgame",
+          "buy": 1320,
+          "sell": 1120,
+          "stale": false
+        },
+        {
+          "site": "gamesatis",
+          "label": "GameSatış",
+          "buy": 1300,
+          "sell": 1150,
+          "stale": false
+        },
+        {
+          "site": "kabasakal",
+          "label": "Kabasakal Online",
+          "buy": 1350,
+          "sell": 1200,
+          "stale": false
+        },
+        {
+          "site": "oyunfor",
+          "label": "Oyunfor",
+          "buy": 1300,
+          "sell": 1050,
+          "stale": false
+        }
+      ]
+    },
+    "Luna": {
+      "unit": "1 GB (100M)",
+      "cheapestBuy": {
+        "site": "sonteklif",
+        "label": "SonTeklif",
+        "price": 1100,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "bestSell": {
+        "site": "sonteklif",
+        "label": "SonTeklif",
+        "price": 950,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "offers": [
+        {
+          "site": "sonteklif",
+          "label": "SonTeklif",
+          "buy": 1100,
+          "sell": 950,
+          "stale": false
+        },
+        {
+          "site": "bynogame",
+          "label": "ByNoGame",
+          "buy": 1100,
+          "sell": 930,
+          "stale": false
+        },
+        {
+          "site": "kopazar",
+          "label": "Kopazar",
+          "buy": 1100,
+          "sell": 950,
+          "stale": false
+        },
+        {
+          "site": "klasgame",
+          "label": "Klasgame",
+          "buy": 1120,
+          "sell": 950,
+          "stale": false
+        },
+        {
+          "site": "gamesatis",
+          "label": "GameSatış",
+          "buy": 1100,
+          "sell": 950,
+          "stale": false
+        },
+        {
+          "site": "kabasakal",
+          "label": "Kabasakal Online",
+          "buy": 1100,
+          "sell": 930,
+          "stale": false
+        },
+        {
+          "site": "oyunfor",
+          "label": "Oyunfor",
+          "buy": 1100,
+          "sell": 900,
+          "stale": false
+        }
+      ]
+    },
+    "Carnac": {
+      "unit": "1 GB (100M)",
+      "cheapestBuy": {
+        "site": "sonteklif",
+        "label": "SonTeklif",
+        "price": 1480,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "bestSell": {
+        "site": "gamesatis",
+        "label": "GameSatış",
+        "price": 1375,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "offers": [
+        {
+          "site": "sonteklif",
+          "label": "SonTeklif",
+          "buy": 1480,
+          "sell": 1350,
+          "stale": false
+        },
+        {
+          "site": "bynogame",
+          "label": "ByNoGame",
+          "buy": 1480,
+          "sell": 1300,
+          "stale": false
+        },
+        {
+          "site": "kopazar",
+          "label": "Kopazar",
+          "buy": 1500,
+          "sell": 1350,
+          "stale": false
+        },
+        {
+          "site": "klasgame",
+          "label": "Klasgame",
+          "buy": 1520,
+          "sell": 1350,
+          "stale": false
+        },
+        {
+          "site": "gamesatis",
+          "label": "GameSatış",
+          "buy": 1480,
+          "sell": 1375,
+          "stale": false
+        },
+        {
+          "site": "kabasakal",
+          "label": "Kabasakal Online",
+          "buy": 1480,
+          "sell": 1370,
+          "stale": false
+        },
+        {
+          "site": "oyunfor",
+          "label": "Oyunfor",
+          "buy": 1480,
+          "sell": 1250,
+          "stale": false
+        }
+      ]
+    },
+    "Zero": {
+      "unit": "1 GB (100M)",
+      "cheapestBuy": {
+        "site": "bynogame",
+        "label": "ByNoGame",
+        "price": 230,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "bestSell": {
+        "site": "sonteklif",
+        "label": "SonTeklif",
+        "price": 210,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "offers": [
+        {
+          "site": "sonteklif",
+          "label": "SonTeklif",
+          "buy": 235,
+          "sell": 210,
+          "stale": false
+        },
+        {
+          "site": "bynogame",
+          "label": "ByNoGame",
+          "buy": 230,
+          "sell": 200,
+          "stale": false
+        },
+        {
+          "site": "kopazar",
+          "label": "Kopazar",
+          "buy": 230,
+          "sell": 200,
+          "stale": false
+        },
+        {
+          "site": "klasgame",
+          "label": "Klasgame",
+          "buy": 235,
+          "sell": null,
+          "stale": false
+        },
+        {
+          "site": "gamesatis",
+          "label": "GameSatış",
+          "buy": 230,
+          "sell": 210,
+          "stale": false
+        },
+        {
+          "site": "kabasakal",
+          "label": "Kabasakal Online",
+          "buy": 230,
+          "sell": 210,
+          "stale": false
+        },
+        {
+          "site": "oyunfor",
+          "label": "Oyunfor",
+          "buy": 230,
+          "sell": 210,
+          "stale": false
+        }
+      ]
+    },
+    "Dryads": {
+      "unit": "1 GB (100M)",
+      "cheapestBuy": {
+        "site": "sonteklif",
+        "label": "SonTeklif",
+        "price": 240,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "bestSell": {
+        "site": "kabasakal",
+        "label": "Kabasakal Online",
+        "price": 225,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "offers": [
+        {
+          "site": "sonteklif",
+          "label": "SonTeklif",
+          "buy": 240,
+          "sell": 220,
+          "stale": false
+        },
+        {
+          "site": "bynogame",
+          "label": "ByNoGame",
+          "buy": 243,
+          "sell": 223,
+          "stale": false
+        },
+        {
+          "site": "kopazar",
+          "label": "Kopazar",
+          "buy": 240,
+          "sell": 220,
+          "stale": false
+        },
+        {
+          "site": "klasgame",
+          "label": "Klasgame",
+          "buy": 250,
+          "sell": 215,
+          "stale": false
+        },
+        {
+          "site": "gamesatis",
+          "label": "GameSatış",
+          "buy": 240,
+          "sell": 220,
+          "stale": false
+        },
+        {
+          "site": "kabasakal",
+          "label": "Kabasakal Online",
+          "buy": 240,
+          "sell": 225,
+          "stale": false
+        },
+        {
+          "site": "oyunfor",
+          "label": "Oyunfor",
+          "buy": 240,
+          "sell": 225,
+          "stale": false
+        }
+      ]
+    },
+    "Destan": {
+      "unit": "1 GB (100M)",
+      "cheapestBuy": {
+        "site": "kopazar",
+        "label": "Kopazar",
+        "price": 355,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "bestSell": {
+        "site": "sonteklif",
+        "label": "SonTeklif",
+        "price": 340,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "offers": [
+        {
+          "site": "sonteklif",
+          "label": "SonTeklif",
+          "buy": 360,
+          "sell": 340,
+          "stale": false
+        },
+        {
+          "site": "bynogame",
+          "label": "ByNoGame",
+          "buy": 365,
+          "sell": 320,
+          "stale": false
+        },
+        {
+          "site": "kopazar",
+          "label": "Kopazar",
+          "buy": 355,
+          "sell": 335,
+          "stale": false
+        },
+        {
+          "site": "klasgame",
+          "label": "Klasgame",
+          "buy": 375,
+          "sell": 335,
+          "stale": false
+        },
+        {
+          "site": "gamesatis",
+          "label": "GameSatış",
+          "buy": 355,
+          "sell": 335,
+          "stale": false
+        },
+        {
+          "site": "kabasakal",
+          "label": "Kabasakal Online",
+          "buy": 355,
+          "sell": 335,
+          "stale": false
+        },
+        {
+          "site": "oyunfor",
+          "label": "Oyunfor",
+          "buy": 360,
+          "sell": 335,
+          "stale": false
+        }
+      ]
+    },
+    "Minark": {
+      "unit": "1 GB (100M)",
+      "cheapestBuy": {
+        "site": "sonteklif",
+        "label": "SonTeklif",
+        "price": 240,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "bestSell": {
+        "site": "sonteklif",
+        "label": "SonTeklif",
+        "price": 225,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "offers": [
+        {
+          "site": "sonteklif",
+          "label": "SonTeklif",
+          "buy": 240,
+          "sell": 225,
+          "stale": false
+        },
+        {
+          "site": "bynogame",
+          "label": "ByNoGame",
+          "buy": 240,
+          "sell": 223,
+          "stale": false
+        },
+        {
+          "site": "kopazar",
+          "label": "Kopazar",
+          "buy": 240,
+          "sell": 220,
+          "stale": false
+        },
+        {
+          "site": "klasgame",
+          "label": "Klasgame",
+          "buy": 255,
+          "sell": null,
+          "stale": false
+        },
+        {
+          "site": "gamesatis",
+          "label": "GameSatış",
+          "buy": 240,
+          "sell": 220,
+          "stale": false
+        },
+        {
+          "site": "kabasakal",
+          "label": "Kabasakal Online",
+          "buy": 240,
+          "sell": 220,
+          "stale": false
+        },
+        {
+          "site": "oyunfor",
+          "label": "Oyunfor",
+          "buy": 240,
+          "sell": 225,
+          "stale": false
+        }
+      ]
+    },
+    "Oreads": {
+      "unit": "1 GB (100M)",
+      "cheapestBuy": {
+        "site": "kopazar",
+        "label": "Kopazar",
+        "price": 320,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "bestSell": {
+        "site": "sonteklif",
+        "label": "SonTeklif",
+        "price": 305,
+        "stale": false,
+        "at": "2026-12-29T20:11:47Z"
+      },
+      "offers": [
+        {
+          "site": "sonteklif",
+          "label": "SonTeklif",
+          "buy": 330,
+          "sell": 305,
+          "stale": false
+        },
+        {
+          "site": "bynogame",
+          "label": "ByNoGame",
+          "buy": 332,
+          "sell": 285,
+          "stale": false
+        },
+        {
+          "site": "kopazar",
+          "label": "Kopazar",
+          "buy": 320,
+          "sell": 300,
+          "stale": false
+        },
+        {
+          "site": "klasgame",
+          "label": "Klasgame",
+          "buy": 335,
+          "sell": 295,
+          "stale": false
+        },
+        {
+          "site": "gamesatis",
+          "label": "GameSatış",
+          "buy": 320,
+          "sell": 300,
+          "stale": false
+        },
+        {
+          "site": "kabasakal",
+          "label": "Kabasakal Online",
+          "buy": 320,
+          "sell": 295,
+          "stale": false
+        },
+        {
+          "site": "oyunfor",
+          "label": "Oyunfor",
+          "buy": 325,
+          "sell": 295,
+          "stale": false
+        }
+      ]
+    }
+  }
+}
