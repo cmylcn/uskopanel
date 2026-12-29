@@ -1,648 +1,483 @@
-<!DOCTYPE html>
-<html lang="tr">
+<!doctype html>
+<html lang="tr" class="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>KC &amp; GB Hesaplayıcı + Event Alarm</title>
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="shortcut icon" href="favicon.png">
-<style>
-  .ad-slot {
-  width: 100%;
-  height: 100px;
-  margin: 14px 0;
-  border: 1px dashed #2b354b;
-  border-radius: 12px;
-  background: rgba(18, 24, 38, 0.72);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #8b9bb4;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: none;
-  text-align: center;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:#0b0e14;color:#e6edf7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{min-height:100dvh;padding:16px 22px;display:flex;align-items:center;justify-content:center}
-.main-layout{width:100%;max-width:1840px;height:calc(100dvh - 32px);min-height:600px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(460px,1fr);gap:22px;align-items:stretch}
-@media(max-width:1120px){html,body{height:auto;overflow:auto}body{display:block;padding:16px}.main-layout{height:auto;min-height:0;grid-template-columns:1fr}}
-.container{width:100%;height:100%;background:#111520;border:1px solid #1e2638;border-radius:18px;padding:24px 30px;display:flex;flex-direction:column;justify-content:space-between}
-.side-panel{width:100%;height:100%;background:#111520;border:1px solid #1e2638;border-radius:18px;padding:20px 24px;padding-top:40px;display:flex;flex-direction:column;gap:18px;min-height:0}
-.side-section-title{font-size:13px;font-weight:800;letter-spacing:.05em;color:#f5b041;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.pazar-input-box{display:flex;align-items:center;background:#171d2c;border:1px solid #263047;border-radius:11px;padding:11px 14px;margin-bottom:10px}
-.pazar-input-box:focus-within{border-color:#34d399}
-.pazar-lbl{font-size:14px;font-weight:800;color:#34d399;margin-right:10px;white-space:nowrap}
-.pazar-sfx{font-size:14px;font-weight:800;color:#94a3b8;margin-left:10px}
-.comm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;background:#171d2c;border:1px solid #263047;border-radius:11px;padding:10px 14px}
-.comm-row label{font-size:14px;font-weight:700;color:#cbd5e1}
-.comm-row input{width:92px;text-align:right;background:#0d111a;border:1px solid #2a354d;border-radius:8px;padding:6px 10px;font-size:15px;color:#f5b041}
-.net-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.net-box{background:#171d2c;border:1px solid #263047;border-radius:11px;padding:12px 14px}
-.net-lbl{font-size:12px;color:#94a3b8;margin-bottom:4px}
-.net-val{font-size:19px;font-weight:800;color:#fff}
-.net-val.green{color:#34d399}
-
-/* Event Alarm Panel */
-.alarm-wrap{flex:1;display:flex;flex-direction:column;min-height:0;background:#0d111a;border:1px solid #1e2638;border-radius:14px;padding:14px}
-.alarm-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.alarm-clock{font-size:13px;font-weight:800;color:#34d399;background:#10261f;border:1px solid #1b5e47;padding:5px 10px;border-radius:8px}
-.alarm-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.mini-btn,.sound-select{background:#171d2c;border:1px solid #263047;color:#cbd5e1;font-size:11px;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer;outline:none}
-.mini-btn:hover,.sound-select:hover{border-color:#f5b041;color:#fff}
-.sound-select:focus{border-color:#34d399}
-.mini-btn.warn{background:#241c11;border-color:#a8721d;color:#f5b041}
-.mini-btn.danger{background:#2a1416;border-color:#ef4444;color:#ff4d4d}
-.mini-btn.danger:hover{border-color:#ff6b6b;color:#ff8080}
-.alarm-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
-.alarm-list::-webkit-scrollbar{width:6px}
-.alarm-list::-webkit-scrollbar-thumb{background:#263047;border-radius:999px}
-.ev-card{background:#171d2c;border:1px solid #263047;border-radius:11px;padding:10px 12px}
-.ev-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.ev-name{font-size:13px;font-weight:800;color:#fff}
-.ev-tag{font-size:10px;font-weight:800;color:#f5b041;background:#241c11;border:1px solid #6b4c16;padding:2px 7px;border-radius:6px}
-.ev-times{display:flex;flex-wrap:wrap;gap:6px}
-.slot-btn{display:flex;align-items:center;gap:8px;background:#0d111a;border:1px solid #263047;border-radius:8px;padding:6px 9px;cursor:pointer;color:#94a3b8;font-size:12px;font-weight:700}
-.slot-btn.on{border-color:#a8721d;background:#241c11;color:#f5b041}
-.slot-cd{font-size:11px;color:#34d399;font-variant-numeric:tabular-nums}
-.switch-dot{width:28px;height:16px;border-radius:999px;background:#263047;position:relative;transition:.15s;flex-shrink:0}
-.switch-dot::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#cbd5e1;transition:.15s}
-.slot-btn.on .switch-dot{background:#f5b041}
-.slot-btn.on .switch-dot::after{left:14px;background:#0b0e14}
-.alarm-banner{display:none;margin-bottom:10px;background:#3a1414;border:1px solid #ef4444;color:#fecaca;border-radius:10px;padding:10px 12px;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:800}
-.alarm-banner.active{display:flex}
-.alarm-banner button{background:#ef4444;color:#fff;border:none;border-radius:7px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer}
-
-.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
-.title{font-size:14px;font-weight:700;letter-spacing:.06em;color:#cbd5e1;text-transform:uppercase}
-.badge-kc{background:#241c11;border:1px solid #6b4c16;color:#f5b041;font-size:14px;font-weight:700;padding:7px 14px;border-radius:9px}
-.badge-m{background:#10261f;border:1px solid #1b5e47;color:#34d399;font-size:14px;font-weight:700;padding:7px 14px;border-radius:9px}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
-@media(max-width:768px){.grid-2,.grid-3{grid-template-columns:1fr}}
-.field-group{display:flex;flex-direction:column;gap:8px}
-.field-label{font-size:12px;font-weight:700;letter-spacing:.05em;color:#94a3b8;text-transform:uppercase}
-.box{display:flex;align-items:center;background:#171d2c;border:1px solid #263047;border-radius:13px;padding:16px 18px}
-.box:focus-within{border-color:#f5b041}
-.box.green:focus-within{border-color:#34d399}
-.lbl{font-size:14px;font-weight:700;color:#94a3b8;margin-right:12px;white-space:nowrap}
-.lbl.green{color:#34d399}
-.sfx{font-size:14px;font-weight:700;color:#94a3b8;margin-left:12px}
-input{width:100%;background:transparent;border:none;outline:none;color:#fff;font-size:20px;font-weight:700}
-input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-input[type="number"]{-moz-appearance:textfield}
-.presets{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.btn{background:#171d2c;border:1px solid #263047;color:#cbd5e1;font-size:13px;font-weight:700;padding:9px 15px;border-radius:9px;cursor:pointer}
-.btn:hover{border-color:#64748b;color:#fff}
-.btn.active{background:#241c11;border-color:#a8721d;color:#f5b041}
-.line{height:1px;background:#1e2638;margin:12px 0}
-.info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:13px;color:#94a3b8}
-.info strong{color:#e2e8f0}
-.info .gold{color:#f5b041}
-.card{background:#171d2c;border:1px solid #263047;border-radius:13px;padding:16px 18px}
-.card-lbl{font-size:12px;color:#94a3b8;margin-bottom:6px}
-.card-val{font-size:22px;font-weight:800;color:#fff}
-.card-val.green{color:#34d399}
-</style>
-</head>
-<body>
-<div class="main-layout">
-  <div class="container">
-    <div>
-      <div class="header">
-        <div class="title" style="color:#f5b041;font-size:19px;">POWER UP STORE HESAPLAMA <span style="margin-left:42px;color:#ff0000;font-size:22px;">KIRMIZI ALANLARI DOLDURUNUZ</span></div>
-        <div class="badge-kc">1 KC = <span id="uKc">0.5875</span> TL</div>
-      </div>
-      <div class="grid-2">
-        <div class="field-group">
-          <label for="kcBase" class="field-label" style="color:#ff3a3a;">Cash Miktarını Girin</label>
-          <div class="box"><span class="lbl">KC</span><input id="kcBase" type="number" value="400" oninput="hesapla()" /></div>
-        </div>
-        <div class="field-group">
-          <label for="tlBase" class="field-label" style="color:#ff3a3a;">Cash'in TL Karşılığını Girin</label>
-          <div class="box"><span class="lbl">TL</span><input id="tlBase" type="number" value="240" oninput="hesapla()" /></div>
-        </div>
-      </div>
-      <div class="presets">
-        <button type="button" class="btn active" onclick="secKc(400,this)">400 KC</button>
-        <button type="button" class="btn" onclick="secKc(800,this)">800 KC</button>
-        <button type="button" class="btn" onclick="secKc(1200,this)">1200 KC</button>
-        <button type="button" class="btn" onclick="secKc(1600,this)">1600 KC</button>
-        <button type="button" class="btn" onclick="secKc(2000,this)">2000 KC</button>
-        <button type="button" class="btn" onclick="secKc(2400,this)">2400 KC</button>
-        <button type="button" class="btn" onclick="secKc(3200,this)">3200 KC</button>
-      </div>
-    </div>
-
-    <div class="ad-slot">Buraya Reklam Verebilirsiniz — Reklam & İletişim: cmylcn33@gmail.com / Discord : tricksterwashere</div>
-
-    <div>
-      <div class="header">
-        <div class="title" style="color:#ff3a3a;">100M (1 GB) Fiyatını Girin</div>
-        <div class="badge-m">1M = <span id="uM">24.00</span> TL</div>
-      </div>
-      <div class="box green"><span class="lbl green">1 GB =</span><input id="gbPrice" type="number" value="1300" oninput="hesapla()" /><span class="sfx">TL</span></div>
-      <div class="info" style="font-size:24px;">
-        <div>10M = <strong id="tM">240.0 TL</strong></div>
-        <div>100K = <strong id="hK">2.40 TL</strong></div>
-        <div><span id="bKcTxt">400</span> KC = <strong class="gold" id="bKcM">9.79 M</strong></div>
-      </div>
-    </div>
-
-    <div class="ad-slot">Buraya Reklam Verebilirsiniz — Reklam & İletişim: cmylcn33@gmail.com / Discord : tricksterwashere</div>
-
-    <div>
-      <div class="header">
-        <div class="title" style="color:#ff0000;">Item'ın Kc Miktarını Girin</div>
-      </div>
-      <div class="grid-3">
-        <div class="box"><span class="lbl" style="font-size:24px;">KC</span><input id="calcKc" type="number" value="400" oninput="hesapla()" style="font-size:20px;" /></div>
-        <div class="card"><div class="card-lbl" style="font-size:22px;">TL Karşılığı</div><div class="card-val" id="outTl" style="font-size:24px;">240 TL</div></div>
-        <div class="card"><div class="card-lbl" style="font-size:22px;">M / K Karşılığı</div><div class="card-val green" id="outM" style="font-size:24px;">9.79 M</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="side-panel">
-    <div>
-      <div class="side-section-title" style="font-size:15px;">Pazar Fiyatı Hesaplama</div>
-      <div class="pazar-input-box">
-        <span class="pazar-lbl">Satış Fiyatı</span>
-        <input id="pazarMGir" type="number" step="1" placeholder="Coins miktarını yazınız..." oninput="komisyonGuncelle()" />
-        <span class="pazar-sfx">Coins</span>
-      </div>
-      <div class="comm-row">
-        <label for="komisyonOran">Kesinti Oranı (%)</label>
-        <input id="komisyonOran" type="number" value="3" step="0.5" oninput="komisyonGuncelle()" />
-      </div>
-      <div class="net-grid">
-        <div class="net-box"><div class="net-lbl">Net M / K</div><div class="net-val green" id="netMOut">0.00 M</div></div>
-        <div class="net-box"><div class="net-lbl">Net TL Karşılığı</div><div class="net-val" id="netTlOut">0.00 TL</div></div>
-      </div>
-    </div>
-
-    <div class="alarm-wrap">
-      <div class="alarm-top">
-        <div class="side-section-title" id="alarmTitle" style="margin:0;font-size:14px;">KO Event Alarm (30sn Önce)</div>
-        <div class="alarm-clock" id="tsiClock">TSİ --:--:--</div>
-      </div>
-      <div class="alarm-controls">
-        <select id="leadSelect" class="sound-select" aria-label="Alarm Süresi Seç" onchange="saveLeadSec(this.value)">
-          <option value="30">30 sn önce</option>
-          <option value="60">1 dk önce</option>
-          <option value="300">5 dk önce</option>
-          <option value="600">10 dk önce</option>
-        </select>
-        <button type="button" class="mini-btn warn" onclick="setAllAlarms(true)">Tümünü Aç</button>
-        <button type="button" class="mini-btn" onclick="setAllAlarms(false)">Tümünü Kapat</button>
-        <select id="soundSelect" class="sound-select" aria-label="Alarm Sesi Seç" onchange="saveSoundStyle(this.value)">
-          <option value="beep">Klasik Bip</option>
-          <option value="chime">Melodik Çan</option>
-          <option value="urgent">Acil Uyarı</option>
-        </select>
-        <button type="button" class="mini-btn" onclick="testAlarm()">Ses Testi</button>
-        <button type="button" class="mini-btn danger" onclick="requestNotif()">Bildirim İzni</button>
-        <input id="alarmVol" type="range" min="0" max="1" step="0.05" value="0.7" title="Alarm Sesi" style="width:72px;accent-color:#f5b041;cursor:pointer">
-      </div>
-      <div class="alarm-banner" id="alarmBanner">
-        <span id="alarmBannerText">ALARM!</span>
-        <button type="button" onclick="stopAlarm()">Kapat</button>
-      </div>
-      <div class="alarm-list" id="alarmList"></div>
-    </div>
-  </div>
-</div>
-
-<script>
-var guncelMFiyat = 24;
-
-function secKc(miktar, el) {
-  document.getElementById("kcBase").value = miktar;
-  var tlMap = {400:240, 800:480, 1200:720, 1600:960, 2000:1200, 2400:1440, 3200:1920};
-  if (tlMap[miktar] !== undefined) document.getElementById("tlBase").value = tlMap[miktar];
-  var butonlar = document.querySelectorAll(".btn");
-  for (var i = 0; i < butonlar.length; i++) butonlar[i].classList.remove("active");
-  if (el) el.classList.add("active");
-  hesapla();
-}
-
-function hesapla() {
-  var kcBase = parseFloat(document.getElementById("kcBase").value) || 0;
-  var tlBase = parseFloat(document.getElementById("tlBase").value) || 0;
-  var gbPrice = parseFloat(document.getElementById("gbPrice").value) || 0;
-  var calcKc = parseFloat(document.getElementById("calcKc").value) || 0;
-  var kcFiyat = kcBase > 0 ? tlBase / kcBase : 0;
-  guncelMFiyat = gbPrice > 0 ? gbPrice / 100 : 0;
-  document.getElementById("uKc").innerText = kcFiyat.toFixed(4);
-  document.getElementById("uM").innerText = guncelMFiyat.toFixed(2);
-  document.getElementById("tM").innerText = (guncelMFiyat * 10).toFixed(1) + " TL";
-  document.getElementById("hK").innerText = (guncelMFiyat * 0.1).toFixed(2) + " TL";
-  document.getElementById("bKcTxt").innerText = kcBase;
-  document.getElementById("bKcM").innerText = (guncelMFiyat > 0 ? tlBase / guncelMFiyat : 0).toFixed(2) + " M";
-  var sonucTl = calcKc * kcFiyat;
-  var sonucM = guncelMFiyat > 0 ? sonucTl / guncelMFiyat : 0;
-  document.getElementById("outTl").innerText = sonucTl.toFixed(2) + " TL";
-  document.getElementById("outM").innerText = (sonucM > 0 && sonucM < 1)
-    ? (sonucM * 1000).toFixed(1) + " K"
-    : sonucM.toFixed(2) + " M";
-  komisyonGuncelle();
-}
-
-function komisyonGuncelle() {
-  var girilenCoins = parseFloat(document.getElementById("pazarMGir").value) || 0;
-  var oran = parseFloat(document.getElementById("komisyonOran").value) || 0;
-  var carpan = Math.max(0, 1 - (oran / 100));
-  var netM = (girilenCoins * carpan) / 1000000;
-  var netTl = netM * guncelMFiyat;
-  document.getElementById("netMOut").innerText = (netM > 0 && netM < 1)
-    ? (netM * 1000).toFixed(1) + " K"
-    : netM.toFixed(2) + " M";
-  document.getElementById("netTlOut").innerText = netTl.toFixed(2) + " TL";
-}
-
-/* KO EVENT ALARM */
-var KO_EVENTS = [
-  {id:"jr", name:"Juraid Mountain", tag:"JR", slots:["07:40","22:40"]},
-  {id:"bdw", name:"Border Defense War", tag:"BDW", slots:["02:00","13:00","19:00"]},
-  {id:"chaos", name:"Chaos Dungeon", tag:"CHAOS", slots:["00:00","12:00"]},
-  {id:"ft", name:"Forgotten Temple ", tag:"FT", slots:["03:00","22:00"]},
-  {id:"boss", name:"Boss", tag:"BS", slots:["09:00","17:00","23:30"]},
-  {id:"bifrost", name:"Bifrost", tag:"BF", slots:["02:00","21:00"]},
-  {id:"lunar", name:"Lunar War", tag:"WAR", slots:["14:00","20:00"]}
-];
-
-var STORAGE_KEY = "ko_alarm_states_v1";
-var SOUND_KEY = "ko_alarm_sound_v1";
-var LEAD_KEY = "ko_alarm_lead_sec_v1";
-var ALLOWED_LEADS = [30, 60, 300, 600];
-
-var alarmStates = loadStates();
-var soundStyle = loadSoundStyle();
-var leadSec = loadLeadSec();
-var firedKeys = {};
-var audioCtx = null;
-var alarmTimer = null;
-
-function loadStates() {
-  try {
-    var raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch (e) { return {}; }
-}
-
-function saveStates() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(alarmStates)); } catch (e) {}
-}
-
-function loadSoundStyle() {
-  try {
-    var s = localStorage.getItem(SOUND_KEY);
-    return (s === "beep" || s === "chime" || s === "urgent") ? s : "beep";
-  } catch (e) { return "beep"; }
-}
-
-function saveSoundStyle(val) {
-  soundStyle = (val === "beep" || val === "chime" || val === "urgent") ? val : "beep";
-  try { localStorage.setItem(SOUND_KEY, soundStyle); } catch (e) {}
-  playSoundStyle(soundStyle);
-}
-
-function loadLeadSec() {
-  try {
-    var n = parseInt(localStorage.getItem(LEAD_KEY), 10);
-    return ALLOWED_LEADS.indexOf(n) !== -1 ? n : 30;
-  } catch (e) { return 30; }
-}
-
-function formatLeadLabel(sec) {
-  if (sec === 30) return "30sn Önce";
-  return (sec / 60) + "dk Önce";
-}
-
-function syncLeadUI() {
-  var sel = document.getElementById("leadSelect");
-  if (sel) sel.value = String(leadSec);
-  var title = document.getElementById("alarmTitle");
-  if (title) title.textContent = "KO Event Alarm (" + formatLeadLabel(leadSec) + ")";
-}
-
-function saveLeadSec(val) {
-  var n = parseInt(val, 10);
-  leadSec = ALLOWED_LEADS.indexOf(n) !== -1 ? n : 30;
-  try { localStorage.setItem(LEAD_KEY, String(leadSec)); } catch (e) {}
-  firedKeys = {};
-  syncLeadUI();
-}
-
-function slotKey(evId, time) {
-  return evId + "_" + time;
-}
-
-function toggleSlot(evId, time) {
-  var k = slotKey(evId, time);
-  alarmStates[k] = !alarmStates[k];
-  saveStates();
-  renderAlarms();
-}
-
-function setAllAlarms(enabled) {
-  KO_EVENTS.forEach(function(ev) {
-    ev.slots.forEach(function(t) {
-      alarmStates[slotKey(ev.id, t)] = enabled;
-    });
-  });
-  saveStates();
-  renderAlarms();
-}
-
-function renderAlarms() {
-  var list = document.getElementById("alarmList");
-  list.innerHTML = "";
-  KO_EVENTS.forEach(function(ev) {
-    var card = document.createElement("div");
-    card.className = "ev-card";
-    var slotsHtml = ev.slots.map(function(t) {
-      var k = slotKey(ev.id, t);
-      var on = !!alarmStates[k];
-      return '<button type="button" class="slot-btn ' + (on ? "on" : "") + '" onclick="toggleSlot(\'' + ev.id + '\',\'' + t + '\')">'
-        + '<span>' + t + '</span>'
-        + '<span class="slot-cd" id="cd_' + k + '">--:--:--</span>'
-        + '<span class="switch-dot"></span>'
-        + '</button>';
-    }).join("");
-    card.innerHTML = '<div class="ev-head"><span class="ev-name">' + ev.name + '</span><span class="ev-tag">' + ev.tag + '</span></div><div class="ev-times">' + slotsHtml + '</div>';
-    list.appendChild(card);
-  });
-  updateClocks();
-}
-
-function getTurkeyNow() {
-  var now = new Date();
-  var parts = new Intl.DateTimeFormat("tr-TR", {
-    timeZone: "Europe/Istanbul",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false
-  }).formatToParts(now);
-  var h = 0, m = 0, s = 0;
-  parts.forEach(function(p) {
-    if (p.type === "hour") h = parseInt(p.value, 10);
-    if (p.type === "minute") m = parseInt(p.value, 10);
-    if (p.type === "second") s = parseInt(p.value, 10);
-  });
-  return {h: h, m: m, s: s, secOfDay: h * 3600 + m * 60 + s};
-}
-
-function fmtSec(diff) {
-  var h = Math.floor(diff / 3600);
-  var m = Math.floor((diff % 3600) / 60);
-  var s = diff % 60;
-  return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-}
-
-function tone(freq, duration, type, delay, peak) {
-  var start = audioCtx.currentTime + (delay || 0);
-  var osc = audioCtx.createOscillator();
-  var gain = audioCtx.createGain();
-  osc.type = type || "triangle";
-  osc.frequency.setValueAtTime(freq, start);
-  gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, (peak || 0.18) * getAlarmVol()), start + 0.02);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start(start);
-  osc.stop(start + duration + 0.03);
-}
-
-function playSoundStyle(style) {
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    if (style === "chime") {
-      tone(783.99, 0.28, "sine", 0, 0.2);
-      tone(1046.5, 0.34, "sine", 0.14, 0.18);
-      tone(1318.5, 0.45, "sine", 0.28, 0.15);
-    } else if (style === "urgent") {
-      tone(1180, 0.13, "sawtooth", 0, 0.16);
-      tone(880, 0.13, "sawtooth", 0.15, 0.16);
-      tone(1180, 0.18, "sawtooth", 0.30, 0.18);
-    } else {
-      tone(880, 0.26, "triangle", 0, 0.19);
-    }
-  } catch (e) {}
-}
-
-function triggerAlarm(evName, time) {
-  var label = formatLeadLabel(leadSec).toUpperCase();
-  document.getElementById("alarmBannerText").textContent = evName + " (" + time + ") - " + label + "!";
-  document.getElementById("alarmBanner").classList.add("active");
-  playSoundStyle(soundStyle);
-  clearInterval(alarmTimer);
-  var count = 0;
-  var intervalMs = soundStyle === "urgent" ? 520 : 850;
-  alarmTimer = setInterval(function() {
-    playSoundStyle(soundStyle);
-    count++;
-    if (count >= 5) clearInterval(alarmTimer);
-  }, intervalMs);
-  if ("Notification" in window && Notification.permission === "granted") {
-    try { new Notification("KO Event Alarm", {body: evName + " (" + time + ") başlamasına " + formatLeadLabel(leadSec).toLowerCase() + "!"}); } catch (e) {}
-  }
-}
-
-function stopAlarm() {
-  clearInterval(alarmTimer);
-  document.getElementById("alarmBanner").classList.remove("active");
-}
-
-function testAlarm() {
-  triggerAlarm("Test Etkinliği", "NOW");
-}
-
-function requestNotif() {
-  if ("Notification" in window && Notification.permission === "default") {
-    Notification.requestPermission();
-  }
-}
-function getAlarmVol() {
-  var el = document.getElementById("alarmVol");
-  var v = el ? parseFloat(el.value) : parseFloat(localStorage.getItem("ko_alarm_vol"));
-  if (isNaN(v)) v = 0.7;
-  return Math.max(0, Math.min(1, v));
-}
-
-(function initAlarmVol() {
-  var volEl = document.getElementById("alarmVol");
-  if (!volEl) return;
-  var saved = parseFloat(localStorage.getItem("ko_alarm_vol"));
-  if (!isNaN(saved)) volEl.value = String(saved);
-  volEl.addEventListener("input", function () {
-    localStorage.setItem("ko_alarm_vol", volEl.value);
-  });
-})();
-function updateClocks() {
-  var t = getTurkeyNow();
-  document.getElementById("tsiClock").textContent = "TSİ " + String(t.h).padStart(2, "0") + ":" + String(t.m).padStart(2, "0") + ":" + String(t.s).padStart(2, "0");
-  var dayStamp = new Date().toISOString().slice(0, 10);
-
-  KO_EVENTS.forEach(function(ev) {
-    ev.slots.forEach(function(slot) {
-      var parts = slot.split(":");
-      var targetSec = parseInt(parts[0], 10) * 3600 + parseInt(parts[1], 10) * 60;
-      var diff = targetSec - t.secOfDay;
-      if (diff < 0) diff += 86400;
-      var k = slotKey(ev.id, slot);
-      var el = document.getElementById("cd_" + k);
-      if (el) el.textContent = fmtSec(diff);
-
-      var fireId = dayStamp + "_" + k + "_" + leadSec;
-      if (alarmStates[k] && diff <= leadSec && diff >= (leadSec - 2) && !firedKeys[fireId]) {
-        firedKeys[fireId] = true;
-        triggerAlarm(ev.name, slot);
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UskoPanel — KO Hesaplama & Event Alarm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            panel: '#0b0f17',
+            card: '#111827',
+            accent: '#f59e0b'
+          }
+        }
       }
-    });
-  });
-}
+    }
+  </script>
+  <style>
+    body {
+      background:
+        radial-gradient(900px 500px at 12% -10%, rgba(245, 158, 11, 0.12), transparent 60%),
+        radial-gradient(800px 500px at 90% 5%, rgba(16, 185, 129, 0.10), transparent 60%),
+        #070a10;
+      color: #e5e7eb;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    .glass {
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .num-font { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#070a10]/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 font-black text-slate-950 shadow-lg shadow-amber-500/20">
+          UP
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-base font-bold tracking-tight text-white">USKOPANEL</span>
+            <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">v2.0 UI</span>
+          </div>
+          <p class="text-[11px] text-slate-400">Knight Online Pazar, KC & Etkinlik Merkezi</p>
+        </div>
+      </div>
 
-document.getElementById("soundSelect").value = soundStyle;
-syncLeadUI();
-hesapla();
-renderAlarms();
-setInterval(updateClocks, 1000);
-</script>
-  <button id="auth-fab" type="button" style="position:fixed;top:34px;right:44px;z-index:9998;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid #2b354d;background:#111520;color:#ff0000;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.45);">
-  <span id="auth-dot" style="width:8px;height:8px;border-radius:50%;background:#64748b;"></span>
-  <span id="auth-fab-text">Giriş Yap</span>
-</button>
-
-<div id="auth-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
-  <div style="width:100%;max-width:360px;background:#111520;border:1px solid #232d45;border-radius:14px;padding:20px;color:#e6edf7;box-shadow:0 20px 50px rgba(0,0,0,0.6);font-family:inherit;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-      <strong style="font-size:15px;color:#f59e0b;">USKO PANEL BULUT HESAP</strong>
-      <button id="auth-close" type="button" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;line-height:1;">&times;</button>
-    </div>
-
-    <div id="auth-guest-view" style="display:flex;flex-direction:column;gap:10px;">
-      <input id="auth-email" type="email" placeholder="E-posta adresin" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid #2b354d;background:#0b0f17;color:#fff;font-size:13px;outline:none;">
-      <input id="auth-pass" type="password" placeholder="Şifren" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid #2b354d;background:#0b0f17;color:#fff;font-size:13px;outline:none;">
-      <div style="display:flex;gap:8px;margin-top:4px;">
-        <button id="btn-login" type="button" style="flex:1;padding:10px;border-radius:8px;border:none;background:#f59e0b;color:#0b0f17;font-weight:700;font-size:13px;cursor:pointer;">Giriş Yap</button>
-        <button id="btn-signup" type="button" style="flex:1;padding:10px;border-radius:8px;border:1px solid #2b354d;background:#1a2234;color:#e6edf7;font-weight:600;font-size:13px;cursor:pointer;">Kayıt Ol</button>
+      <div class="flex items-center gap-2.5">
+        <div class="hidden items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs sm:flex">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-slate-400">TSİ</span>
+          <span id="tsiClock" class="num-font font-bold text-emerald-300">--:--:--</span>
+        </div>
+        <button id="loginBtn" class="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:bg-white/10">
+          Giriş Yap
+        </button>
       </div>
     </div>
+  </header>
 
-    <div id="auth-user-view" style="display:none;flex-direction:column;gap:10px;">
-      <div style="padding:10px 12px;border-radius:8px;background:#0b0f17;border:1px solid #1e2638;font-size:13px;color:#94a3b8;">
-        Aktif hesap:<br><strong id="auth-user-email" style="color:#22c55e;"></strong>
+  <!-- Main Grid -->
+  <main class="mx-auto grid max-w-[1440px] grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:grid-cols-12">
+    <!-- Left Column: Calculators & Ads (7 cols) -->
+    <section class="space-y-5 lg:col-span-7">
+      <!-- PUS Calculator -->
+      <div class="glass rounded-2xl p-5 shadow-2xl">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 class="text-sm font-bold uppercase tracking-wider text-amber-400">Power Up Store Hesaplama</h1>
+            <p id="pusStatus" class="text-xs text-slate-400">KC ve TL değerini girerek birim maliyeti anında gör.</p>
+          </div>
+          <span id="kcUnitBadge" class="num-font rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-1.5 text-xs font-bold text-amber-300">
+            1 KC = 0.6000 TL
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label class="group rounded-xl border border-white/10 bg-black/30 p-3 transition focus-within:border-amber-400/60">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Cash Miktarı (KC)</span>
+            <div class="mt-1 flex items-center gap-2">
+              <span class="text-xs font-bold text-amber-400">KC</span>
+              <input id="kcInput" type="number" min="1" step="1" value="400"
+                class="num-font w-full bg-transparent text-xl font-bold text-white outline-none" />
+            </div>
+          </label>
+
+          <label class="group rounded-xl border border-white/10 bg-black/30 p-3 transition focus-within:border-amber-400/60">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Cash'in TL Karşılığı</span>
+            <div class="mt-1 flex items-center gap-2">
+              <span class="text-xs font-bold text-emerald-400">TL</span>
+              <input id="tlInput" type="number" min="0" step="0.01" value="240"
+                class="num-font w-full bg-transparent text-xl font-bold text-white outline-none" />
+            </div>
+          </label>
+        </div>
+
+        <div id="kcPresets" class="mt-3 flex flex-wrap gap-2">
+          {[400, 800, 1200, 1600, 2000, 2400, 3200].map(v => '').join('') /* populated by JS */}
+        </div>
       </div>
-      <div style="display:flex;gap:8px;">
-        <button id="btn-save" type="button" style="flex:1;padding:10px;border-radius:8px;border:none;background:#22c55e;color:#052e16;font-weight:700;font-size:13px;cursor:pointer;">Buluta Kaydet</button>
-        <button id="btn-logout" type="button" style="flex:1;padding:10px;border-radius:8px;border:1px solid #3f1d24;background:#2a1217;color:#f87171;font-weight:600;font-size:13px;cursor:pointer;">Çıkış Yap</button>
+
+      <!-- Ad Slot 1 -->
+      <div class="flex items-center justify-between rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-3.5 text-xs text-slate-400">
+        <span>Reklam Alanı #1 — Reklam & İletişim: <strong class="text-slate-200">cmylcn33@gmail.com</strong> / Discord: <strong class="text-amber-300">tricksterwashere</strong></span>
+        <span class="hidden rounded-lg bg-white/5 px-2 py-1 text-[10px] text-slate-400 sm:inline">Sponsor</span>
       </div>
-    </div>
 
-    <div id="auth-status" style="margin-top:12px;font-size:12px;color:#94a3b8;text-align:center;min-height:16px;"></div>
-  </div>
-</div>
+      <!-- GB & Conversion Calculator -->
+      <div class="glass rounded-2xl p-5 shadow-2xl">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-rose-400">100M (1 GB) Fiyatı & Dönüşüm</h2>
+          <span id="mUnitBadge" class="num-font rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3 py-1.5 text-xs font-bold text-emerald-300">
+            1M = 13.00 TL
+          </span>
+        </div>
 
-<script type="module">
-  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+        <label class="flex items-center justify-between rounded-xl border border-white/10 bg-black/30 px-4 py-3 focus-within:border-emerald-400/60">
+          <span class="text-xs font-bold text-emerald-400">1 GB =</span>
+          <div class="flex items-center gap-3">
+            <input id="gbPriceInput" type="number" min="1" step="1" value="1300"
+              class="num-font w-32 bg-transparent text-right text-xl font-bold text-white outline-none" />
+            <span class="text-xs font-semibold text-slate-400">TL</span>
+          </div>
+        </label>
 
-  const SUPABASE_URL = "https://utbjjmuhewhiykqigurs.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_G-ybjrb7aa2mspFwWbgu7Q_TZPmAQvS";
-  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+            <div class="text-[11px] text-slate-400">10M Karşılığı</div>
+            <div id="val10m" class="num-font mt-1 text-lg font-extrabold text-white">130.0 TL</div>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+            <div class="text-[11px] text-slate-400">100K Karşılığı</div>
+            <div id="val100k" class="num-font mt-1 text-lg font-extrabold text-white">1.30 TL</div>
+          </div>
+          <div class="rounded-xl border border-amber-400/20 bg-amber-400/[0.06] p-3.5">
+            <div class="text-[11px] text-amber-300/80">Seçili KC → M</div>
+            <div id="valKcToM" class="num-font mt-1 text-lg font-extrabold text-amber-300">18.46 M</div>
+          </div>
+        </div>
+      </div>
 
-  const el = (id) => document.getElementById(id);
-  const setStatus = (msg, color = "#94a3b8") => {
-    el("auth-status").textContent = msg;
-    el("auth-status").style.color = color;
-  };
+      <!-- Ad Slot 2 -->
+      <div class="flex items-center justify-between rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-3.5 text-xs text-slate-400">
+        <span>Reklam Alanı #2 — Reklam & İletişim: <strong class="text-slate-200">cmylcn33@gmail.com</strong> / Discord: <strong class="text-amber-300">tricksterwashere</strong></span>
+        <span class="hidden rounded-lg bg-white/5 px-2 py-1 text-[10px] text-slate-400 sm:inline">Sponsor</span>
+      </div>
 
-  el("auth-fab").onclick = () => { el("auth-modal").style.display = "flex"; };
-  el("auth-close").onclick = () => { el("auth-modal").style.display = "none"; };
-  el("auth-modal").onclick = (e) => {
-    if (e.target.id === "auth-modal") el("auth-modal").style.display = "none";
-  };
+      <!-- Item KC Valuation -->
+      <div class="glass rounded-2xl p-5 shadow-2xl">
+        <h2 class="mb-3 text-sm font-bold uppercase tracking-wider text-slate-200">Item'in KC Karşılığı</h2>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <label class="rounded-xl border border-white/10 bg-black/30 p-3.5 focus-within:border-amber-400/60">
+            <span class="block text-[11px] text-slate-400">Item KC</span>
+            <input id="itemKcInput" type="number" min="0" value="400"
+              class="num-font mt-1 w-full bg-transparent text-xl font-bold text-white outline-none" />
+          </label>
+          <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+            <span class="block text-[11px] text-slate-400">TL Karşılığı</span>
+            <div id="itemTlOut" class="num-font mt-1 text-xl font-extrabold text-white">240.00 TL</div>
+          </div>
+          <div class="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] p-3.5">
+            <span class="block text-[11px] text-emerald-300/80">M / K Karşılığı</span>
+            <div id="itemMOut" class="num-font mt-1 text-xl font-extrabold text-emerald-300">18.46 M</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  function collectPanelState() {
-    const inputs = {};
-    document.querySelectorAll("input[id], select[id], textarea[id]").forEach((node) => {
-      if (node.id.startsWith("auth-")) return;
-      inputs[node.id] = node.type === "checkbox" ? node.checked : node.value;
+    <!-- Right Column: Market & Event Alarms (5 cols) -->
+    <aside class="space-y-5 lg:col-span-5">
+      <!-- Market Tax Calculator -->
+      <div class="glass rounded-2xl p-5 shadow-2xl">
+        <h2 class="mb-3 text-sm font-bold uppercase tracking-wider text-amber-400">Pazar Fiyatı Hesaplama</h2>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between rounded-xl border border-white/10 bg-black/30 px-4 py-3 focus-within:border-amber-400/60">
+            <span class="text-xs font-semibold text-emerald-400">Satış Fiyatı</span>
+            <input id="marketCoinsInput" type="number" min="0" placeholder="Coins miktarını yazınız..."
+              class="num-font mx-3 w-full bg-transparent text-right text-sm font-semibold text-white outline-none" />
+            <span class="text-xs text-slate-400">Coins</span>
+          </div>
+
+          <div class="flex items-center justify-between rounded-xl border border-white/10 bg-black/30 px-4 py-2.5">
+            <span class="text-xs text-slate-300">Kesinti Oranı (%)</span>
+            <input id="marketTaxInput" type="number" min="0" max="50" step="0.5" value="3"
+              class="num-font w-20 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-right text-sm font-bold text-white outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+              <div class="text-[11px] text-slate-400">Net M / K</div>
+              <div id="marketNetM" class="num-font mt-1 text-lg font-extrabold text-emerald-400">0.00 M</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+              <div class="text-[11px] text-slate-400">Net TL Karşılığı</div>
+              <div id="marketNetTl" class="num-font mt-1 text-lg font-extrabold text-white">0.00 TL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KO Event Alarm -->
+      <div class="glass rounded-2xl p-5 shadow-2xl">
+        <div class="mb-3 flex items-center justify-between">
+          <div>
+            <h2 id="alarmHeading" class="text-sm font-bold uppercase tracking-wider text-white">KO Event Alarm (1DK ÖNCE)</h2>
+            <p class="text-[11px] text-slate-400">Tarayıcı açıkken otomatik geri sayım & sesli uyarı</p>
+          </div>
+          <span id="alarmClockBadge" class="num-font rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-300">
+            TSİ --:--:--
+          </span>
+        </div>
+
+        <!-- Controls -->
+        <div class="mb-4 flex flex-wrap items-center gap-2">
+          <select id="leadSelect" class="rounded-xl border border-white/10 bg-black/40 px-2.5 py-2 text-xs font-semibold text-white outline-none">
+            <option value="1" selected>1 dk önce</option>
+            <option value="3">3 dk önce</option>
+            <option value="5">5 dk önce</option>
+            <option value="10">10 dk önce</option>
+          </select>
+
+          <button id="enableAllBtn" class="rounded-xl bg-amber-400 px-3 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-300">Tümünü Aç</button>
+          <button id="disableAllBtn" class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/10">Tümünü Kapat</button>
+
+          <select id="soundSelect" class="rounded-xl border border-white/10 bg-black/40 px-2.5 py-2 text-xs font-semibold text-white outline-none">
+            <option value="chime" selected>Melodik Çan</option>
+            <option value="pulse">Çift Bip</option>
+            <option value="synth">Siren</option>
+          </select>
+
+          <button id="testSoundBtn" class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/10">Ses Testi</button>
+          <button id="permBtn" class="rounded-xl border border-rose-400/40 bg-rose-500/15 px-3 py-2 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25">Bildirim İzni</button>
+
+          <div class="flex flex-1 min-w-[110px] items-center gap-2 rounded-xl border border-white/10 bg-black/30 px-3 py-2">
+            <span class="text-[10px] text-slate-400">Ses</span>
+            <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.7" class="w-full accent-amber-400" />
+          </div>
+        </div>
+
+        <div id="eventList" class="space-y-3"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const EVENTS = [
+      { id: 'jr', name: 'Juraid Mountain', tag: 'JR', times: ['07:40', '22:40'] },
+      { id: 'bdw', name: 'Border Defense War', tag: 'BDW', times: ['02:00', '13:00', '19:00'] },
+      { id: 'chaos', name: 'Chaos Dungeon', tag: 'CHAOS', times: ['00:00', '12:00'] },
+      { id: 'ft', name: 'Forgotten Temple', tag: 'FT', times: ['03:00', '22:00'] },
+      { id: 'bs', name: 'Boss', tag: 'BS', times: ['09:00', '17:00', '23:30'] },
+      { id: 'bf', name: 'Bifrost', tag: 'BF', times: ['02:00', '21:00'] }
+    ];
+
+    const state = {
+      active: JSON.parse(localStorage.getItem('usko_alarms_v2') || '{}'),
+      fired: {}
+    };
+
+    const $ = id => document.getElementById(id);
+
+    // Presets
+    const presetWrap = $('kcPresets');
+    [400, 800, 1200, 1600, 2000, 2400, 3200].forEach(kc => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = `${kc} KC`;
+      btn.dataset.kc = kc;
+      btn.className = 'kc-preset rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300';
+      btn.onclick = () => {
+        const unit = getKcUnitPrice();
+        $('kcInput').value = kc;
+        $('tlInput').value = (kc * unit).toFixed(2);
+        $('itemKcInput').value = kc;
+        recalc();
+      };
+      presetWrap.appendChild(btn);
     });
-    return { inputs };
-  }
 
-  function applyPanelState(payload) {
-    if (!payload?.inputs) return;
-    Object.entries(payload.inputs).forEach(([id, val]) => {
-      const node = document.getElementById(id);
-      if (!node) return;
-      if (node.type === "checkbox") node.checked = Boolean(val);
-      else node.value = val;
-      node.dispatchEvent(new Event("change", { bubbles: true }));
-    });
-  }
-
-  async function syncUI(session) {
-    const loggedIn = Boolean(session?.user);
-    el("auth-guest-view").style.display = loggedIn ? "none" : "flex";
-    el("auth-user-view").style.display = loggedIn ? "flex" : "none";
-    el("auth-dot").style.background = loggedIn ? "#22c55e" : "#64748b";
-    el("auth-fab-text").textContent = loggedIn ? "Hesabım" : "Giriş Yap";
-
-    if (!loggedIn) {
-      el("auth-user-email").textContent = "";
-      setStatus("");
-      return;
+    function getKcUnitPrice() {
+      const kc = Math.max(1, Number($('kcInput').value) || 0);
+      const tl = Math.max(0, Number($('tlInput').value) || 0);
+      return tl / kc;
     }
 
-    el("auth-user-email").textContent = session.user.email;
-    const { data, error } = await supabase
-      .from("user_panel_data")
-      .select("payload")
-      .eq("user_id", session.user.id)
-      .maybeSingle();
+    function recalc() {
+      const kc = Number($('kcInput').value);
+      const tl = Number($('tlInput').value);
+      const gb = Math.max(0, Number($('gbPriceInput').value) || 0);
+      const itemKc = Math.max(0, Number($('itemKcInput').value) || 0);
+      const coins = Math.max(0, Number($('marketCoinsInput').value) || 0);
+      const tax = Math.max(0, Number($('marketTaxInput').value) || 0);
 
-    if (!error && data?.payload) applyPanelState(data.payload);
-  }
+      const valid = kc > 0 && tl >= 0;
+      $('pusStatus').textContent = valid
+        ? 'Hesaplamalar güncel.'
+        : 'Kırmızı alanları doldurunuz.';
+      $('pusStatus').className = valid
+        ? 'text-xs text-emerald-400'
+        : 'text-xs font-bold text-rose-400';
 
-  el("btn-signup").onclick = async () => {
-    const email = el("auth-email").value.trim();
-    const password = el("auth-pass").value;
-    const { error } = await supabase.auth.signUp({ email, password });
-    setStatus(error ? error.message : "Kayıt tamam, mailini onayla!", error ? "#f87171" : "#22c55e");
-  };
+      const kcUnit = valid ? tl / kc : 0;
+      $('kcUnitBadge').textContent = `1 KC = ${kcUnit.toFixed(4)} TL`;
 
-  el("btn-login").onclick = async () => {
-    const email = el("auth-email").value.trim();
-    const password = el("auth-pass").value;
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setStatus(error ? error.message : "Giriş başarılı", error ? "#f87171" : "#22c55e");
-  };
+      const mPrice = gb / 100;
+      $('mUnitBadge').textContent = `1M = ${mPrice.toFixed(2)} TL`;
+      $('val10m').textContent = `${(mPrice * 10).toFixed(1)} TL`;
+      $('val100k').textContent = `${(mPrice * 0.1).toFixed(2)} TL`;
 
-  el("btn-save").onclick = async () => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-    const payload = collectPanelState();
-    const { error } = await supabase
-      .from("user_panel_data")
-      .upsert({ user_id: user.id, payload, updated_at: new Date().toISOString() });
-    setStatus(error ? "Kayıt hatası" : "Ayarlar buluta kaydedildi!", error ? "#f87171" : "#22c55e");
-  };
+      const kcTl = itemKc * kcUnit;
+      const kcInM = mPrice > 0 ? kcTl / mPrice : 0;
+      $('valKcToM').textContent = `${((valid ? kc * kcUnit : 0) / (mPrice || 1)).toFixed(2)} M`;
+      $('itemTlOut').textContent = `${kcTl.toFixed(2)} TL`;
+      $('itemMOut').textContent = `${kcInM.toFixed(2)} M`;
 
-  el("btn-logout").onclick = async () => {
-    await supabase.auth.signOut();
-    setStatus("Çıkış yapıldı", "#94a3b8");
-  };
+      document.querySelectorAll('.kc-preset').forEach(b => {
+        const active = Number(b.dataset.kc) === kc;
+        b.className = active
+          ? 'kc-preset rounded-xl border border-amber-400 bg-amber-400 px-3 py-1.5 text-xs font-extrabold text-slate-950'
+          : 'kc-preset rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300';
+      });
 
-  supabase.auth.onAuthStateChange((_event, session) => syncUI(session));
-  const { data: { session } } = await supabase.auth.getSession();
-  syncUI(session);
-</script>
+      const netCoins = coins * (1 - tax / 100);
+      const netM = netCoins / 1_000_000;
+      $('marketNetM').textContent = `${netM.toFixed(2)} M`;
+      $('marketNetTl').textContent = `${(netM * mPrice).toFixed(2)} TL`;
+    }
+
+    ['kcInput', 'tlInput', 'gbPriceInput', 'itemKcInput', 'marketCoinsInput', 'marketTaxInput'].forEach(id => {
+      $(id).addEventListener('input', recalc);
+    });
+
+    // Audio
+    function playAlarmSound(type = $('soundSelect').value) {
+      const vol = Number($('volumeSlider').value);
+      if (vol <= 0) return;
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const now = ctx.currentTime;
+      const notes = type === 'pulse' ? [740, 740, 980] : type === 'synth' ? [520, 780, 520, 880] : [659.25, 880, 1174.66];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type === 'synth' ? 'sawtooth' : 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.18);
+        gain.gain.setValueAtTime(0.001, now + i * 0.18);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.01, vol * 0.35), now + i * 0.18 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.18 + 0.35);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now + i * 0.18);
+        osc.stop(now + i * 0.18 + 0.38);
+      });
+      setTimeout(() => ctx.close(), 1600);
+    }
+
+    $('testSoundBtn').onclick = () => playAlarmSound();
+    $('permBtn').onclick = async () => {
+      if (!('Notification' in window)) return;
+      const res = await Notification.requestPermission();
+      $('permBtn').textContent = res === 'granted' ? 'Bildirim Açık' : 'İzin Reddedildi';
+    };
+
+    // Event Alarm Render & Tick
+    function renderEvents() {
+      const wrap = $('eventList');
+      wrap.innerHTML = '';
+      EVENTS.forEach(ev => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-white/10 bg-black/30 p-3.5 transition hover:border-white/20';
+        const slots = ev.times.map(t => {
+          const key = `${ev.id}_${t}`;
+          const isOn = !!state.active[key];
+          return `
+            <button data-key="${key}" data-ev="${ev.name}" data-time="${t}"
+              class="alarm-toggle flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs transition ${
+                isOn
+                  ? 'border-amber-400/50 bg-amber-400/10 text-amber-200'
+                  : 'border-white/10 bg-white/[0.03] text-slate-400'
+              }">
+              <span class="num-font font-bold text-white">${t}</span>
+              <span id="cd_${key.replace(':', '')}" class="num-font font-semibold ${isOn ? 'text-emerald-300' : 'text-slate-500'}">--:--:--</span>
+              <span class="ml-1 inline-flex h-4 w-7 items-center rounded-full p-0.5 ${isOn ? 'bg-amber-400 justify-end' : 'bg-slate-700 justify-start'}">
+                <span class="h-3 w-3 rounded-full bg-slate-950"></span>
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="mb-2.5 flex items-center justify-between">
+            <span class="text-xs font-bold text-white">${ev.name}</span>
+            <span class="rounded-md border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-extrabold text-amber-300">${ev.tag}</span>
+          </div>
+          <div class="flex flex-wrap gap-2">${slots}</div>
+        `;
+        wrap.appendChild(card);
+      });
+
+      document.querySelectorAll('.alarm-toggle').forEach(btn => {
+        btn.onclick = () => {
+          const key = btn.dataset.key;
+          state.active[key] = !state.active[key];
+          localStorage.setItem('usko_alarms_v2', JSON.stringify(state.active));
+          renderEvents();
+        };
+      });
+    }
+
+    function getTsiNow() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Istanbul',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).formatToParts(now);
+      const h = Number(parts.find(p => p.type === 'hour').value);
+      const m = Number(parts.find(p => p.type === 'minute').value);
+      const s = Number(parts.find(p => p.type === 'second').value);
+      return { h, m, s, totalSec: h * 3600 + m * 60 + s };
+    }
+
+    function tick() {
+      const { h, m, s, totalSec } = getTsiNow();
+      const pad = n => String(n).padStart(2, '0');
+      const clockStr = `${pad(h)}:${pad(m)}:${pad(s)}`;
+      $('tsiClock').textContent = clockStr;
+      $('alarmClockBadge').textContent = `TSİ ${clockStr}`;
+
+      const leadMin = Number($('leadSelect').value);
+      $('alarmHeading').textContent = `KO Event Alarm (${leadMin}DK ÖNCE)`;
+
+      EVENTS.forEach(ev => {
+        ev.times.forEach(t => {
+          const [eh, em] = t.split(':').map(Number);
+          const evSec = eh * 3600 + em * 60;
+          let diff = evSec - totalSec;
+          if (diff < 0) diff += 86400;
+
+          const dh = Math.floor(diff / 3600);
+          const dm = Math.floor((diff % 3600) / 60);
+          const ds = diff % 60;
+          const el = $(`cd_${ev.id}_${t.replace(':', '')}`);
+          if (el) el.textContent = `${pad(dh)}:${pad(dm)}:${pad(ds)}`;
+
+          const key = `${ev.id}_${t}`;
+          const triggerSec = leadMin * 60;
+          const stamp = `${new Date().toDateString()}_${key}_${leadMin}`;
+          if (state.active[key] && diff <= triggerSec && diff > triggerSec - 3 && !state.fired[stamp]) {
+            state.fired[stamp] = true;
+            playAlarmSound();
+            if ('Notification' in window && Notification.permission === 'granted') {
+              new Notification(`${ev.name} (${t})`, { body: `${leadMin} dakika sonra başlıyor!` });
+            }
+          }
+        });
+      });
+    }
+
+    $('enableAllBtn').onclick = () => {
+      EVENTS.forEach(ev => ev.times.forEach(t => { state.active[`${ev.id}_${t}`] = true; }));
+      localStorage.setItem('usko_alarms_v2', JSON.stringify(state.active));
+      renderEvents();
+    };
+
+    $('disableAllBtn').onclick = () => {
+      state.active = {};
+      localStorage.setItem('usko_alarms_v2', '{}');
+      renderEvents();
+    };
+
+    recalc();
+    renderEvents();
+    tick();
+    setInterval(tick, 1000);
+  </script>
 </body>
 </html>
