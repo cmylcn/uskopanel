@@ -35,4 +35,5 @@ fs.writeFileSync(
     2
   )
 );
+
 console.log(`Guncellendi: ${items.length} satir`);
