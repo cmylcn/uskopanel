@@ -59,7 +59,7 @@
           <span class="text-slate-400">TSİ</span>
           <span id="tsiClock" class="num-font font-bold text-emerald-300">--:--:--</span>
         </div>
-        <button id="loginBtn" class="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:bg-white/10">
+        <button id="loginBtn" type="button" class="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:bg-white/10">
           Giriş Yap
         </button>
       </div>
@@ -102,9 +102,7 @@
           </label>
         </div>
 
-        <div id="kcPresets" class="mt-3 flex flex-wrap gap-2">
-          {[400, 800, 1200, 1600, 2000, 2400, 3200].map(v => '').join('') /* populated by JS */}
-        </div>
+        <div id="kcPresets" class="mt-3 flex flex-wrap gap-2"></div>
       </div>
 
       <!-- Ad Slot 1 -->
@@ -227,8 +225,8 @@
             <option value="10">10 dk önce</option>
           </select>
 
-          <button id="enableAllBtn" class="rounded-xl bg-amber-400 px-3 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-300">Tümünü Aç</button>
-          <button id="disableAllBtn" class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/10">Tümünü Kapat</button>
+          <button id="enableAllBtn" type="button" class="rounded-xl bg-amber-400 px-3 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-300">Tümünü Aç</button>
+          <button id="disableAllBtn" type="button" class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/10">Tümünü Kapat</button>
 
           <select id="soundSelect" class="rounded-xl border border-white/10 bg-black/40 px-2.5 py-2 text-xs font-semibold text-white outline-none">
             <option value="chime" selected>Melodik Çan</option>
@@ -236,10 +234,10 @@
             <option value="synth">Siren</option>
           </select>
 
-          <button id="testSoundBtn" class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/10">Ses Testi</button>
-          <button id="permBtn" class="rounded-xl border border-rose-400/40 bg-rose-500/15 px-3 py-2 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25">Bildirim İzni</button>
+          <button id="testSoundBtn" type="button" class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/10">Ses Testi</button>
+          <button id="permBtn" type="button" class="rounded-xl border border-rose-400/40 bg-rose-500/15 px-3 py-2 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25">Bildirim İzni</button>
 
-          <div class="flex flex-1 min-w-[110px] items-center gap-2 rounded-xl border border-white/10 bg-black/30 px-3 py-2">
+          <div class="flex min-w-[110px] flex-1 items-center gap-2 rounded-xl border border-white/10 bg-black/30 px-3 py-2">
             <span class="text-[10px] text-slate-400">Ses</span>
             <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.7" class="w-full accent-amber-400" />
           </div>
@@ -249,6 +247,33 @@
       </div>
     </aside>
   </main>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass w-full max-w-sm rounded-2xl p-5 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 id="authTitle" class="text-sm font-bold uppercase tracking-wider text-amber-400">UskoPanel Giriş</h3>
+        <button id="closeAuthBtn" type="button" class="rounded-lg px-2 py-1 text-xs text-slate-400 hover:bg-white/10 hover:text-white">✕</button>
+      </div>
+
+      <form id="authForm" class="space-y-3">
+        <label class="block rounded-xl border border-white/10 bg-black/30 p-3 focus-within:border-amber-400/60">
+          <span class="block text-[11px] text-slate-400">Kullanıcı Adı veya E-posta</span>
+          <input id="authUser" type="text" required placeholder="Trickster"
+            class="mt-1 w-full bg-transparent text-sm text-white outline-none" />
+        </label>
+        <label class="block rounded-xl border border-white/10 bg-black/30 p-3 focus-within:border-amber-400/60">
+          <span class="block text-[11px] text-slate-400">Şifre</span>
+          <input id="authPass" type="password" required placeholder="••••••"
+            class="mt-1 w-full bg-transparent text-sm text-white outline-none" />
+        </label>
+        <p id="authErr" class="hidden text-xs text-rose-400"></p>
+        <button type="submit" class="w-full rounded-xl bg-amber-400 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-amber-300">
+          Giriş Yap
+        </button>
+      </form>
+    </div>
+  </div>
 
   <script>
     const EVENTS = [
@@ -378,14 +403,14 @@
           const key = `${ev.id}_${t}`;
           const isOn = !!state.active[key];
           return `
-            <button data-key="${key}" data-ev="${ev.name}" data-time="${t}"
+            <button type="button" data-key="${key}" data-ev="${ev.name}" data-time="${t}"
               class="alarm-toggle flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs transition ${
                 isOn
                   ? 'border-amber-400/50 bg-amber-400/10 text-amber-200'
                   : 'border-white/10 bg-white/[0.03] text-slate-400'
               }">
               <span class="num-font font-bold text-white">${t}</span>
-              <span id="cd_${key.replace(':', '')}" class="num-font font-semibold ${isOn ? 'text-emerald-300' : 'text-slate-500'}">--:--:--</span>
+              <span id="cd_${ev.id}_${t.replace(':', '')}" class="num-font font-semibold ${isOn ? 'text-emerald-300' : 'text-slate-500'}">--:--:--</span>
               <span class="ml-1 inline-flex h-4 w-7 items-center rounded-full p-0.5 ${isOn ? 'bg-amber-400 justify-end' : 'bg-slate-700 justify-start'}">
                 <span class="h-3 w-3 rounded-full bg-slate-950"></span>
               </span>
@@ -474,8 +499,62 @@
       renderEvents();
     };
 
+    // Auth Modal
+    const AUTH_KEY = 'usko_session_v1';
+    const authModal = $('authModal');
+    const loginBtn = $('loginBtn');
+
+    function renderAuthButton() {
+      const session = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+      if (session?.user) {
+        loginBtn.textContent = `${session.user} · Çıkış`;
+        loginBtn.className = 'rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-rose-500/20 hover:text-rose-200';
+      } else {
+        loginBtn.textContent = 'Giriş Yap';
+        loginBtn.className = 'rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:bg-white/10';
+      }
+    }
+
+    loginBtn.onclick = () => {
+      const session = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+      if (session?.user) {
+        localStorage.removeItem(AUTH_KEY);
+        renderAuthButton();
+        return;
+      }
+      $('authErr').classList.add('hidden');
+      authModal.classList.remove('hidden');
+      authModal.classList.add('flex');
+      $('authUser').focus();
+    };
+
+    $('closeAuthBtn').onclick = () => {
+      authModal.classList.add('hidden');
+      authModal.classList.remove('flex');
+    };
+
+    authModal.onclick = (e) => {
+      if (e.target === authModal) $('closeAuthBtn').click();
+    };
+
+    $('authForm').onsubmit = (e) => {
+      e.preventDefault();
+      const user = $('authUser').value.trim();
+      const pass = $('authPass').value;
+      if (user.length < 2 || pass.length < 4) {
+        $('authErr').textContent = 'Kullanıcı adı en az 2, şifre en az 4 karakter olmalı.';
+        $('authErr').classList.remove('hidden');
+        return;
+      }
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ user, loggedAt: Date.now() }));
+      renderAuthButton();
+      $('authForm').reset();
+      $('closeAuthBtn').click();
+    };
+
     recalc();
     renderEvents();
+    renderAuthButton();
     tick();
     setInterval(tick, 1000);
   </script>
