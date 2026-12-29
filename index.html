@@ -34,7 +34,6 @@
       box-shadow: 0 18px 45px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255,255,255,0.08);
     }
     .glow-amber { box-shadow: 0 0 28px -6px rgba(251, 191, 36, 0.45); }
-    .glow-cyan { box-shadow: 0 0 26px -8px rgba(34, 211, 238, 0.45); }
     .grad-text {
       background: linear-gradient(90deg, #fde047 0%, #fb923c 42%, #22d3ee 100%);
       -webkit-background-clip: text;
@@ -188,7 +187,7 @@
         </div>
       </div>
 
-      <!-- Event Alarm (scrolls inside right panel on desktop) -->
+      <!-- Event Alarm (toggle-switch cards) -->
       <div class="glass flex flex-1 flex-col rounded-2xl p-3.5 xl:min-h-0">
         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 id="alarmHeading" class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">Event Alarm (1DK)</h2>
@@ -199,7 +198,7 @@
               <option value="5">5 dk</option>
               <option value="10">10 dk</option>
             </select>
-            <button id="enableAllBtn" type="button" class="rounded-lg bg-emerald-400 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 hover:brightness-110">Aç</button>
+            <button id="enableAllBtn" type="button" class="rounded-lg bg-emerald-400 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 hover:brightness-110">Tümünü Aç</button>
             <button id="disableAllBtn" type="button" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:bg-white/10">Kapat</button>
             <select id="soundSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-2 py-1 text-[11px] font-bold text-white outline-none">
               <option value="chime" selected>Çan</option>
@@ -211,7 +210,7 @@
             <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.7" class="w-16 accent-amber-400" title="Ses" />
           </div>
         </div>
-        <div id="eventList" class="grid flex-1 grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 xl:grid-cols-1"></div>
+        <div id="eventList" class="grid flex-1 grid-cols-1 gap-2 overflow-y-auto pr-1"></div>
       </div>
     </aside>
   </main>
@@ -334,27 +333,47 @@
       $('permBtn').textContent = r === 'granted' ? 'Açık' : 'Red';
     };
 
-    // Alarms
+    // Alarms with explicit switch/tick buttons
     function renderEvents() {
       const wrap = $('eventList');
       wrap.innerHTML = '';
       EVENTS.forEach(ev => {
-        const row = document.createElement('div');
-        row.className = 'flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-slate-950/55 px-3 py-2';
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2';
         const slots = ev.times.map(t => {
           const key = `${ev.id}_${t}`, on = !!state.active[key];
-          return `<button type="button" data-key="${key}" class="alarm-toggle mono flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-bold transition ${
-            on ? 'border-amber-400/60 bg-amber-400/15 text-amber-200' : 'border-white/10 bg-white/[0.03] text-slate-400'
-          }"><span>${t}</span><span id="cd_${ev.id}_${t.replace(':','')}" class="${on ? 'text-emerald-300' : 'text-slate-500'}">--:--:--</span></button>`;
+          return `
+            <button type="button" role="switch" aria-checked="${on}" data-key="${key}"
+              class="alarm-toggle mono flex items-center gap-2 rounded-xl border px-2.5 py-1 text-[11px] font-bold transition ${
+                on
+                  ? 'border-amber-400/60 bg-amber-400/15 text-amber-200'
+                  : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/25'
+              }">
+              <span class="text-white">${t}</span>
+              <span id="cd_${ev.id}_${t.replace(':','')}" class="${on ? 'text-emerald-300' : 'text-slate-500'}">--:--:--</span>
+              <span class="inline-flex h-4 w-8 items-center rounded-full p-0.5 transition ${on ? 'bg-amber-400 justify-end' : 'bg-slate-700 justify-start'}">
+                <span class="flex h-3 w-3 items-center justify-center rounded-full bg-slate-950 text-[8px] font-black text-amber-400">${on ? '✓' : ''}</span>
+              </span>
+            </button>
+          `;
         }).join('');
-        row.innerHTML = `<div class="flex items-center gap-2"><span class="rounded bg-cyan-400/15 px-1.5 py-0.5 text-[10px] font-black text-cyan-300">${ev.tag}</span><span class="text-xs font-bold text-white">${ev.name}</span></div><div class="flex flex-wrap gap-1.5">${slots}</div>`;
-        wrap.appendChild(row);
+        card.innerHTML = `
+          <div class="mb-1.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="rounded bg-cyan-400/15 px-1.5 py-0.5 text-[10px] font-black text-cyan-300">${ev.tag}</span>
+              <span class="text-xs font-bold text-white">${ev.name}</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">${slots}</div>
+        `;
+        wrap.appendChild(card);
       });
       document.querySelectorAll('.alarm-toggle').forEach(btn => {
         btn.onclick = () => {
           state.active[btn.dataset.key] = !state.active[btn.dataset.key];
           localStorage.setItem('usko_alarms_neon', JSON.stringify(state.active));
           renderEvents();
+          tick();
         };
       });
     }
@@ -386,8 +405,8 @@
       }));
     }
 
-    $('enableAllBtn').onclick = () => { EVENTS.forEach(e => e.times.forEach(t => state.active[`${e.id}_${t}`] = true)); localStorage.setItem('usko_alarms_neon', JSON.stringify(state.active)); renderEvents(); };
-    $('disableAllBtn').onclick = () => { state.active = {}; localStorage.setItem('usko_alarms_neon', '{}'); renderEvents(); };
+    $('enableAllBtn').onclick = () => { EVENTS.forEach(e => e.times.forEach(t => state.active[`${e.id}_${t}`] = true)); localStorage.setItem('usko_alarms_neon', JSON.stringify(state.active)); renderEvents(); tick(); };
+    $('disableAllBtn').onclick = () => { state.active = {}; localStorage.setItem('usko_alarms_neon', '{}'); renderEvents(); tick(); };
 
     // Auth (SHA-256 local account store)
     const USERS_KEY = 'usko_users_v1', SESSION_KEY = 'usko_session_v1';
