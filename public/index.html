@@ -724,7 +724,7 @@ document.addEventListener('visibilitychange', () => {
 
       const NEW_SERVERS = new Set(['atlas', 'oracle', 'luna', 'carnac']);
       let cachedData = null;
-      let activeFilter = 'all';
+      let activeFilter = 'new';
       let activeServer = '';
 
       const SITE_URLS = {
@@ -1020,7 +1020,7 @@ if (!res.ok) throw new Error('HTTP ' + res.status);
       });
 
       await loadGb();
-      setInterval(loadGb, 60 * 1000);
+  setInterval(loadGb, 60 * 1000);
     })();
     (() => {
   const leadSelect = document.getElementById('leadSelect');
