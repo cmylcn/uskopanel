@@ -491,6 +491,17 @@
       $('permBtn').textContent = r === 'granted' ? 'Açık' : 'Red';
     };
 
+    const ALARM_VOLUME_KEY = 'usko_alarm_volume_neon';
+    const savedVolume = localStorage.getItem(ALARM_VOLUME_KEY);
+    if (savedVolume !== null && Number.isFinite(Number(savedVolume))) {
+      const clampedVol = Math.min(1, Math.max(0, Number(savedVolume)));
+      $('volumeSlider').value = String(clampedVol);
+    }
+    $('volumeSlider').addEventListener('input', () => {
+      const clampedVol = Math.min(1, Math.max(0, Number($('volumeSlider').value) || 0));
+      localStorage.setItem(ALARM_VOLUME_KEY, String(clampedVol));
+    });
+
     function renderEvents() {
       const wrap = $('eventList');
       wrap.innerHTML = '';
@@ -769,7 +780,7 @@
             .replace(/ö/g, 'o')
             .replace(/ç/g, 'c')
             .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[̀-ͯ]/g, '')
             .replace(/[^a-z0-9]/g, '');
           if (SITE_URLS[key]) return SITE_URLS[key];
           const found = Object.keys(SITE_URLS).find(k => key.includes(k));
