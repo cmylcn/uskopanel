@@ -102,7 +102,7 @@
         <button id="tabGb" type="button" data-tab="gb" aria-selected="true" class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
           ENUCUZGB
         </button>
-        <button id="tabPus" type="button" data-open-pus class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
+        <button id="tabPus" type="button" data-tab="pus" aria-selected="false" class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
           PUS
         </button>
         <button id="tabAlarm" type="button" data-tab="alarm" aria-selected="false" class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
@@ -165,6 +165,86 @@
             </thead>
             <tbody id="gbOffersBody" class="divide-y divide-white/10"></tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PUS (SAYFA): POWER UP STORE + 1 GB (100M) & DÖNÜŞÜM + ITEM KC KARŞILIĞI -->
+    <section id="panelPus" data-panel="pus" class="hidden min-h-[72dvh] flex-1 flex-col">
+      <div class="glass flex flex-1 flex-col space-y-3 rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="rounded-lg bg-amber-400/15 px-2.5 py-1 text-xs font-black uppercase text-amber-300 ring-1 ring-amber-400/35">PUS Merkezi</span>
+            <span class="text-xs text-slate-400">Power Up Store · Dönüşüm · Item KC</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-slate-950/55 p-3.5">
+          <div class="mb-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Power Up Store</h2>
+              <span id="pusStatus" class="text-[11px] font-semibold text-emerald-300">Hazır</span>
+            </div>
+            <span id="kcUnitBadge" data-price="kc-tl" class="mono rounded-lg bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold text-amber-200 ring-1 ring-amber-400/35">
+              1 KC = 0.6000 TL
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="rounded-xl border border-amber-400/25 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-amber-400">
+              <span class="block text-[10px] font-bold uppercase text-amber-300/80">Cash (KC)</span>
+              <input id="kcInput" type="number" min="1" value="400" class="mono mt-0.5 w-full bg-transparent text-lg font-bold text-white outline-none" />
+            </label>
+            <label class="rounded-xl border border-cyan-400/25 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-cyan-400">
+              <span class="block text-[10px] font-bold uppercase text-cyan-300/80">Karşılığı (TL)</span>
+              <input id="tlInput" type="number" min="0" step="0.01" value="240" class="mono mt-0.5 w-full bg-transparent text-lg font-bold text-white outline-none" />
+            </label>
+          </div>
+          <div id="kcPresets" class="mt-2.5 flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-slate-950/55 p-3.5">
+          <div class="mb-2.5 flex items-center justify-between gap-2">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">1 GB (100M) &amp; Dönüşüm</h2>
+            <span id="mUnitBadge" data-price="m-tl" class="mono rounded-lg bg-cyan-400/15 px-2.5 py-1 text-[11px] font-bold text-cyan-200 ring-1 ring-cyan-400/35">
+              1M = 13.00 TL
+            </span>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
+            <label class="flex items-center justify-between rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-cyan-400">
+              <span class="text-[11px] font-bold text-cyan-300">1 GB</span>
+              <input id="gbPriceInput" data-gb-price type="number" min="1" value="1300" class="mono w-24 bg-transparent text-right text-base font-bold text-white outline-none" />
+            </label>
+            <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+              <div class="text-[10px] text-slate-400">10M</div>
+              <div id="val10m" class="mono text-sm font-bold text-white">130.0 TL</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+              <div class="text-[10px] text-slate-400">100K</div>
+              <div id="val100k" class="mono text-sm font-bold text-white">1.30 TL</div>
+            </div>
+            <div class="rounded-xl border border-amber-400/30 bg-amber-400/10 px-3.5 py-2.5">
+              <div class="text-[10px] text-amber-200">KC → M</div>
+              <div id="valKcToM" class="mono text-sm font-extrabold text-amber-300">18.46 M</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-slate-950/55 p-3.5">
+          <h2 class="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">Item KC Karşılığı</h2>
+          <div class="grid grid-cols-3 gap-2.5">
+            <label class="rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-fuchsia-400">
+              <span class="block text-[10px] text-slate-400">Item KC</span>
+              <input id="itemKcInput" type="number" min="0" value="400" class="mono w-full bg-transparent text-base font-bold text-white outline-none" />
+            </label>
+            <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+              <div class="text-[10px] text-slate-400">TL</div>
+              <div id="itemTlOut" class="mono text-base font-extrabold text-white">240.00 TL</div>
+            </div>
+            <div class="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-2.5">
+              <div class="text-[10px] text-emerald-200">M / K</div>
+              <div id="itemMOut" class="mono text-base font-extrabold text-emerald-300">18.46 M</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -258,87 +338,6 @@
     </aside>
   </main>
 
-  <!-- 2. PUS (MODAL): POWER UP STORE + 1 GB (100M) & DÖNÜŞÜM + ITEM KC KARŞILIĞI -->
-  <div id="pusModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-md">
-    <div class="glass max-h-[90dvh] w-full max-w-3xl space-y-3 overflow-y-auto rounded-2xl p-4 sm:p-5">
-      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-        <div class="flex items-center gap-2">
-          <span class="rounded-lg bg-amber-400/15 px-2.5 py-1 text-xs font-black uppercase text-amber-300 ring-1 ring-amber-400/35">PUS Merkezi</span>
-          <span class="text-xs text-slate-400">Power Up Store · Dönüşüm · Item KC</span>
-        </div>
-        <button id="closePusBtn" type="button" class="rounded-lg px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-white/10 hover:text-white">✕</button>
-      </div>
-
-      <div class="rounded-2xl border border-white/10 bg-slate-950/55 p-3.5">
-        <div class="mb-2.5 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Power Up Store</h2>
-            <span id="pusStatus" class="text-[11px] font-semibold text-emerald-300">Hazır</span>
-          </div>
-          <span id="kcUnitBadge" data-price="kc-tl" class="mono rounded-lg bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold text-amber-200 ring-1 ring-amber-400/35">
-            1 KC = 0.6000 TL
-          </span>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <label class="rounded-xl border border-amber-400/25 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-amber-400">
-            <span class="block text-[10px] font-bold uppercase text-amber-300/80">Cash (KC)</span>
-            <input id="kcInput" type="number" min="1" value="400" class="mono mt-0.5 w-full bg-transparent text-lg font-bold text-white outline-none" />
-          </label>
-          <label class="rounded-xl border border-cyan-400/25 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-cyan-400">
-            <span class="block text-[10px] font-bold uppercase text-cyan-300/80">Karşılığı (TL)</span>
-            <input id="tlInput" type="number" min="0" step="0.01" value="240" class="mono mt-0.5 w-full bg-transparent text-lg font-bold text-white outline-none" />
-          </label>
-        </div>
-        <div id="kcPresets" class="mt-2.5 flex flex-wrap gap-1.5"></div>
-      </div>
-
-      <div class="rounded-2xl border border-white/10 bg-slate-950/55 p-3.5">
-        <div class="mb-2.5 flex items-center justify-between gap-2">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">1 GB (100M) &amp; Dönüşüm</h2>
-          <span id="mUnitBadge" data-price="m-tl" class="mono rounded-lg bg-cyan-400/15 px-2.5 py-1 text-[11px] font-bold text-cyan-200 ring-1 ring-cyan-400/35">
-            1M = 13.00 TL
-          </span>
-        </div>
-        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
-          <label class="flex items-center justify-between rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-cyan-400">
-            <span class="text-[11px] font-bold text-cyan-300">1 GB</span>
-            <input id="gbPriceInput" data-gb-price type="number" min="1" value="1300" class="mono w-24 bg-transparent text-right text-base font-bold text-white outline-none" />
-          </label>
-          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
-            <div class="text-[10px] text-slate-400">10M</div>
-            <div id="val10m" class="mono text-sm font-bold text-white">130.0 TL</div>
-          </div>
-          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
-            <div class="text-[10px] text-slate-400">100K</div>
-            <div id="val100k" class="mono text-sm font-bold text-white">1.30 TL</div>
-          </div>
-          <div class="rounded-xl border border-amber-400/30 bg-amber-400/10 px-3.5 py-2.5">
-            <div class="text-[10px] text-amber-200">KC → M</div>
-            <div id="valKcToM" class="mono text-sm font-extrabold text-amber-300">18.46 M</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="rounded-2xl border border-white/10 bg-slate-950/55 p-3.5">
-        <h2 class="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">Item KC Karşılığı</h2>
-        <div class="grid grid-cols-3 gap-2.5">
-          <label class="rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-fuchsia-400">
-            <span class="block text-[10px] text-slate-400">Item KC</span>
-            <input id="itemKcInput" type="number" min="0" value="400" class="mono w-full bg-transparent text-base font-bold text-white outline-none" />
-          </label>
-          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
-            <div class="text-[10px] text-slate-400">TL</div>
-            <div id="itemTlOut" class="mono text-base font-extrabold text-white">240.00 TL</div>
-          </div>
-          <div class="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-2.5">
-            <div class="text-[10px] text-emerald-200">M / K</div>
-            <div id="itemMOut" class="mono text-base font-extrabold text-emerald-300">18.46 M</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- AUTH MODAL -->
   <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-md">
     <div class="glass w-full max-w-sm rounded-2xl p-5">
@@ -386,7 +385,7 @@
     const state = { active: JSON.parse(localStorage.getItem('usko_alarms_neon') || '{}'), fired: {}, user: null };
     let burstTimers = [];
 
-    const VALID_TABS = ['gb', 'alarm', 'tax'];
+    const VALID_TABS = ['gb', 'pus', 'alarm', 'tax'];
     function setActiveTab(tab) {
       const target = VALID_TABS.includes(tab) ? tab : 'gb';
       localStorage.setItem('usko_active_tab', target);
@@ -399,24 +398,10 @@
         btn.setAttribute('aria-selected', String(btn.dataset.tab === target));
       });
     }
-    function openPusModal() {
-      $('pusModal').classList.remove('hidden');
-      $('pusModal').classList.add('flex');
-      $('kcInput').focus();
-    }
-    function closePusModal() {
-      $('pusModal').classList.add('hidden');
-      $('pusModal').classList.remove('flex');
-    }
 
     document.querySelectorAll('.nav-tab[data-tab]').forEach(btn => {
       btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
     });
-    document.querySelectorAll('[data-open-pus]').forEach(btn => {
-      btn.addEventListener('click', openPusModal);
-    });
-    $('closePusBtn').onclick = closePusModal;
-    $('pusModal').onclick = e => { if (e.target === $('pusModal')) closePusModal(); };
 
     [400, 800, 1200, 1600, 2000, 2400, 3200].forEach(kc => {
       const b = document.createElement('button');
@@ -607,7 +592,6 @@
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        closePusModal();
         closeModal();
       }
     });
