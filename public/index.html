@@ -859,7 +859,7 @@
           </tr>
         `;
 
-        const sites = Array.from(siteMap.entries());
+        const BLOCKED_SITES = new Set(['romaelit']); const sites = Array.from(siteMap.entries()).filter(([siteName]) => !BLOCKED_SITES.has(String(siteName).trim().toLowerCase()));
         body.innerHTML = sites.map(([siteName, href]) => {
           const siteCell = href
             ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="underline decoration-white/25 underline-offset-2 transition hover:text-amber-300 hover:decoration-amber-300">${siteName}</a>`
