@@ -27,6 +27,7 @@
         radial-gradient(640px 420px at 52% 108%, rgba(168, 85, 247, 0.18), transparent 60%),
         var(--bg-0);
       min-height: 100dvh;
+      overflow-x: hidden;
     }
     .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
     .glass {
@@ -43,11 +44,47 @@
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.25); border-radius: 999px; }
+
+    .side-ad-rail {
+      position: fixed;
+      top: 64px;
+      bottom: 12px;
+      width: 136px;
+      z-index: 20;
+      display: none;
+    }
+    @media (min-width: 1580px) {
+      .side-ad-rail {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .side-ad-left { left: 10px; }
+      .side-ad-right { right: 10px; }
+    }
+
+    .nav-tab {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover {
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fef08a;
+    }
+    .nav-tab[aria-selected="true"] {
+      border-color: transparent;
+      background: linear-gradient(90deg, #fbbf24 0%, #f97316 100%);
+      color: #05070e;
+      font-weight: 900;
+      box-shadow: 0 0 22px -6px rgba(251, 191, 36, 0.65);
+    }
   </style>
 </head>
 <body class="flex flex-col xl:min-h-dvh">
-  <header class="shrink-0 border-b border-white/10 bg-[#05070e]/75 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-2">
+  <header class="sticky top-0 z-30 shrink-0 border-b border-white/10 bg-[#05070e]/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-2">
       <div class="flex items-center gap-2.5">
         <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 via-orange-500 to-fuchsia-500 text-sm font-black text-slate-950 glow-amber">
           UP
@@ -61,11 +98,26 @@
         </div>
       </div>
 
+      <nav aria-label="Ana Kategoriler" class="flex flex-1 items-center justify-center gap-1.5 overflow-x-auto px-1">
+        <button id="tabGb" type="button" data-tab="gb" aria-selected="true" class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
+          En Ucuz Gold Bar
+        </button>
+        <button id="tabPus" type="button" data-tab="pus" aria-selected="false" class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
+          Pus Hesaplayıcı
+        </button>
+        <button id="tabAlarm" type="button" data-tab="alarm" aria-selected="false" class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
+          Etkinlik Alarm
+        </button>
+        <button id="tabTax" type="button" data-tab="tax" aria-selected="false" class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
+          Pazar Kesinti Hesaplama
+        </button>
+      </nav>
+
       <div class="flex items-center gap-2">
-        <div class="flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1.5 text-sm">
+        <div class="flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3 py-1.5 text-sm">
           <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
           <span class="text-xs font-extrabold uppercase text-emerald-300/85">TSİ</span>
-          <span id="tsiClock" class="mono text-base font-extrabold text-emerald-200">--:--:--</span>
+          <span id="tsiClock" class="mono text-sm font-extrabold text-emerald-200">--:--:--</span>
         </div>
         <button id="loginBtn" type="button" class="rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-3.5 py-1.5 text-xs font-extrabold text-slate-950 transition hover:brightness-110">
           Giriş / Kayıt
@@ -74,114 +126,137 @@
     </div>
   </header>
 
-  <main class="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 gap-3 p-3 xl:grid-cols-12">
-    <section class="flex flex-col gap-3 xl:col-span-7 xl:justify-between">
-      <div class="glass rounded-2xl p-3.5">
-        <div class="mb-2.5 flex items-center justify-between gap-2">
+  <main class="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-3 p-3">
+    <!-- 1. ENUCUZGB -->
+    <section id="panelGb" data-panel="gb" class="flex min-h-[72dvh] flex-1 flex-col">
+      <div id="gbPricesSection" class="glass flex min-h-0 flex-1 flex-col rounded-2xl p-4">
+        <div class="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 class="text-sm font-extrabold uppercase tracking-wider text-amber-300">Canlı GB Fiyatları (1 GB / 100M)</h1>
+            <small id="gbSyncMeta" data-price="updated-at" class="text-[11px] text-slate-400">Yükleniyor...</small>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="gbServerSelect" class="text-xs font-bold text-slate-300">Sunucu:</label>
+            <select id="gbServerSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1 text-xs font-bold text-white outline-none"></select>
+          </div>
+        </div>
+
+        <div class="mb-3 grid shrink-0 grid-cols-2 gap-3">
+          <div class="rounded-xl border border-white/10 bg-slate-950/60 px-4 py-2.5">
+            <div class="text-[11px] text-slate-400">En İyi Satış (Site Satar)</div>
+            <div id="gbBestBuy" class="mono mt-0.5 text-xl font-extrabold text-emerald-300">-</div>
+            <div id="gbBestBuySite" class="text-xs text-slate-400">-</div>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-slate-950/60 px-4 py-2.5">
+            <div class="text-[11px] text-slate-400">En İyi Alış (Site Alır)</div>
+            <div id="gbBestSell" class="mono mt-0.5 text-xl font-extrabold text-amber-300">-</div>
+            <div id="gbBestSellSite" class="text-xs text-slate-400">-</div>
+          </div>
+        </div>
+
+        <div class="min-h-64 flex-1 overflow-x-auto overflow-y-auto rounded-xl border border-white/10 bg-slate-950/40">
+          <table class="w-full border-collapse text-sm">
+            <thead class="sticky top-0 bg-slate-950/95">
+              <tr class="border-b border-white/15 text-left text-xs uppercase text-slate-400">
+                <th class="px-4 py-2.5">Site</th>
+                <th class="px-4 py-2.5">Satış (TL)</th>
+                <th class="px-4 py-2.5">Alış (TL)</th>
+              </tr>
+            </thead>
+            <tbody id="gbOffersBody" class="divide-y divide-white/10"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PUS (SAYFA): POWER UP STORE + 1 GB (100M) & DÖNÜŞÜM + ITEM KC KARŞILIĞI -->
+    <section id="panelPus" data-panel="pus" class="hidden min-h-[72dvh] flex-1 flex-col">
+      <div class="glass flex flex-1 flex-col space-y-3 rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
           <div class="flex items-center gap-2">
-            <h1 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Power Up Store</h1>
-            <span id="pusStatus" class="text-[11px] font-semibold text-emerald-300">Hazır</span>
+            <span class="rounded-lg bg-amber-400/15 px-2.5 py-1 text-xs font-black uppercase text-amber-300 ring-1 ring-amber-400/35">PUS Merkezi</span>
+            <span class="text-xs text-slate-400">Power Up Store · Dönüşüm · Item KC</span>
           </div>
-          <span id="kcUnitBadge" data-price="kc-tl" class="mono rounded-lg bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold text-amber-200 ring-1 ring-amber-400/35">
-            1 KC = 0.6000 TL
-          </span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <label class="rounded-xl border border-amber-400/25 bg-slate-950/60 px-3 py-2 focus-within:border-amber-400">
-            <span class="block text-[10px] font-bold uppercase text-amber-300/80">Cash (KC)</span>
-            <input id="kcInput" type="number" min="1" value="400" class="mono mt-0.5 w-full bg-transparent text-lg font-bold text-white outline-none" />
-          </label>
-          <label class="rounded-xl border border-cyan-400/25 bg-slate-950/60 px-3 py-2 focus-within:border-cyan-400">
-            <span class="block text-[10px] font-bold uppercase text-cyan-300/80">Karşılığı (TL)</span>
-            <input id="tlInput" type="number" min="0" step="0.01" value="240" class="mono mt-0.5 w-full bg-transparent text-lg font-bold text-white outline-none" />
-          </label>
-        </div>
-
-        <div id="kcPresets" class="mt-2.5 flex flex-wrap gap-1.5"></div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-fuchsia-400/25 bg-gradient-to-r from-fuchsia-500/10 via-amber-500/10 to-cyan-500/10 px-3.5 py-2 text-[11px]">
-        <span class="text-slate-200">
-          <strong class="text-amber-300">Reklam & İletişim</strong> · Mail: cmylcn33@gmail.com · Discord: <strong class="text-cyan-300">tricksterwashere</strong>
-        </span>
-        <span class="rounded bg-white/10 px-2 py-0.5 text-[10px] font-bold text-fuchsia-200">SPONSOR</span>
-      </div>
-
-      <div class="glass rounded-2xl p-3.5">
-        <div class="mb-2.5 flex items-center justify-between gap-2">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">1 GB (100M) & Dönüşüm</h2>
-          <span id="mUnitBadge" data-price="m-tl" class="mono rounded-lg bg-cyan-400/15 px-2.5 py-1 text-[11px] font-bold text-cyan-200 ring-1 ring-cyan-400/35">
-            1M = 13.00 TL
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
-          <label class="flex items-center justify-between rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 focus-within:border-cyan-400">
-            <span class="text-[11px] font-bold text-cyan-300">1 GB</span>
-            <input id="gbPriceInput" data-gb-price type="number" min="1" value="1300" class="mono w-20 bg-transparent text-right text-base font-bold text-white outline-none" />
-          </label>
-          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
-            <div class="text-[10px] text-slate-400">10M</div>
-            <div id="val10m" class="mono text-sm font-bold text-white">130.0 TL</div>
-          </div>
-          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
-            <div class="text-[10px] text-slate-400">100K</div>
-            <div id="val100k" class="mono text-sm font-bold text-white">1.30 TL</div>
-          </div>
-          <div class="rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-2">
-            <div class="text-[10px] text-amber-200">KC → M</div>
-            <div id="valKcToM" class="mono text-sm font-extrabold text-amber-300">18.46 M</div>
+          <div class="flex items-center gap-2">
+            <label for="pusServerSelect" class="text-xs font-bold text-slate-300">Sunucu:</label>
+            <select id="pusServerSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1 text-xs font-bold text-white outline-none"></select>
           </div>
         </div>
-      </div>
 
-      <div class="glass rounded-2xl p-3.5">
-        <h2 class="mb-2 text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">Item KC Karşılığı</h2>
-        <div class="grid grid-cols-3 gap-2.5">
-          <label class="rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 focus-within:border-fuchsia-400">
-            <span class="block text-[10px] text-slate-400">Item KC</span>
-            <input id="itemKcInput" type="number" min="0" value="400" class="mono w-full bg-transparent text-base font-bold text-white outline-none" />
-          </label>
-          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
-            <div class="text-[10px] text-slate-400">TL</div>
-            <div id="itemTlOut" class="mono text-base font-extrabold text-white">240.00 TL</div>
+        <div class="rounded-2xl border border-white/10 bg-slate-950/55 p-3.5">
+          <div class="mb-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Power Up Store</h2>
+              <span id="pusStatus" class="text-[11px] font-semibold text-emerald-300">Hazır</span>
+            </div>
+            <span id="kcUnitBadge" data-price="kc-tl" class="mono rounded-lg bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold text-amber-200 ring-1 ring-amber-400/35">
+              1 KC = 0.6000 TL
+            </span>
           </div>
-          <div class="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3 py-2">
-            <div class="text-[10px] text-emerald-200">M / K</div>
-            <div id="itemMOut" class="mono text-base font-extrabold text-emerald-300">18.46 M</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="rounded-xl border border-amber-400/25 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-amber-400">
+              <span class="block text-[10px] font-bold uppercase text-amber-300/80">Cash (KC)</span>
+              <input id="kcInput" type="number" min="1" value="400" class="mono mt-0.5 w-full bg-transparent text-lg font-bold text-white outline-none" />
+            </label>
+            <label class="rounded-xl border border-cyan-400/25 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-cyan-400">
+              <span class="block text-[10px] font-bold uppercase text-cyan-300/80">Karşılığı (TL)</span>
+              <input id="tlInput" type="number" min="0" step="0.01" value="240" class="mono mt-0.5 w-full bg-transparent text-lg font-bold text-white outline-none" />
+            </label>
+          </div>
+          <div id="kcPresets" class="mt-2.5 flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-slate-950/55 p-3.5">
+          <div class="mb-2.5 flex items-center justify-between gap-2">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">1 GB (100M) &amp; Dönüşüm</h2>
+            <span id="mUnitBadge" data-price="m-tl" class="mono rounded-lg bg-cyan-400/15 px-2.5 py-1 text-[11px] font-bold text-cyan-200 ring-1 ring-cyan-400/35">
+              1M = 13.00 TL
+            </span>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
+            <label class="flex items-center justify-between rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-cyan-400">
+              <span class="text-[11px] font-bold text-cyan-300">1 GB</span>
+              <input id="gbPriceInput" data-gb-price type="number" min="1" value="1300" class="mono w-24 bg-transparent text-right text-base font-bold text-white outline-none" />
+            </label>
+            <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+              <div class="text-[10px] text-slate-400">10M</div>
+              <div id="val10m" class="mono text-sm font-bold text-white">130.0 TL</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+              <div class="text-[10px] text-slate-400">100K</div>
+              <div id="val100k" class="mono text-sm font-bold text-white">1.30 TL</div>
+            </div>
+            <div class="rounded-xl border border-amber-400/30 bg-amber-400/10 px-3.5 py-2.5">
+              <div class="text-[10px] text-amber-200">KC → M</div>
+              <div id="valKcToM" class="mono text-sm font-extrabold text-amber-300">18.46 M</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-slate-950/55 p-3.5">
+          <h2 class="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">Item KC Karşılığı</h2>
+          <div class="grid grid-cols-3 gap-2.5">
+            <label class="rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-fuchsia-400">
+              <span class="block text-[10px] text-slate-400">Item KC</span>
+              <input id="itemKcInput" type="number" min="0" value="400" class="mono w-full bg-transparent text-base font-bold text-white outline-none" />
+            </label>
+            <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+              <div class="text-[10px] text-slate-400">TL</div>
+              <div id="itemTlOut" class="mono text-base font-extrabold text-white">240.00 TL</div>
+            </div>
+            <div class="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-2.5">
+              <div class="text-[10px] text-emerald-200">M / K</div>
+              <div id="itemMOut" class="mono text-base font-extrabold text-emerald-300">18.46 M</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <aside class="flex flex-col gap-3 xl:col-span-5">
-      <div class="glass shrink-0 rounded-2xl p-3.5">
-        <div class="mb-2 flex items-center justify-between">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Pazar Kesinti</h2>
-          <div class="flex items-center gap-1.5 text-xs">
-            <span class="text-slate-400">Vergi %</span>
-            <input id="marketTaxInput" type="number" min="0" max="50" step="0.5" value="3"
-              class="mono w-16 rounded-lg border border-white/15 bg-slate-950/70 px-2 py-0.5 text-center text-sm font-bold text-amber-300 outline-none" />
-          </div>
-        </div>
-        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          <label class="flex items-center rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 focus-within:border-amber-400">
-            <input id="marketCoinsInput" type="number" min="0" placeholder="Coins..." class="mono w-full bg-transparent text-sm font-bold text-white outline-none" />
-          </label>
-          <div class="rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5">
-            <div class="text-[10px] text-emerald-200/80">Net M</div>
-            <div id="marketNetM" class="mono text-sm font-extrabold text-emerald-300">0.00 M</div>
-          </div>
-          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5">
-            <div class="text-[10px] text-slate-400">Net TL</div>
-            <div id="marketNetTl" class="mono text-sm font-extrabold text-white">0.00 TL</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="glass flex flex-1 flex-col rounded-2xl p-3.5">
-        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+    <!-- 3. EVENTALARM -->
+    <section id="panelAlarm" data-panel="alarm" class="hidden min-h-[72dvh] flex-1 flex-col">
+      <div class="glass flex flex-1 flex-col rounded-2xl p-4">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 id="alarmHeading" class="text-sm font-extrabold uppercase tracking-wider text-cyan-300">Event Alarm (1DK)</h2>
           <div class="flex flex-wrap items-center gap-1.5">
             <select id="leadSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1.5 text-xs font-extrabold text-white outline-none">
@@ -199,56 +274,75 @@
             </select>
             <button id="testSoundBtn" type="button" class="rounded-lg border border-amber-400/40 bg-amber-400/15 px-2.5 py-1.5 text-xs font-bold text-amber-200 hover:bg-amber-400/25">Test</button>
             <button id="permBtn" type="button" class="rounded-lg border border-cyan-400/40 bg-cyan-400/15 px-2.5 py-1.5 text-xs font-bold text-cyan-200 hover:bg-cyan-400/25">İzin</button>
-            <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.7" class="w-16 accent-amber-400" title="Ses" />
+            <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.7" class="w-20 accent-amber-400" title="Ses" />
           </div>
         </div>
-        <div id="eventList" class="grid flex-1 grid-cols-1 gap-2 overflow-y-auto pr-1"></div>
+        <div id="eventList" class="grid flex-1 grid-cols-1 gap-2.5 overflow-y-auto pr-1 md:grid-cols-2"></div>
       </div>
+    </section>
+
+    <!-- 4. PAZAR KESİNTİ -->
+    <section id="panelTax" data-panel="tax" class="hidden min-h-[72dvh] flex-1 flex-col">
+      <div class="glass rounded-2xl p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-amber-300">Pazar Kesinti Hesaplayıcı</h2>
+            <p class="text-xs text-slate-400">Coins girişine göre vergi sonrası net M ve aktif GB kuru üzerinden net TL.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-400">Vergi %</span>
+            <input id="marketTaxInput" type="number" min="0" max="50" step="0.5" value="3"
+              class="mono w-20 rounded-lg border border-white/15 bg-slate-950/70 px-2.5 py-1 text-center text-sm font-bold text-amber-300 outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <label class="flex flex-col rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 focus-within:border-amber-400">
+            <span class="text-[11px] font-bold uppercase text-slate-400">Coins</span>
+            <input id="marketCoinsInput" type="number" min="0" placeholder="Coins..." class="mono mt-1 w-full bg-transparent text-lg font-bold text-white outline-none" />
+          </label>
+          <div class="rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-3">
+            <div class="text-[11px] text-emerald-200/80">Net M</div>
+            <div id="marketNetM" class="mono mt-1 text-xl font-extrabold text-emerald-300">0.00 M</div>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
+            <div class="text-[11px] text-slate-400">Net TL</div>
+            <div id="marketNetTl" class="mono mt-1 text-xl font-extrabold text-white">0.00 TL</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sol ve Sağ Dikey Reklam / İş Birliği Alanları -->
+    <aside class="side-ad-rail side-ad-left glass rounded-2xl p-3 text-center" aria-label="Sol Sponsor Alanı">
+      <div class="space-y-2">
+        <span class="inline-block rounded bg-amber-400/15 px-2 py-0.5 text-[10px] font-black uppercase text-amber-300 ring-1 ring-amber-400/30">Sponsor</span>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-white">Reklam &amp; İş Birliği</div>
+        <p class="text-[11px] leading-snug text-slate-400">Sol dikey banner, GB/KC vitrini veya sunucu sponsorluğu.</p>
+      </div>
+      <div class="break-words rounded-xl border border-amber-400/40 bg-slate-950/70 px-2.5 py-2.5 text-[11px] font-extrabold leading-relaxed shadow-[0_0_18px_-4px_rgba(251,191,36,0.55)]">
+        <span class="grad-text">Reklam &amp; İletişim</span>
+        <div class="mt-1 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">Mail : cmylcn33@gmail</div>
+        <div class="mt-0.5 text-cyan-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.75)]">Discord : tricksterwashere</div>
+      </div>
+      <div class="rounded-xl border border-white/10 bg-slate-950/60 px-2 py-2 text-[10px] text-slate-400">Dikey Alan · Açık</div>
+    </aside>
+
+    <aside class="side-ad-rail side-ad-right glass rounded-2xl p-3 text-center" aria-label="Sağ Sponsor Alanı">
+      <div class="space-y-2">
+        <span class="inline-block rounded bg-cyan-400/15 px-2 py-0.5 text-[10px] font-black uppercase text-cyan-300 ring-1 ring-cyan-400/30">Partner</span>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-white">Klan &amp; Yayın</div>
+        <p class="text-[11px] leading-snug text-slate-400">Sağ dikey banner, etkinlik duyurusu ve özel iş birliği.</p>
+      </div>
+      <div class="break-words rounded-xl border border-cyan-400/40 bg-slate-950/70 px-2.5 py-2.5 text-[11px] font-extrabold leading-relaxed shadow-[0_0_18px_-4px_rgba(34,211,238,0.55)]">
+        <span class="grad-text">Reklam &amp; İletişim</span>
+        <div class="mt-1 text-cyan-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.75)]">Mail : cmylcn33@gmail</div>
+        <div class="mt-0.5 text-fuchsia-300 drop-shadow-[0_0_8px_rgba(232,121,249,0.75)]">Discord : tricksterwashere</div>
+      </div>
+      <div class="rounded-xl border border-white/10 bg-slate-950/60 px-2 py-2 text-[10px] text-slate-400">Dikey Alan · Açık</div>
     </aside>
   </main>
 
-  <!-- USKOPANEL GB FİYAT PANELİ -->
-  <section id="gbPricesSection" class="mx-auto my-3 w-full max-w-[1600px] px-3">
-    <div class="glass rounded-2xl p-4">
-      <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-sm font-extrabold uppercase tracking-wider text-amber-300">Canlı GB Fiyatları (1 GB / 100M)</h2>
-          <small id="gbSyncMeta" data-price="updated-at" class="text-xs text-slate-400">Yükleniyor...</small>
-        </div>
-        <div class="flex items-center gap-2">
-          <label for="gbServerSelect" class="text-xs font-bold text-slate-300">Sunucu:</label>
-          <select id="gbServerSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-3 py-1.5 text-xs font-bold text-white outline-none"></select>
-        </div>
-      </div>
-
-      <div class="mb-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div class="rounded-xl border border-white/10 bg-slate-950/60 p-3">
-          <div class="text-xs text-slate-400">En İyi Alış (Site Alır)</div>
-          <div id="gbBestBuy" class="mono mt-1 text-xl font-extrabold text-emerald-300">-</div>
-          <div id="gbBestBuySite" class="text-xs text-slate-400">-</div>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-slate-950/60 p-3">
-          <div class="text-xs text-slate-400">En İyi Satış (Site Satar)</div>
-          <div id="gbBestSell" class="mono mt-1 text-xl font-extrabold text-amber-300">-</div>
-          <div id="gbBestSellSite" class="text-xs text-slate-400">-</div>
-        </div>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full border-collapse text-sm">
-          <thead>
-            <tr class="border-b border-white/15 text-left text-xs uppercase text-slate-400">
-              <th class="px-2 py-2">Site</th>
-              <th class="px-2 py-2">Alış (TL)</th>
-              <th class="px-2 py-2">Satış (TL)</th>
-            </tr>
-          </thead>
-          <tbody id="gbOffersBody" class="divide-y divide-white/10"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
+  <!-- AUTH MODAL -->
   <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-md">
     <div class="glass w-full max-w-sm rounded-2xl p-5">
       <div class="mb-3 flex items-center justify-between">
@@ -294,6 +388,24 @@
     const $ = id => document.getElementById(id);
     const state = { active: JSON.parse(localStorage.getItem('usko_alarms_neon') || '{}'), fired: {}, user: null };
     let burstTimers = [];
+
+    const VALID_TABS = ['gb', 'pus', 'alarm', 'tax'];
+    function setActiveTab(tab) {
+      const target = VALID_TABS.includes(tab) ? tab : 'gb';
+      localStorage.setItem('usko_active_tab', target);
+      document.querySelectorAll('[data-panel]').forEach(el => {
+        const match = el.dataset.panel === target;
+        el.classList.toggle('hidden', !match);
+        el.classList.toggle('flex', match);
+      });
+      document.querySelectorAll('.nav-tab[data-tab]').forEach(btn => {
+        btn.setAttribute('aria-selected', String(btn.dataset.tab === target));
+      });
+    }
+
+    document.querySelectorAll('.nav-tab[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+    });
 
     [400, 800, 1200, 1600, 2000, 2400, 3200].forEach(kc => {
       const b = document.createElement('button');
@@ -382,6 +494,17 @@
       const r = await Notification.requestPermission();
       $('permBtn').textContent = r === 'granted' ? 'Açık' : 'Red';
     };
+
+    const ALARM_VOLUME_KEY = 'usko_alarm_volume_neon';
+    const savedVolume = localStorage.getItem(ALARM_VOLUME_KEY);
+    if (savedVolume !== null && Number.isFinite(Number(savedVolume))) {
+      const clampedVol = Math.min(1, Math.max(0, Number(savedVolume)));
+      $('volumeSlider').value = String(clampedVol);
+    }
+    $('volumeSlider').addEventListener('input', () => {
+      const clampedVol = Math.min(1, Math.max(0, Number($('volumeSlider').value) || 0));
+      localStorage.setItem(ALARM_VOLUME_KEY, String(clampedVol));
+    });
 
     function renderEvents() {
       const wrap = $('eventList');
@@ -482,6 +605,12 @@
     };
     const closeModal = () => { $('authModal').classList.add('hidden'); $('authModal').classList.remove('flex'); };
 
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
     $('tabLogin').onclick = () => setTab('login');
     $('tabRegister').onclick = () => setTab('register');
     $('loginBtn').onclick = async () => {
@@ -568,12 +697,15 @@
       });
     }
 
+    localStorage.setItem('usko_active_tab', 'gb');
+    setActiveTab('gb');
     recalc(); renderEvents(); initAuth(); tick(); setInterval(tick, 1000);
   </script>
 
   <script>
     (async function initGbBoard() {
       const select = document.getElementById('gbServerSelect');
+      const pusSelect = document.getElementById('pusServerSelect');
       const meta = document.getElementById('gbSyncMeta');
       const bestBuyEl = document.getElementById('gbBestBuy');
       const bestBuySiteEl = document.getElementById('gbBestBuySite');
@@ -581,20 +713,36 @@
       const bestSellSiteEl = document.getElementById('gbBestSellSite');
       const tbody = document.getElementById('gbOffersBody');
 
-      try {
-        const res = await fetch('/prices.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        window.__USKOPANEL_PRICES__ = data;
+      const pickServer = names => {
+        const exact = names.find(n => n.toLowerCase() === 'carnac');
+        if (exact) return exact;
+        const partial = names.find(n => n.toLowerCase().includes('carnac'));
+        return partial || names[0];
+      };
+
+      const syncSelects = (names, chosen) => {
+        const html = names.map(n => `<option value="${n}">${n}</option>`).join('');
+        select.innerHTML = html;
+        select.value = chosen;
+        if (pusSelect) {
+          pusSelect.innerHTML = html;
+          pusSelect.value = chosen;
+        }
+      };
+
+      let cachedData = null;
+
+      const render = name => {
+        const data = cachedData;
+        if (!data) return;
 
         const stamp = data.syncedAt || data.updated_at;
         meta.textContent = stamp ? 'Son güncelleme: ' + new Date(stamp).toLocaleString('tr-TR') : 'Güncel';
 
         const servers = data?.servers && typeof data.servers === 'object' ? data.servers : null;
         if (!servers || !Object.keys(servers).length) {
-          select.innerHTML = '<option value="default">Genel</option>';
           const buy = Number(data.gb_tl ?? data.gbPrice ?? data.gb ?? 0) || null;
-          const sell = Number(data.gb_sell_tl ?? data.gb_tl ?? 0) || null;
+          const sell = Number(data.gb_sell_tl ?? 0) || null;
           bestBuyEl.textContent = buy ? `${buy.toFixed(2)} TL` : '-';
           bestBuySiteEl.textContent = 'prices.json';
           bestSellEl.textContent = sell ? `${sell.toFixed(2)} TL` : '-';
@@ -606,88 +754,114 @@
           return;
         }
 
-        const names = Object.keys(servers);
-        select.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join('');
+        const s = servers[name] || {};
+        const offers = Array.isArray(s.offers) ? s.offers : [];
 
-        const render = name => {
-          const s = servers[name] || {};
-          const offers = Array.isArray(s.offers) ? s.offers : [];
-          const bestBuy = offers.reduce((a, b) => (Number(b.buy) > Number(a?.buy ?? -1) ? b : a), null);
-          const bestSell = offers.reduce((a, b) => {
-            const bv = Number(b.sell);
-            const av = Number(a?.sell ?? Infinity);
-            return Number.isFinite(bv) && bv > 0 && bv < av ? b : a;
-          }, null);
+        const bestBuy = offers.reduce((a, b) => {
+          const bv = Number(b.buy);
+          const av = Number(a?.buy ?? -1);
+          return Number.isFinite(bv) && bv > av ? b : a;
+        }, null);
 
-          bestBuyEl.textContent = bestBuy?.buy != null ? `${Number(bestBuy.buy).toFixed(2)} TL` : '-';
-          bestBuySiteEl.textContent = bestBuy?.label || bestBuy?.site || '-';
-          bestSellEl.textContent = bestSell?.sell != null ? `${Number(bestSell.sell).toFixed(2)} TL` : '-';
-          bestSellSiteEl.textContent = bestSell?.label || bestSell?.site || '-';
+        const bestSell = offers.reduce((a, b) => {
+          const bv = Number(b.sell);
+          const av = Number(a?.sell ?? -1);
+          return Number.isFinite(bv) && bv > av ? b : a;
+        }, null);
 
-          tbody.innerHTML = offers.map(o => `
-            <tr>
-              <td class="px-2 py-2 font-semibold text-white">${o.label || o.site || '-'}</td>
-              <td class="mono px-2 py-2 text-emerald-300">${o.buy ?? '-'}</td>
-              <td class="mono px-2 py-2 text-amber-300">${o.sell ?? '-'}</td>
-            </tr>
-          `).join('');
+        bestBuyEl.textContent = bestBuy?.buy != null ? `${Number(bestBuy.buy).toFixed(2)} TL` : '-';
+        bestBuySiteEl.textContent = bestBuy?.label || bestBuy?.site || '-';
+        bestSellEl.textContent = bestSell?.sell != null ? `${Number(bestSell.sell).toFixed(2)} TL` : '-';
+        bestSellSiteEl.textContent = bestSell?.label || bestSell?.site || '-';
 
-          const gbPrice = Number(bestSell?.sell ?? bestBuy?.buy ?? s.gb_tl ?? 0);
-          if (gbPrice > 0 && $('gbPriceInput')) {
-            $('gbPriceInput').value = gbPrice;
-            window.recalc?.();
-          }
+        const SITE_URLS = {
+          sonteklif: 'https://www.sonteklif.com',
+          bynogame: 'https://www.bynogame.com',
+          kopazar: 'https://www.kopazar.com',
+          klasgame: 'https://www.klasgame.com',
+          gamesatis: 'https://www.gamesatis.com',
+          kabasakal: 'https://www.kabasakalonline.com',
+          oyunfor: 'https://www.oyunfor.com'
         };
 
-        const preferred = names.includes('Agartha') ? 'Agartha' : names[0];
-        select.value = preferred;
-        select.addEventListener('change', () => render(select.value));
-        render(preferred);
-      } catch (e) {
-        meta.textContent = 'Fiyatlar yüklenemedi: ' + e.message;
-      }
-    })();
+        const getSiteUrl = offer => {
+          if (typeof offer?.url === 'string' && /^https?:\/\//i.test(offer.url)) return offer.url;
+          const key = String(offer?.label || offer?.site || '')
+            .toLowerCase()
+            .replace(/ı/g, 'i')
+            .replace(/ğ/g, 'g')
+            .replace(/ü/g, 'u')
+            .replace(/ş/g, 's')
+            .replace(/ö/g, 'o')
+            .replace(/ç/g, 'c')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9]/g, '');
+          if (SITE_URLS[key]) return SITE_URLS[key];
+          const found = Object.keys(SITE_URLS).find(k => key.includes(k));
+          return found ? SITE_URLS[found] : null;
+        };
 
-    async function syncPanelPrices() {
-      const readNum = (obj, keys) => {
-        for (const k of keys) {
-          const v = Number(obj?.[k]);
-          if (Number.isFinite(v) && v > 0) return v;
+        tbody.innerHTML = offers.map(o => {
+          const siteName = o.label || o.site || '-';
+          const href = getSiteUrl(o);
+          const siteCell = href
+            ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 underline-offset-2 transition hover:text-amber-300 hover:decoration-amber-300">${siteName}</a>`
+            : siteName;
+
+          return `
+            <tr>
+              <td class="px-4 py-2 font-semibold text-white">${siteCell}</td>
+              <td class="mono px-4 py-2 text-emerald-300">${o.buy ?? '-'}</td>
+              <td class="mono px-4 py-2 text-amber-300">${o.sell ?? '-'}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const siteBuyPrice = Number(bestSell?.sell ?? bestBuy?.buy ?? s.gb_tl ?? 0);
+        if (siteBuyPrice > 0 && $('gbPriceInput')) {
+          $('gbPriceInput').value = siteBuyPrice;
+          window.recalc?.();
         }
-        return null;
       };
 
-      try {
-        const res = await fetch('/prices.json', { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
+      async function loadGb() {
+        try {
+          const res = await fetch('/prices.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          cachedData = data;
+          window.__USKOPANEL_PRICES__ = data;
 
-        const kcTl = readNum(data, ['kc_tl', 'kcPrice', 'kc', 'cash_tl']);
-        const gbTl = readNum(data, ['gb_tl', 'gbPrice', 'gb', 'goldbar_tl']);
-        const mTl = gbTl ? gbTl / 100 : readNum(data, ['m_tl', 'mPrice', 'coins_m_tl']);
+          const servers = data?.servers && typeof data.servers === 'object' ? data.servers : null;
+          if (!servers || !Object.keys(servers).length) {
+            syncSelects(['Carnac'], 'Carnac');
+            render('Carnac');
+            return;
+          }
 
-        if (kcTl) window.USKOPANEL_KC_TL = kcTl;
-        if (mTl) window.USKOPANEL_M_TL = mTl;
-
-        if (kcTl && $('kcInput') && $('tlInput')) {
-          const kc = Number($('kcInput').value) || 400;
-          $('tlInput').value = (kc * kcTl).toFixed(2);
+          const names = Object.keys(servers);
+          const current = (pusSelect && document.activeElement === pusSelect) ? pusSelect.value : select.value;
+          const chosen = current && names.includes(current) ? current : pickServer(names);
+          syncSelects(names, chosen);
+          render(chosen);
+        } catch (e) {
+          meta.textContent = 'Fiyatlar yüklenemedi: ' + e.message;
         }
-        if (gbTl && $('gbPriceInput')) {
-          $('gbPriceInput').value = gbTl;
-        }
-        if (data.updated_at && $('gbSyncMeta')) {
-          $('gbSyncMeta').textContent = 'Son güncelleme: ' + data.updated_at;
-        }
+      }
 
-        window.recalc?.();
-        window.dispatchEvent(new CustomEvent('uskopanel:prices', {
-          detail: { kcTl, gbTl, mTl, raw: data }
-        }));
-      } catch {}
-    }
+      select.addEventListener('change', () => {
+        if (pusSelect && pusSelect.value !== select.value) pusSelect.value = select.value;
+        render(select.value);
+      });
+      pusSelect?.addEventListener('change', () => {
+        if (select.value !== pusSelect.value) select.value = pusSelect.value;
+        render(pusSelect.value);
+      });
 
-    syncPanelPrices();
+      await loadGb();
+      setInterval(loadGb, 60 * 1000);
+    })();
   </script>
 </body>
 </html>
