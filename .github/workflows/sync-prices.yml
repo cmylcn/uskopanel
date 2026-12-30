@@ -2,7 +2,7 @@ name: Sync GB Prices
 
 on:
   schedule:
-    - cron: "*/2 * * * *" # her 5 dk
+    - cron: "*/2 * * * *" # her 2 dk
   workflow_dispatch:
 
 permissions:
