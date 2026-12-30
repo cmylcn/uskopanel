@@ -722,9 +722,19 @@
         oyunfor: 'https://www.oyunfor.com'
       };
 
-      const getSiteUrl = offer => {
-        if (typeof offer?.url === 'string' && /^https?:\/\//i.test(offer.url)) return offer.url;
-        const key = String(offer?.label || offer?.site || '')
+      const SITE_LOGOS = {
+        sonteklif: '/logos/sonteklif.png',
+        bynogame: '/logos/bynogame.png',
+        kopazar: '/logos/kopazar.png',
+        klasgame: '/logos/klasgame.png',
+        gamesatis: '/logos/gamesatis.png',
+        bursagb: '/logos/bursagb.png',
+        kabasakal: '/logos/kabasakal.png',
+        oyunfor: '/logos/oyunfor.png'
+      };
+
+      const normalizeSiteKey = name =>
+        String(name || '')
           .toLowerCase()
           .replace(/ı/g, 'i')
           .replace(/ğ/g, 'g')
@@ -735,6 +745,25 @@
           .normalize('NFD')
           .replace(/[\u0300-\u036f]/g, '')
           .replace(/[^a-z0-9]/g, '');
+
+      const escapeAttr = val =>
+        String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+
+      const getSiteLogo = name => {
+        const key = normalizeSiteKey(name);
+        if (SITE_LOGOS[key]) return SITE_LOGOS[key];
+        const found = Object.keys(SITE_LOGOS).find(k => key.includes(k));
+        return found ? SITE_LOGOS[found] : null;
+      };
+
+      const getSiteUrl = offer => {
+        if (typeof offer?.url === 'string' && /^https?:\/\//i.test(offer.url)) return offer.url;
+        const key = normalizeSiteKey(offer?.label || offer?.site || '');
         if (SITE_URLS[key]) return SITE_URLS[key];
         const found = Object.keys(SITE_URLS).find(k => key.includes(k));
         return found ? SITE_URLS[found] : null;
@@ -865,9 +894,15 @@
         );
 
         body.innerHTML = sites.map(([siteName, href]) => {
+          const safeName = escapeAttr(siteName);
+          const logoSrc = getSiteLogo(siteName);
+          const labelHtml = logoSrc
+            ? `<img src="${logoSrc}" alt="${safeName}" loading="lazy" class="h-7 sm:h-8 w-auto max-w-[136px] object-contain" onerror="var s=document.createElement('span');s.textContent=this.alt;this.replaceWith(s)" />`
+            : `<span>${safeName}</span>`;
+
           const siteCell = href
-            ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="underline decoration-white/25 underline-offset-2 transition hover:text-amber-300 hover:decoration-amber-300">${siteName}</a>`
-            : siteName;
+            ? `<a href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer" title="${safeName}" class="inline-flex items-center transition hover:opacity-85">${labelHtml}</a>`
+            : `<span class="inline-flex items-center">${labelHtml}</span>`;
 
           return `
             <tr class="transition-colors hover:bg-white/[0.03]">
