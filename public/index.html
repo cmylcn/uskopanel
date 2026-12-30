@@ -572,16 +572,20 @@
         const el = $(`cd_${ev.id}_${t.replace(':','')}`);
         if (el) el.textContent = `${pad(Math.floor(diff/3600))}:${pad(Math.floor((diff%3600)/60))}:${pad(diff%60)}`;
         const key = `${ev.id}_${t}`, trig = lead * 60, stamp = `${new Date().toDateString()}_${key}_${lead}`;
-        if (state.active[key] && diff <= trig && diff > 0 && !state.fired[stamp]) {
-          state.fired[stamp] = true;
-          playAlarmBurst(3);
-          if ('Notification' in window && Notification.permission === 'granted') {
-            new Notification(`${ev.name} (${t})`, { body: `${lead} dakika sonra başlıyor!` });
-          }
-        }
+       if (state.active[key] && diff <= trig && diff > 0 && !state.fired[stamp]) {
+  state.fired[stamp] = true;
+  try { localStorage.setItem('usko_fired_neon', JSON.stringify(state.fired)); } catch (_) {}
+  playAlarmBurst(3);
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try { new Notification(`${ev.name} (${t})`, { body: `${lead} dakika sonra başlıyor!` }); } catch (_) {}
+  }
+}
+      
       }));
     }
-
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) tick();
+});
     $('enableAllBtn').onclick = () => { EVENTS.forEach(e => e.times.forEach(t => state.active[`${e.id}_${t}`] = true)); localStorage.setItem('usko_alarms_neon', JSON.stringify(state.active)); renderEvents(); tick(); };
     $('disableAllBtn').onclick = () => { state.active = {}; localStorage.setItem('usko_alarms_neon', '{}'); renderEvents(); tick(); };
 
