@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T13:55:24Z",
-  "syncedAt": "2026-12-30T13:55:36.316Z",
+  "updatedAt": "2026-12-30T13:55:55Z",
+  "syncedAt": "2026-12-30T13:56:25.027Z",
   "servers": {
     "Atlas": {
       "unit": "1 GB (100M)",
@@ -9,14 +9,14 @@
         "label": "SonTeklif",
         "price": 1150,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 1025,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "offers": [
         {
@@ -84,14 +84,14 @@
         "label": "Klasgame",
         "price": 1320,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 1220,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "offers": [
         {
@@ -166,14 +166,14 @@
         "label": "SonTeklif",
         "price": 1050,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "bestSell": {
         "site": "bynogame",
         "label": "ByNoGame",
         "price": 950,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "offers": [
         {
@@ -241,14 +241,14 @@
         "label": "SonTeklif",
         "price": 1500,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "bestSell": {
         "site": "kabasakal",
         "label": "Kabasakal Online",
         "price": 1375,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "offers": [
         {
@@ -316,14 +316,14 @@
         "label": "SonTeklif",
         "price": 225,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "bestSell": {
         "site": "oyuneks",
         "label": "Oyuneks",
         "price": 210,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "offers": [
         {
@@ -391,14 +391,14 @@
         "label": "SonTeklif",
         "price": 235,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "bestSell": {
         "site": "bynogame",
         "label": "ByNoGame",
         "price": 220,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "offers": [
         {
@@ -466,14 +466,14 @@
         "label": "SonTeklif",
         "price": 355,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "bestSell": {
         "site": "kopazar",
         "label": "Kopazar",
         "price": 340,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "offers": [
         {
@@ -541,14 +541,14 @@
         "label": "ByNoGame",
         "price": 238,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 226,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "offers": [
         {
@@ -616,14 +616,14 @@
         "label": "SonTeklif",
         "price": 315,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "bestSell": {
         "site": "oyuneks",
         "label": "Oyuneks",
         "price": 300,
         "stale": false,
-        "at": "2026-12-30T13:55:24Z"
+        "at": "2026-12-30T13:55:55Z"
       },
       "offers": [
         {
