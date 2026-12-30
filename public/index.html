@@ -1015,6 +1015,54 @@ if (!res.ok) throw new Error('HTTP ' + res.status);
       await loadGb();
       setInterval(loadGb, 60 * 1000);
     })();
+    (() => {
+  const leadSelect = document.getElementById('leadSelect');
+  const soundSelect = document.getElementById('soundSelect');
+  const volumeSlider = document.getElementById('volumeSlider');
+  const alarmHeading = document.getElementById('alarmHeading');
+
+  const LEAD_KEY = 'usko_lead_min';
+  const SOUND_KEY = 'usko_alarm_sound';
+  const VOL_KEY = 'usko_alarm_volume';
+
+  const syncHeading = () => {
+    if (!alarmHeading || !leadSelect) return;
+    alarmHeading.textContent = `Event Alarm (${leadSelect.value}DK)`;
+  };
+
+  if (leadSelect) {
+    const savedLead = localStorage.getItem(LEAD_KEY);
+    if (savedLead && leadSelect.querySelector(`option[value="${savedLead}"]`)) {
+      leadSelect.value = savedLead;
+    }
+    syncHeading();
+
+    leadSelect.addEventListener('change', () => {
+      localStorage.setItem(LEAD_KEY, leadSelect.value);
+      syncHeading();
+    });
+  }
+
+  if (soundSelect) {
+    const savedSound = localStorage.getItem(SOUND_KEY);
+    if (savedSound && soundSelect.querySelector(`option[value="${savedSound}"]`)) {
+      soundSelect.value = savedSound;
+    }
+    soundSelect.addEventListener('change', () => {
+      localStorage.setItem(SOUND_KEY, soundSelect.value);
+    });
+  }
+
+  if (volumeSlider) {
+    const savedVol = localStorage.getItem(VOL_KEY);
+    if (savedVol !== null) {
+      volumeSlider.value = savedVol;
+    }
+    volumeSlider.addEventListener('input', () => {
+      localStorage.setItem(VOL_KEY, volumeSlider.value);
+    });
+  }
+})();
   </script>
 </body>
 </html>
