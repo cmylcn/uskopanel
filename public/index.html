@@ -85,7 +85,7 @@
 <body class="flex flex-col xl:min-h-dvh">
   <header class="sticky top-0 z-30 shrink-0 border-b border-white/10 bg-[#05070e]/85 backdrop-blur-xl">
     <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-2">
-      <div class="flex items-center gap-2.5">
+      <a href="#gb" id="brandHomeLink" class="flex items-center gap-2.5 cursor-pointer" aria-label="Ana sayfa - USKOPANEL">
         <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 via-orange-500 to-fuchsia-500 text-sm font-black text-slate-950 glow-amber">
           UP
         </div>
@@ -96,8 +96,7 @@
           </div>
           <span class="hidden text-[10px] text-slate-400 sm:inline">KC · GB · Pazar · TSİ Etkinlik</span>
         </div>
-      </div>
-
+      </a>
       <nav aria-label="Ana Kategoriler" class="flex flex-1 items-center justify-center gap-1.5 overflow-x-auto px-1">
         <button id="tabGb" type="button" data-tab="gb" aria-selected="true" class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
           En Ucuz Gold Bar
@@ -705,6 +704,7 @@
 
     localStorage.setItem('usko_active_tab', 'gb');
     setActiveTab('gb');
+    document.getElementById('brandHomeLink')?.addEventListener('click', e => { e.preventDefault(); setActiveTab('gb'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     recalc(); renderEvents(); initAuth(); syncPermBtn(); tick(); setInterval(tick, 1000);
   </script>
 
