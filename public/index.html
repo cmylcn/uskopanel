@@ -961,11 +961,11 @@
         try {
           let res;
 try {
-  res = await fetch(`https://raw.githubusercontent.com/cmylcn/uskopanel/main/public/prices.json?t=${Date.now()}`, { cache: 'no-store' });
-  if (!res.ok) throw new Error('raw fail');
-} catch {
-  res = await fetch('/prices.json?t=' + Date.now(), { cache: 'no-store' });
-}
+      res = await fetch('/prices.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('local fail');
+    } catch {
+      res = await fetch(`https://raw.githubusercontent.com/cmylcn/uskopanel/main/public/prices.json?t=${Date.now()}`, { cache: 'no-store' });
+    }
 if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           cachedData = data;
