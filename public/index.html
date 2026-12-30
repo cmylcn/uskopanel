@@ -177,6 +177,10 @@
             <span class="rounded-lg bg-amber-400/15 px-2.5 py-1 text-xs font-black uppercase text-amber-300 ring-1 ring-amber-400/35">PUS Merkezi</span>
             <span class="text-xs text-slate-400">Power Up Store · Dönüşüm · Item KC</span>
           </div>
+          <div class="flex items-center gap-2">
+            <label for="pusServerSelect" class="text-xs font-bold text-slate-300">Sunucu:</label>
+            <select id="pusServerSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1 text-xs font-bold text-white outline-none"></select>
+          </div>
         </div>
 
         <div class="rounded-2xl border border-white/10 bg-slate-950/55 p-3.5">
@@ -838,7 +842,70 @@
         }
       }
 
-      select.addEventListener('change', () => render(select.value));
+      const pusSelect = document.getElementById('pusServerSelect');
+
+      function syncServerSelectors(names, chosen) {
+        if (!names || !names.length) {
+          if (!select.options.length) {
+            select.innerHTML = '<option value="Carnac">Carnac</option>';
+          }
+          if (pusSelect) {
+            pusSelect.innerHTML = '<option value="Carnac">Carnac</option>';
+            pusSelect.value = 'Carnac';
+          }
+          return;
+        }
+        const optionsHtml = names.map(n => `<option value="${n}">${n}</option>`).join('');
+        select.innerHTML = optionsHtml;
+        select.value = chosen;
+        if (pusSelect) {
+          pusSelect.innerHTML = optionsHtml;
+          pusSelect.value = chosen;
+        }
+      }
+
+      const origLoadGb = loadGb;
+      loadGb = async function () {
+        try {
+          const res = await fetch('/prices.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          cachedData = data;
+          window.__USKOPANEL_PRICES__ = data;
+
+          const servers = data?.servers && typeof data.servers === 'object' ? data.servers : null;
+          if (!servers || !Object.keys(servers).length) {
+            syncServerSelectors(null, 'Carnac');
+            render('Carnac');
+            return;
+          }
+
+          const names = Object.keys(servers);
+          const current = (pusSelect && document.activeElement === pusSelect ? pusSelect.value : select.value);
+          const chosen = current && names.includes(current) ? current : pickServer(names);
+          syncServerSelectors(names, chosen);
+          render(chosen);
+        } catch (e) {
+          meta.textContent = 'Fiyatlar yüklenemedi: ' + e.message;
+        }
+      };
+
+      select.addEventListener('change', () => {
+        if (pusSelect && pusSelect.value !== select.value) {
+          pusSelect.value = select.value;
+        }
+        render(select.value);
+      });
+
+      if (pusSelect) {
+        pusSelect.addEventListener('change', () => {
+          if (select.value !== pusSelect.value) {
+            select.value = pusSelect.value;
+          }
+          render(pusSelect.value);
+        });
+      }
+
       await loadGb();
       setInterval(loadGb, 60 * 1000);
     })();
