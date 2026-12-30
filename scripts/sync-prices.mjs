@@ -14,8 +14,10 @@ const to100M = (val, isNew) => {
 
 const res = await fetch(URL, {
   headers: {
-    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-    "accept": "application/json",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "accept": "application/json, text/plain, */*",
+    "accept-language": "tr-TR,tr;q=0.9,en-US;q=0.8",
+    "cache-control": "no-cache",
     "referer": "https://romaelit.com/gb-fiyatlari.html"
   }
 });
