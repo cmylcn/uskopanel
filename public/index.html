@@ -484,10 +484,21 @@
     }
 
     $('testSoundBtn').onclick = () => playAlarmBurst(3);
+   const syncPermBtn = () => {
+      if (!$('permBtn')) return;
+      if (!('Notification' in window)) {
+        $('permBtn').textContent = 'Yok';
+        return;
+      }
+      $('permBtn').textContent =
+        Notification.permission === 'granted' ? 'Açık' :
+        Notification.permission === 'denied' ? 'Red' : 'İzin';
+    };
+
     $('permBtn').onclick = async () => {
       if (!('Notification' in window)) return;
-      const r = await Notification.requestPermission();
-      $('permBtn').textContent = r === 'granted' ? 'Açık' : 'Red';
+      await Notification.requestPermission();
+      syncPermBtn();
     };
 
     const ALARM_VOLUME_KEY = 'usko_alarm_volume_neon';
@@ -694,7 +705,7 @@
 
     localStorage.setItem('usko_active_tab', 'gb');
     setActiveTab('gb');
-    recalc(); renderEvents(); initAuth(); tick(); setInterval(tick, 1000);
+    recalc(); renderEvents(); initAuth(); syncPermBtn(); tick(); setInterval(tick, 1000);
   </script>
 
   <script>
