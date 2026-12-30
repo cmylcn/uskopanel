@@ -823,8 +823,8 @@
             const siteName = o.label || o.site || '-';
             if (!siteMap.has(siteName)) siteMap.set(siteName, getSiteUrl(o));
             bySite[siteName] = o;
-            const sell = Number(o.sell);
-            const buy = Number(o.buy);
+            const sell = Number(o.buy);
+            const buy = Number(o.sell);
             if (Number.isFinite(sell) && sell > 0) sells.push(sell);
             if (Number.isFinite(buy) && buy > 0) buys.push(buy);
           });
@@ -872,8 +872,8 @@
               </td>
               ${cols.map(srv => {
                 const offer = stats[srv].bySite[siteName];
-                const sell = Number(offer?.sell);
-                const buy = Number(offer?.buy);
+                const sell = Number(offer?.buy);
+                const buy = Number(offer?.sell);
                 const sellValid = Number.isFinite(sell) && sell > 0;
                 const buyValid = Number.isFinite(buy) && buy > 0;
                 const isMinSell = sellValid && sell === stats[srv].minSell;
