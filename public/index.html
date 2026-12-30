@@ -572,7 +572,7 @@
         const el = $(`cd_${ev.id}_${t.replace(':','')}`);
         if (el) el.textContent = `${pad(Math.floor(diff/3600))}:${pad(Math.floor((diff%3600)/60))}:${pad(diff%60)}`;
         const key = `${ev.id}_${t}`, trig = lead * 60, stamp = `${new Date().toDateString()}_${key}_${lead}`;
-        if (state.active[key] && diff <= trig && diff > trig - 3 && !state.fired[stamp]) {
+        if (state.active[key] && diff <= trig && diff > 0 && !state.fired[stamp]) {
           state.fired[stamp] = true;
           playAlarmBurst(3);
           if ('Notification' in window && Notification.permission === 'granted') {
