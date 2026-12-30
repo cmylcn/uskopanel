@@ -99,11 +99,11 @@
       </div>
 
       <nav aria-label="Ana Kategoriler" class="flex flex-1 items-center justify-center gap-1.5 overflow-x-auto px-1">
-        <button id="tabPus" type="button" data-open-pus class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
-          PUS
-        </button>
         <button id="tabGb" type="button" data-tab="gb" aria-selected="true" class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
           ENUCUZGB
+        </button>
+        <button id="tabPus" type="button" data-open-pus class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
+          PUS
         </button>
         <button id="tabAlarm" type="button" data-tab="alarm" aria-selected="false" class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
           EVENTALARM
@@ -127,7 +127,7 @@
   </header>
 
   <main class="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-3 p-3">
-    <!-- KATEGORİ 1: ENUCUZGB -->
+    <!-- 1. ENUCUZGB -->
     <section id="panelGb" data-panel="gb" class="flex min-h-[72dvh] flex-1 flex-col">
       <div id="gbPricesSection" class="glass flex min-h-0 flex-1 flex-col rounded-2xl p-4">
         <div class="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-2">
@@ -172,7 +172,7 @@
       </div>
     </section>
 
-    <!-- KATEGORİ 2: EVENTALARM -->
+    <!-- 3. EVENTALARM -->
     <section id="panelAlarm" data-panel="alarm" class="hidden min-h-[72dvh] flex-1 flex-col">
       <div class="glass flex flex-1 flex-col rounded-2xl p-4">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -200,7 +200,7 @@
       </div>
     </section>
 
-    <!-- KATEGORİ 3: PAZAR KESİNTİ -->
+    <!-- 4. PAZAR KESİNTİ -->
     <section id="panelTax" data-panel="tax" class="hidden min-h-[72dvh] flex-1 flex-col">
       <div class="glass rounded-2xl p-5">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -261,7 +261,7 @@
     </aside>
   </main>
 
-  <!-- KATEGORİ 4 (MODAL): PUS + 1 GB (100M) & DÖNÜŞÜM + ITEM KC KARŞILIĞI -->
+  <!-- 2. PUS (MODAL): POWER UP STORE + 1 GB (100M) & DÖNÜŞÜM + ITEM KC KARŞILIĞI -->
   <div id="pusModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-md">
     <div class="glass max-h-[90dvh] w-full max-w-3xl space-y-3 overflow-y-auto rounded-2xl p-4 sm:p-5">
       <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
@@ -389,7 +389,6 @@
     const state = { active: JSON.parse(localStorage.getItem('usko_alarms_neon') || '{}'), fired: {}, user: null };
     let burstTimers = [];
 
-    // Sekme & PUS Modal yönetimi
     const VALID_TABS = ['gb', 'alarm', 'tax'];
     function setActiveTab(tab) {
       const target = VALID_TABS.includes(tab) ? tab : 'gb';
@@ -702,7 +701,8 @@
       });
     }
 
-    setActiveTab(localStorage.getItem('usko_active_tab') || 'gb');
+    localStorage.setItem('usko_active_tab', 'gb');
+    setActiveTab('gb');
     recalc(); renderEvents(); initAuth(); tick(); setInterval(tick, 1000);
   </script>
 
