@@ -760,24 +760,24 @@
       };
 
       const syncGbPriceForServer = (servers, name) => {
-        const s = servers?.[name] || {};
-        const offers = Array.isArray(s.offers) ? s.offers : [];
-        const bestSell = offers.reduce((a, b) => {
-          const bv = Number(b.sell);
-          const av = Number(a?.sell ?? -1);
-          return Number.isFinite(bv) && bv > av ? b : a;
-        }, null);
-        const bestBuy = offers.reduce((a, b) => {
-          const bv = Number(b.buy);
-          const av = Number(a?.buy ?? -1);
-          return Number.isFinite(bv) && bv > av ? b : a;
-        }, null);
-        const siteBuyPrice = Number(bestSell?.sell ?? bestBuy?.buy ?? s.gb_tl ?? 0);
-        if (siteBuyPrice > 0 && $('gbPriceInput')) {
-          $('gbPriceInput').value = siteBuyPrice;
-          window.recalc?.();
-        }
-      };
+      const s = servers?.[name] || {};
+      const offers = Array.isArray(s.offers) ? s.offers : [];
+      const bestSell = offers.reduce((a, b) => {
+        const bv = Number(b.buy);
+        const av = Number(a?.buy ?? -1);
+        return Number.isFinite(bv) && bv > av ? b : a;
+      }, null);
+      const bestBuy = offers.reduce((a, b) => {
+        const bv = Number(b.sell);
+        const av = Number(a?.sell ?? -1);
+        return Number.isFinite(bv) && bv > av ? b : a;
+      }, null);
+      const siteBuyPrice = Number(bestBuy?.sell ?? bestSell?.buy ?? s.gb_tl ?? 0);
+      if (siteBuyPrice > 0 && $('gbPriceInput')) {
+        $('gbPriceInput').value = siteBuyPrice;
+        window.recalc?.();
+      }
+    };
 
       const renderMatrix = (name = activeServer) => {
         const data = cachedData;
