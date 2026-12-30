@@ -147,9 +147,9 @@
         </div>
 
         <div class="min-h-64 flex-1 overflow-x-auto overflow-y-auto rounded-xl border border-white/10 bg-slate-950/60">
-          <table class="w-full min-w-[920px] border-collapse text-left text-xs">
-            <thead id="gbMatrixHead" class="sticky top-0 z-20 bg-slate-900/95 text-[11px] uppercase tracking-wider text-slate-300"></thead>
-            <tbody id="gbMatrixBody" class="divide-y divide-white/5"></tbody>
+          <table class="h-full w-full min-w-[960px] border-collapse text-left text-sm">
+            <thead id="gbMatrixHead" class="sticky top-0 z-20 bg-slate-900/95 text-xs uppercase tracking-wider text-slate-300"></thead>
+            <tbody id="gbMatrixBody" class="h-full divide-y divide-white/10"></tbody>
           </table>
         </div>
 
@@ -760,24 +760,24 @@
       };
 
       const syncGbPriceForServer = (servers, name) => {
-      const s = servers?.[name] || {};
-      const offers = Array.isArray(s.offers) ? s.offers : [];
-      const bestSell = offers.reduce((a, b) => {
-        const bv = Number(b.buy);
-        const av = Number(a?.buy ?? -1);
-        return Number.isFinite(bv) && bv > av ? b : a;
-      }, null);
-      const bestBuy = offers.reduce((a, b) => {
-        const bv = Number(b.sell);
-        const av = Number(a?.sell ?? -1);
-        return Number.isFinite(bv) && bv > av ? b : a;
-      }, null);
-      const siteBuyPrice = Number(bestBuy?.sell ?? bestSell?.buy ?? s.gb_tl ?? 0);
-      if (siteBuyPrice > 0 && $('gbPriceInput')) {
-        $('gbPriceInput').value = siteBuyPrice;
-        window.recalc?.();
-      }
-    };
+        const s = servers?.[name] || {};
+        const offers = Array.isArray(s.offers) ? s.offers : [];
+        const bestSell = offers.reduce((a, b) => {
+          const bv = Number(b.buy);
+          const av = Number(a?.buy ?? -1);
+          return Number.isFinite(bv) && bv > av ? b : a;
+        }, null);
+        const bestBuy = offers.reduce((a, b) => {
+          const bv = Number(b.sell);
+          const av = Number(a?.sell ?? -1);
+          return Number.isFinite(bv) && bv > av ? b : a;
+        }, null);
+        const siteBuyPrice = Number(bestBuy?.sell ?? bestSell?.buy ?? s.gb_tl ?? 0);
+        if (siteBuyPrice > 0 && $('gbPriceInput')) {
+          $('gbPriceInput').value = siteBuyPrice;
+          window.recalc?.();
+        }
+      };
 
       const renderMatrix = (name = activeServer) => {
         const data = cachedData;
@@ -791,8 +791,8 @@
         const servers = data?.servers && typeof data.servers === 'object' ? data.servers : null;
         if (!servers || !Object.keys(servers).length) {
           const fallbackBuy = Number(data.gb_tl ?? data.gbPrice ?? data.gb ?? 0) || 0;
-          head.innerHTML = '<tr><th class="px-4 py-2.5">Site</th><th class="px-4 py-2.5">Satış</th><th class="px-4 py-2.5">Alış</th></tr>';
-          body.innerHTML = `<tr><td class="px-4 py-2.5 font-bold text-white">prices.json</td><td class="mono px-4 py-2.5 text-emerald-300">${fallbackBuy || '-'}</td><td class="mono px-4 py-2.5 text-amber-300">-</td></tr>`;
+          head.innerHTML = '<tr><th class="px-5 py-4">Site</th><th class="px-5 py-4">Satış</th><th class="px-5 py-4">Alış</th></tr>';
+          body.innerHTML = `<tr><td class="px-5 py-5 font-bold text-white">prices.json</td><td class="mono px-5 py-5 text-emerald-300">${fallbackBuy || '-'}</td><td class="mono px-5 py-5 text-amber-300">-</td></tr>`;
           if (fallbackBuy > 0 && $('gbPriceInput')) {
             $('gbPriceInput').value = fallbackBuy;
             window.recalc?.();
@@ -837,29 +837,33 @@
 
         head.innerHTML = `
           <tr>
-            <th rowspan="2" class="sticky left-0 z-30 min-w-[148px] border-r border-white/10 bg-slate-900 px-3 py-2.5 font-extrabold text-slate-200">
+            <th rowspan="2" class="sticky left-0 z-30 min-w-[172px] border-r border-white/10 bg-slate-900 px-4 py-3.5 text-xs font-extrabold text-slate-200 whitespace-nowrap">
               SİTE / SERVER
             </th>
             ${cols.map(srv => {
               const isNew = NEW_SERVERS.has(srv.toLowerCase());
               const isActive = srv === activeServer;
               return `
-                <th colspan="2" class="border-l border-white/10 px-2 py-2 text-center font-black ${isActive ? 'bg-amber-400/15 text-amber-300' : 'text-cyan-300'}">
+                <th colspan="2" class="border-l border-white/10 px-3 py-3 text-center text-xs sm:text-sm font-black whitespace-nowrap ${isActive ? 'bg-amber-400/15 text-amber-300' : 'text-cyan-300'}">
                   ${srv}
-                  ${isNew ? '<span class="ml-1 rounded bg-emerald-500/20 px-1 py-0.5 text-[9px] text-emerald-300">NEW</span>' : ''}
+                  ${isNew ? '<span class="ml-1 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-300">NEW</span>' : ''}
                 </th>
               `;
             }).join('')}
           </tr>
-          <tr class="border-t border-white/10 text-[10px] text-slate-400">
+          <tr class="border-t border-white/10 text-[11px] text-slate-400">
             ${cols.map(() => `
-              <th class="border-l border-white/10 px-2 py-1 text-center font-bold">SATIŞ</th>
-              <th class="px-2 py-1 text-center font-bold">ALIŞ</th>
+              <th class="border-l border-white/10 px-2.5 py-2 text-center font-bold whitespace-nowrap">SATIŞ</th>
+              <th class="px-2.5 py-2 text-center font-bold whitespace-nowrap">ALIŞ</th>
             `).join('')}
           </tr>
         `;
 
-        const BLOCKED_SITES = new Set(['romaelit']); const sites = Array.from(siteMap.entries()).filter(([siteName]) => !BLOCKED_SITES.has(String(siteName).trim().toLowerCase()));
+        const BLOCKED_SITES = new Set(['romaelit']);
+        const sites = Array.from(siteMap.entries()).filter(
+          ([siteName]) => !BLOCKED_SITES.has(String(siteName).trim().toLowerCase())
+        );
+
         body.innerHTML = sites.map(([siteName, href]) => {
           const siteCell = href
             ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="underline decoration-white/25 underline-offset-2 transition hover:text-amber-300 hover:decoration-amber-300">${siteName}</a>`
@@ -867,7 +871,7 @@
 
           return `
             <tr class="transition-colors hover:bg-white/[0.03]">
-              <td class="sticky left-0 z-10 border-r border-white/10 bg-slate-950/95 px-3 py-2 font-bold text-white whitespace-nowrap">
+              <td class="sticky left-0 z-10 border-r border-white/10 bg-slate-950/95 px-4 py-4 sm:py-5 text-sm sm:text-base font-bold text-white whitespace-nowrap">
                 ${siteCell}
               </td>
               ${cols.map(srv => {
@@ -881,10 +885,10 @@
                 const isActive = srv === activeServer;
 
                 return `
-                  <td data-srv="${srv}" class="cursor-pointer border-l border-white/10 px-2 py-2 text-center mono ${
+                  <td data-srv="${srv}" class="cursor-pointer border-l border-white/10 px-2.5 py-4 sm:py-5 text-center text-sm sm:text-base whitespace-nowrap mono ${
                     isMinSell ? 'bg-emerald-500/20 font-black text-emerald-300' : (isActive ? 'bg-amber-400/[0.05] text-slate-100' : 'text-slate-300')
                   }">${sellValid ? sell : '-'}</td>
-                  <td data-srv="${srv}" class="cursor-pointer px-2 py-2 text-center mono ${
+                  <td data-srv="${srv}" class="cursor-pointer px-2.5 py-4 sm:py-5 text-center text-sm sm:text-base whitespace-nowrap mono ${
                     isMaxBuy ? 'bg-rose-500/20 font-black text-rose-300' : (isActive ? 'bg-amber-400/[0.05] text-amber-200' : 'text-amber-300/85')
                   }">${buyValid ? buy : '-'}</td>
                 `;
