@@ -27,11 +27,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/prices.json
           git diff --staged --quiet || (git commit -m "chore: sync gb prices" && git push)
-          - name: Push prices to Cloudflare Worker
-                  env:
-                    SYNC_TOKEN: ${{ secrets.WORKER_SYNC_TOKEN }}
-                  run: |
-                    curl -fsS -X POST "https://uskopanel-prices.cmylcn33.workers.dev" \
-                      -H "Authorization: Bearer $SYNC_TOKEN" \
-                      -H "Content-Type: application/json" \
-                      --data-binary @public/prices.json
+      - name: Push prices to Cloudflare Worker
+        env:
+          SYNC_TOKEN: ${{ secrets.WORKER_SYNC_TOKEN }}
+        run: |
+          curl -fsS -X POST "https://uskopanel-prices.cmylcn33.workers.dev" \
+            -H "Authorization: Bearer $SYNC_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data-binary @public/prices.json
