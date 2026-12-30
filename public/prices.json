@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T04:10:25Z",
-  "syncedAt": "2026-12-30T04:10:43.007Z",
+  "updatedAt": "2026-12-30T04:15:29Z",
+  "syncedAt": "2026-12-30T04:15:44.089Z",
   "servers": {
     "Atlas": {
       "unit": "1 GB (100M)",
@@ -9,14 +9,14 @@
         "label": "GameSatış",
         "price": 1100,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 970,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "offers": [
         {
@@ -77,14 +77,14 @@
         "label": "Kopazar",
         "price": 1300,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 1160,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "offers": [
         {
@@ -152,14 +152,14 @@
         "label": "SonTeklif",
         "price": 1100,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "bestSell": {
         "site": "bynogame",
         "label": "ByNoGame",
         "price": 950,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "offers": [
         {
@@ -220,14 +220,14 @@
         "label": "SonTeklif",
         "price": 1500,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "bestSell": {
         "site": "bynogame",
         "label": "ByNoGame",
         "price": 1350,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "offers": [
         {
@@ -288,14 +288,14 @@
         "label": "SonTeklif",
         "price": 230,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "bestSell": {
         "site": "gamesatis",
         "label": "GameSatış",
         "price": 210,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "offers": [
         {
@@ -356,14 +356,14 @@
         "label": "SonTeklif",
         "price": 240,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "bestSell": {
         "site": "kabasakal",
         "label": "Kabasakal Online",
         "price": 225,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "offers": [
         {
@@ -424,14 +424,14 @@
         "label": "Kopazar",
         "price": 355,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 340,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "offers": [
         {
@@ -492,14 +492,14 @@
         "label": "SonTeklif",
         "price": 240,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 226,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "offers": [
         {
@@ -560,14 +560,14 @@
         "label": "SonTeklif",
         "price": 320,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 300,
         "stale": false,
-        "at": "2026-12-30T04:10:25Z"
+        "at": "2026-12-30T04:15:29Z"
       },
       "offers": [
         {
