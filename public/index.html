@@ -705,6 +705,7 @@
   <script>
     (async function initGbBoard() {
       const select = document.getElementById('gbServerSelect');
+      const pusSelect = document.getElementById('pusServerSelect');
       const meta = document.getElementById('gbSyncMeta');
       const bestBuyEl = document.getElementById('gbBestBuy');
       const bestBuySiteEl = document.getElementById('gbBestBuySite');
@@ -717,6 +718,16 @@
         if (exact) return exact;
         const partial = names.find(n => n.toLowerCase().includes('carnac'));
         return partial || names[0];
+      };
+
+      const syncSelects = (names, chosen) => {
+        const html = names.map(n => `<option value="${n}">${n}</option>`).join('');
+        select.innerHTML = html;
+        select.value = chosen;
+        if (pusSelect) {
+          pusSelect.innerHTML = html;
+          pusSelect.value = chosen;
+        }
       };
 
       let cachedData = null;
@@ -784,7 +795,7 @@
             .replace(/ö/g, 'o')
             .replace(/ç/g, 'c')
             .normalize('NFD')
-            .replace(/[̀-ͯ]/g, '')
+            .replace(/[\u0300-\u036f]/g, '')
             .replace(/[^a-z0-9]/g, '');
           if (SITE_URLS[key]) return SITE_URLS[key];
           const found = Object.keys(SITE_URLS).find(k => key.includes(k));
@@ -792,11 +803,11 @@
         };
 
         tbody.innerHTML = offers.map(o => {
-          const name = o.label || o.site || '-';
+          const siteName = o.label || o.site || '-';
           const href = getSiteUrl(o);
           const siteCell = href
-            ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 underline-offset-2 transition hover:text-amber-300 hover:decoration-amber-300">${name}</a>`
-            : name;
+            ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 underline-offset-2 transition hover:text-amber-300 hover:decoration-amber-300">${siteName}</a>`
+            : siteName;
 
           return `
             <tr>
@@ -824,87 +835,29 @@
 
           const servers = data?.servers && typeof data.servers === 'object' ? data.servers : null;
           if (!servers || !Object.keys(servers).length) {
-            if (!select.options.length) {
-              select.innerHTML = '<option value="Carnac">Carnac</option>';
-            }
+            syncSelects(['Carnac'], 'Carnac');
             render('Carnac');
             return;
           }
 
           const names = Object.keys(servers);
-          const current = select.value;
-          select.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join('');
+          const current = (pusSelect && document.activeElement === pusSelect) ? pusSelect.value : select.value;
           const chosen = current && names.includes(current) ? current : pickServer(names);
-          select.value = chosen;
+          syncSelects(names, chosen);
           render(chosen);
         } catch (e) {
           meta.textContent = 'Fiyatlar yüklenemedi: ' + e.message;
         }
       }
-
-      const pusSelect = document.getElementById('pusServerSelect');
-
-      function syncServerSelectors(names, chosen) {
-        if (!names || !names.length) {
-          if (!select.options.length) {
-            select.innerHTML = '<option value="Carnac">Carnac</option>';
-          }
-          if (pusSelect) {
-            pusSelect.innerHTML = '<option value="Carnac">Carnac</option>';
-            pusSelect.value = 'Carnac';
-          }
-          return;
-        }
-        const optionsHtml = names.map(n => `<option value="${n}">${n}</option>`).join('');
-        select.innerHTML = optionsHtml;
-        select.value = chosen;
-        if (pusSelect) {
-          pusSelect.innerHTML = optionsHtml;
-          pusSelect.value = chosen;
-        }
-      }
-
-      const origLoadGb = loadGb;
-      loadGb = async function () {
-        try {
-          const res = await fetch('/prices.json?t=' + Date.now(), { cache: 'no-store' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
-          cachedData = data;
-          window.__USKOPANEL_PRICES__ = data;
-
-          const servers = data?.servers && typeof data.servers === 'object' ? data.servers : null;
-          if (!servers || !Object.keys(servers).length) {
-            syncServerSelectors(null, 'Carnac');
-            render('Carnac');
-            return;
-          }
-
-          const names = Object.keys(servers);
-          const current = (pusSelect && document.activeElement === pusSelect ? pusSelect.value : select.value);
-          const chosen = current && names.includes(current) ? current : pickServer(names);
-          syncServerSelectors(names, chosen);
-          render(chosen);
-        } catch (e) {
-          meta.textContent = 'Fiyatlar yüklenemedi: ' + e.message;
-        }
-      };
 
       select.addEventListener('change', () => {
-        if (pusSelect && pusSelect.value !== select.value) {
-          pusSelect.value = select.value;
-        }
+        if (pusSelect && pusSelect.value !== select.value) pusSelect.value = select.value;
         render(select.value);
       });
-
-      if (pusSelect) {
-        pusSelect.addEventListener('change', () => {
-          if (select.value !== pusSelect.value) {
-            select.value = pusSelect.value;
-          }
-          render(pusSelect.value);
-        });
-      }
+      pusSelect?.addEventListener('change', () => {
+        if (select.value !== pusSelect.value) select.value = pusSelect.value;
+        render(pusSelect.value);
+      });
 
       await loadGb();
       setInterval(loadGb, 60 * 1000);
