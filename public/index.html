@@ -961,8 +961,8 @@
         try {
           let res;
 try {
-      res = await fetch('/prices.json?t=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) throw new Error('local fail');
+      res = await fetch(`https://uskopanel-prices.cmylcn33.workers.dev?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('worker fail');
     } catch {
       res = await fetch(`https://raw.githubusercontent.com/cmylcn/uskopanel/main/public/prices.json?t=${Date.now()}`, { cache: 'no-store' });
     }
