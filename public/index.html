@@ -127,44 +127,39 @@
   </header>
 
   <main class="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-3 p-3">
-    <!-- 1. ENUCUZGB -->
+    <!-- 1. ENUCUZGB (MATRİS GÖRÜNÜM) -->
     <section id="panelGb" data-panel="gb" class="flex min-h-[72dvh] flex-1 flex-col">
-      <div id="gbPricesSection" class="glass flex min-h-0 flex-1 flex-col rounded-2xl p-4">
-        <div class="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-2">
+      <div id="gbPricesSection" class="glass flex min-h-0 flex-1 flex-col rounded-2xl p-4 space-y-3">
+        <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
           <div>
-            <h1 class="text-sm font-extrabold uppercase tracking-wider text-amber-300">Canlı GB Fiyatları (1 GB / 100M)</h1>
+            <h1 class="text-sm sm:text-base font-black uppercase tracking-wider text-amber-300">
+              Knight Online: En Ucuz GB Fiyatları (1 GB / 100M)
+            </h1>
             <small id="gbSyncMeta" data-price="updated-at" class="text-[11px] text-slate-400">Yükleniyor...</small>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label for="gbServerSelect" class="text-xs font-bold text-slate-300">Sunucu:</label>
-            <select id="gbServerSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1 text-xs font-bold text-white outline-none"></select>
+
+          <div class="flex flex-wrap items-center gap-1.5" id="gbMatrixFilters">
+            <button type="button" data-filter="all" class="gb-filter-btn rounded-lg bg-amber-400/20 px-2.5 py-1 text-[11px] font-bold text-amber-300 ring-1 ring-amber-400/40">Tümü</button>
+            <button type="button" data-filter="new" class="gb-filter-btn rounded-lg bg-slate-900/80 px-2.5 py-1 text-[11px] font-bold text-slate-300 ring-1 ring-white/10">Yeni</button>
+            <button type="button" data-filter="old" class="gb-filter-btn rounded-lg bg-slate-900/80 px-2.5 py-1 text-[11px] font-bold text-slate-300 ring-1 ring-white/10">Diğerleri</button>
+            <select id="gbServerSelect" class="hidden"></select>
           </div>
         </div>
 
-        <div class="mb-3 grid shrink-0 grid-cols-2 gap-3">
-          <div class="rounded-xl border border-white/10 bg-slate-950/60 px-4 py-2.5">
-            <div class="text-[11px] text-slate-400">En İyi Satış (Site Satar)</div>
-            <div id="gbBestBuy" class="mono mt-0.5 text-xl font-extrabold text-emerald-300">-</div>
-            <div id="gbBestBuySite" class="text-xs text-slate-400">-</div>
-          </div>
-          <div class="rounded-xl border border-white/10 bg-slate-950/60 px-4 py-2.5">
-            <div class="text-[11px] text-slate-400">En İyi Alış (Site Alır)</div>
-            <div id="gbBestSell" class="mono mt-0.5 text-xl font-extrabold text-amber-300">-</div>
-            <div id="gbBestSellSite" class="text-xs text-slate-400">-</div>
-          </div>
-        </div>
-
-        <div class="min-h-64 flex-1 overflow-x-auto overflow-y-auto rounded-xl border border-white/10 bg-slate-950/40">
-          <table class="w-full border-collapse text-sm">
-            <thead class="sticky top-0 bg-slate-950/95">
-              <tr class="border-b border-white/15 text-left text-xs uppercase text-slate-400">
-                <th class="px-4 py-2.5">Site</th>
-                <th class="px-4 py-2.5">Satış (TL)</th>
-                <th class="px-4 py-2.5">Alış (TL)</th>
-              </tr>
-            </thead>
-            <tbody id="gbOffersBody" class="divide-y divide-white/10"></tbody>
+        <div class="min-h-64 flex-1 overflow-x-auto overflow-y-auto rounded-xl border border-white/10 bg-slate-950/60">
+          <table class="w-full min-w-[920px] border-collapse text-left text-xs">
+            <thead id="gbMatrixHead" class="sticky top-0 z-20 bg-slate-900/95 text-[11px] uppercase tracking-wider text-slate-300"></thead>
+            <tbody id="gbMatrixBody" class="divide-y divide-white/5"></tbody>
           </table>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5"><i class="h-2 w-2 rounded-full bg-emerald-400"></i>En düşük satış</span>
+            <span class="inline-flex items-center gap-1.5"><i class="h-2 w-2 rounded-full bg-rose-400"></i>En yüksek alış</span>
+            <span id="gbSelectedServerBadge" class="rounded bg-white/5 px-2 py-0.5 font-bold text-cyan-300">Aktif: -</span>
+          </div>
+          <span>Bir hücreye tıklayınca PUS Hesaplayıcı o sunucuya geçer.</span>
         </div>
       </div>
     </section>
@@ -707,11 +702,43 @@
       const select = document.getElementById('gbServerSelect');
       const pusSelect = document.getElementById('pusServerSelect');
       const meta = document.getElementById('gbSyncMeta');
-      const bestBuyEl = document.getElementById('gbBestBuy');
-      const bestBuySiteEl = document.getElementById('gbBestBuySite');
-      const bestSellEl = document.getElementById('gbBestSell');
-      const bestSellSiteEl = document.getElementById('gbBestSellSite');
-      const tbody = document.getElementById('gbOffersBody');
+      const head = document.getElementById('gbMatrixHead');
+      const body = document.getElementById('gbMatrixBody');
+      const badge = document.getElementById('gbSelectedServerBadge');
+
+      const NEW_SERVERS = new Set(['atlas', 'oracle', 'luna', 'carnac']);
+      let cachedData = null;
+      let activeFilter = 'all';
+      let activeServer = '';
+
+      const SITE_URLS = {
+        sonteklif: 'https://www.sonteklif.com',
+        bynogame: 'https://www.bynogame.com',
+        kopazar: 'https://www.kopazar.com',
+        klasgame: 'https://www.klasgame.com',
+        gamesatis: 'https://www.gamesatis.com',
+        bursagb: 'https://www.bursagb.com',
+        kabasakal: 'https://www.kabasakalonline.com',
+        oyunfor: 'https://www.oyunfor.com'
+      };
+
+      const getSiteUrl = offer => {
+        if (typeof offer?.url === 'string' && /^https?:\/\//i.test(offer.url)) return offer.url;
+        const key = String(offer?.label || offer?.site || '')
+          .toLowerCase()
+          .replace(/ı/g, 'i')
+          .replace(/ğ/g, 'g')
+          .replace(/ü/g, 'u')
+          .replace(/ş/g, 's')
+          .replace(/ö/g, 'o')
+          .replace(/ç/g, 'c')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]/g, '');
+        if (SITE_URLS[key]) return SITE_URLS[key];
+        const found = Object.keys(SITE_URLS).find(k => key.includes(k));
+        return found ? SITE_URLS[found] : null;
+      };
 
       const pickServer = names => {
         const exact = names.find(n => n.toLowerCase() === 'carnac');
@@ -722,107 +749,162 @@
 
       const syncSelects = (names, chosen) => {
         const html = names.map(n => `<option value="${n}">${n}</option>`).join('');
-        select.innerHTML = html;
-        select.value = chosen;
+        if (select) {
+          select.innerHTML = html;
+          select.value = chosen;
+        }
         if (pusSelect) {
           pusSelect.innerHTML = html;
           pusSelect.value = chosen;
         }
       };
 
-      let cachedData = null;
-
-      const render = name => {
-        const data = cachedData;
-        if (!data) return;
-
-        const stamp = data.syncedAt || data.updated_at;
-        meta.textContent = stamp ? 'Son güncelleme: ' + new Date(stamp).toLocaleString('tr-TR') : 'Güncel';
-
-        const servers = data?.servers && typeof data.servers === 'object' ? data.servers : null;
-        if (!servers || !Object.keys(servers).length) {
-          const buy = Number(data.gb_tl ?? data.gbPrice ?? data.gb ?? 0) || null;
-          const sell = Number(data.gb_sell_tl ?? 0) || null;
-          bestBuyEl.textContent = buy ? `${buy.toFixed(2)} TL` : '-';
-          bestBuySiteEl.textContent = 'prices.json';
-          bestSellEl.textContent = sell ? `${sell.toFixed(2)} TL` : '-';
-          bestSellSiteEl.textContent = 'prices.json';
-          if (buy && $('gbPriceInput')) {
-            $('gbPriceInput').value = buy;
-            window.recalc?.();
-          }
-          return;
-        }
-
-        const s = servers[name] || {};
+      const syncGbPriceForServer = (servers, name) => {
+        const s = servers?.[name] || {};
         const offers = Array.isArray(s.offers) ? s.offers : [];
-
-        const bestBuy = offers.reduce((a, b) => {
-          const bv = Number(b.buy);
-          const av = Number(a?.buy ?? -1);
-          return Number.isFinite(bv) && bv > av ? b : a;
-        }, null);
-
         const bestSell = offers.reduce((a, b) => {
           const bv = Number(b.sell);
           const av = Number(a?.sell ?? -1);
           return Number.isFinite(bv) && bv > av ? b : a;
         }, null);
-
-        bestBuyEl.textContent = bestBuy?.buy != null ? `${Number(bestBuy.buy).toFixed(2)} TL` : '-';
-        bestBuySiteEl.textContent = bestBuy?.label || bestBuy?.site || '-';
-        bestSellEl.textContent = bestSell?.sell != null ? `${Number(bestSell.sell).toFixed(2)} TL` : '-';
-        bestSellSiteEl.textContent = bestSell?.label || bestSell?.site || '-';
-
-        const SITE_URLS = {
-          sonteklif: 'https://www.sonteklif.com',
-          bynogame: 'https://www.bynogame.com',
-          kopazar: 'https://www.kopazar.com',
-          klasgame: 'https://www.klasgame.com',
-          gamesatis: 'https://www.gamesatis.com',
-          kabasakal: 'https://www.kabasakalonline.com',
-          oyunfor: 'https://www.oyunfor.com'
-        };
-
-        const getSiteUrl = offer => {
-          if (typeof offer?.url === 'string' && /^https?:\/\//i.test(offer.url)) return offer.url;
-          const key = String(offer?.label || offer?.site || '')
-            .toLowerCase()
-            .replace(/ı/g, 'i')
-            .replace(/ğ/g, 'g')
-            .replace(/ü/g, 'u')
-            .replace(/ş/g, 's')
-            .replace(/ö/g, 'o')
-            .replace(/ç/g, 'c')
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .replace(/[^a-z0-9]/g, '');
-          if (SITE_URLS[key]) return SITE_URLS[key];
-          const found = Object.keys(SITE_URLS).find(k => key.includes(k));
-          return found ? SITE_URLS[found] : null;
-        };
-
-        tbody.innerHTML = offers.map(o => {
-          const siteName = o.label || o.site || '-';
-          const href = getSiteUrl(o);
-          const siteCell = href
-            ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 underline-offset-2 transition hover:text-amber-300 hover:decoration-amber-300">${siteName}</a>`
-            : siteName;
-
-          return `
-            <tr>
-              <td class="px-4 py-2 font-semibold text-white">${siteCell}</td>
-              <td class="mono px-4 py-2 text-emerald-300">${o.buy ?? '-'}</td>
-              <td class="mono px-4 py-2 text-amber-300">${o.sell ?? '-'}</td>
-            </tr>
-          `;
-        }).join('');
-
+        const bestBuy = offers.reduce((a, b) => {
+          const bv = Number(b.buy);
+          const av = Number(a?.buy ?? -1);
+          return Number.isFinite(bv) && bv > av ? b : a;
+        }, null);
         const siteBuyPrice = Number(bestSell?.sell ?? bestBuy?.buy ?? s.gb_tl ?? 0);
         if (siteBuyPrice > 0 && $('gbPriceInput')) {
           $('gbPriceInput').value = siteBuyPrice;
           window.recalc?.();
         }
+      };
+
+      const renderMatrix = (name = activeServer) => {
+        const data = cachedData;
+        if (!data || !head || !body) return;
+
+        const stamp = data.syncedAt || data.updated_at;
+        if (meta) {
+          meta.textContent = stamp ? 'Son güncelleme: ' + new Date(stamp).toLocaleString('tr-TR') : 'Güncel';
+        }
+
+        const servers = data?.servers && typeof data.servers === 'object' ? data.servers : null;
+        if (!servers || !Object.keys(servers).length) {
+          const fallbackBuy = Number(data.gb_tl ?? data.gbPrice ?? data.gb ?? 0) || 0;
+          head.innerHTML = '<tr><th class="px-4 py-2.5">Site</th><th class="px-4 py-2.5">Satış</th><th class="px-4 py-2.5">Alış</th></tr>';
+          body.innerHTML = `<tr><td class="px-4 py-2.5 font-bold text-white">prices.json</td><td class="mono px-4 py-2.5 text-emerald-300">${fallbackBuy || '-'}</td><td class="mono px-4 py-2.5 text-amber-300">-</td></tr>`;
+          if (fallbackBuy > 0 && $('gbPriceInput')) {
+            $('gbPriceInput').value = fallbackBuy;
+            window.recalc?.();
+          }
+          return;
+        }
+
+        const allServers = Object.keys(servers);
+        activeServer = name && allServers.includes(name) ? name : pickServer(allServers);
+        if (badge) badge.textContent = `Aktif: ${activeServer}`;
+
+        const visibleServers = allServers.filter(srv => {
+          const isNew = NEW_SERVERS.has(srv.toLowerCase());
+          if (activeFilter === 'new') return isNew;
+          if (activeFilter === 'old') return !isNew;
+          return true;
+        });
+        const cols = visibleServers.length ? visibleServers : allServers;
+
+        const siteMap = new Map();
+        const stats = {};
+        cols.forEach(srv => {
+          const offers = Array.isArray(servers[srv]?.offers) ? servers[srv].offers : [];
+          const sells = [];
+          const buys = [];
+          const bySite = {};
+          offers.forEach(o => {
+            const siteName = o.label || o.site || '-';
+            if (!siteMap.has(siteName)) siteMap.set(siteName, getSiteUrl(o));
+            bySite[siteName] = o;
+            const sell = Number(o.sell);
+            const buy = Number(o.buy);
+            if (Number.isFinite(sell) && sell > 0) sells.push(sell);
+            if (Number.isFinite(buy) && buy > 0) buys.push(buy);
+          });
+          stats[srv] = {
+            minSell: sells.length ? Math.min(...sells) : null,
+            maxBuy: buys.length ? Math.max(...buys) : null,
+            bySite
+          };
+        });
+
+        head.innerHTML = `
+          <tr>
+            <th rowspan="2" class="sticky left-0 z-30 min-w-[148px] border-r border-white/10 bg-slate-900 px-3 py-2.5 font-extrabold text-slate-200">
+              SİTE / SERVER
+            </th>
+            ${cols.map(srv => {
+              const isNew = NEW_SERVERS.has(srv.toLowerCase());
+              const isActive = srv === activeServer;
+              return `
+                <th colspan="2" class="border-l border-white/10 px-2 py-2 text-center font-black ${isActive ? 'bg-amber-400/15 text-amber-300' : 'text-cyan-300'}">
+                  ${srv}
+                  ${isNew ? '<span class="ml-1 rounded bg-emerald-500/20 px-1 py-0.5 text-[9px] text-emerald-300">NEW</span>' : ''}
+                </th>
+              `;
+            }).join('')}
+          </tr>
+          <tr class="border-t border-white/10 text-[10px] text-slate-400">
+            ${cols.map(() => `
+              <th class="border-l border-white/10 px-2 py-1 text-center font-bold">SATIŞ</th>
+              <th class="px-2 py-1 text-center font-bold">ALIŞ</th>
+            `).join('')}
+          </tr>
+        `;
+
+        const sites = Array.from(siteMap.entries());
+        body.innerHTML = sites.map(([siteName, href]) => {
+          const siteCell = href
+            ? `<a href="${href}" target="_blank" rel="noopener noreferrer" class="underline decoration-white/25 underline-offset-2 transition hover:text-amber-300 hover:decoration-amber-300">${siteName}</a>`
+            : siteName;
+
+          return `
+            <tr class="transition-colors hover:bg-white/[0.03]">
+              <td class="sticky left-0 z-10 border-r border-white/10 bg-slate-950/95 px-3 py-2 font-bold text-white whitespace-nowrap">
+                ${siteCell}
+              </td>
+              ${cols.map(srv => {
+                const offer = stats[srv].bySite[siteName];
+                const sell = Number(offer?.sell);
+                const buy = Number(offer?.buy);
+                const sellValid = Number.isFinite(sell) && sell > 0;
+                const buyValid = Number.isFinite(buy) && buy > 0;
+                const isMinSell = sellValid && sell === stats[srv].minSell;
+                const isMaxBuy = buyValid && buy === stats[srv].maxBuy;
+                const isActive = srv === activeServer;
+
+                return `
+                  <td data-srv="${srv}" class="cursor-pointer border-l border-white/10 px-2 py-2 text-center mono ${
+                    isMinSell ? 'bg-emerald-500/20 font-black text-emerald-300' : (isActive ? 'bg-amber-400/[0.05] text-slate-100' : 'text-slate-300')
+                  }">${sellValid ? sell : '-'}</td>
+                  <td data-srv="${srv}" class="cursor-pointer px-2 py-2 text-center mono ${
+                    isMaxBuy ? 'bg-rose-500/20 font-black text-rose-300' : (isActive ? 'bg-amber-400/[0.05] text-amber-200' : 'text-amber-300/85')
+                  }">${buyValid ? buy : '-'}</td>
+                `;
+              }).join('')}
+            </tr>
+          `;
+        }).join('');
+
+        body.querySelectorAll('td[data-srv]').forEach(td => {
+          td.addEventListener('click', () => {
+            const srv = td.getAttribute('data-srv');
+            activeServer = srv;
+            if (select && select.value !== srv) select.value = srv;
+            if (pusSelect && pusSelect.value !== srv) pusSelect.value = srv;
+            syncGbPriceForServer(servers, srv);
+            renderMatrix(srv);
+          });
+        });
+
+        syncGbPriceForServer(servers, activeServer);
       };
 
       async function loadGb() {
@@ -836,27 +918,42 @@
           const servers = data?.servers && typeof data.servers === 'object' ? data.servers : null;
           if (!servers || !Object.keys(servers).length) {
             syncSelects(['Carnac'], 'Carnac');
-            render('Carnac');
+            activeServer = 'Carnac';
+            renderMatrix('Carnac');
             return;
           }
 
           const names = Object.keys(servers);
-          const current = (pusSelect && document.activeElement === pusSelect) ? pusSelect.value : select.value;
+          const current = (pusSelect && document.activeElement === pusSelect) ? pusSelect.value : (select?.value || activeServer);
           const chosen = current && names.includes(current) ? current : pickServer(names);
+          activeServer = chosen;
           syncSelects(names, chosen);
-          render(chosen);
+          renderMatrix(chosen);
         } catch (e) {
-          meta.textContent = 'Fiyatlar yüklenemedi: ' + e.message;
+          if (meta) meta.textContent = 'Fiyatlar yüklenemedi: ' + e.message;
         }
       }
 
-      select.addEventListener('change', () => {
+      document.querySelectorAll('.gb-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          document.querySelectorAll('.gb-filter-btn').forEach(b => {
+            b.className = 'gb-filter-btn rounded-lg bg-slate-900/80 px-2.5 py-1 text-[11px] font-bold text-slate-300 ring-1 ring-white/10';
+          });
+          btn.className = 'gb-filter-btn rounded-lg bg-amber-400/20 px-2.5 py-1 text-[11px] font-bold text-amber-300 ring-1 ring-amber-400/40';
+          renderMatrix(activeServer);
+        });
+      });
+
+      select?.addEventListener('change', () => {
+        activeServer = select.value;
         if (pusSelect && pusSelect.value !== select.value) pusSelect.value = select.value;
-        render(select.value);
+        renderMatrix(activeServer);
       });
       pusSelect?.addEventListener('change', () => {
-        if (select.value !== pusSelect.value) select.value = pusSelect.value;
-        render(pusSelect.value);
+        activeServer = pusSelect.value;
+        if (select && select.value !== pusSelect.value) select.value = pusSelect.value;
+        renderMatrix(activeServer);
       });
 
       await loadGb();
