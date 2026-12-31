@@ -740,8 +740,9 @@
       document.documentElement.lang = t().htmlLang;
 
       // Aktif dili ve bayrağını göster; tıklayınca diğer dile geçer
-      $('langFlagSlot').innerHTML = FLAG_SVG[currentLang];
-      $('langLabel').textContent = currentLang.toUpperCase();
+     const nextLang = currentLang === 'tr' ? 'en' : 'tr';
+      $('langFlagSlot').innerHTML = FLAG_SVG[nextLang];
+      $('langLabel').textContent = nextLang.toUpperCase();
 
       $('brandSubtitle').textContent = t().brandSubtitle;
       $('tabGb').textContent = t().tabGb;
