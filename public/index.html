@@ -97,15 +97,23 @@
     }
 
     header > div {
+      flex-wrap: wrap;
       gap: 8px;
       padding-left: 10px;
       padding-right: 10px;
     }
 
+    header > div > div:last-child {
+      flex-shrink: 0;
+      gap: 6px;
+    }
+
     header nav {
-      flex: 1 1 100%;
+      flex: 0 0 100% !important;
+      width: 100% !important;
+      min-width: 0;
       order: 3;
-      justify-content: flex-start;
+      justify-content: flex-start !important;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       padding-bottom: 2px;
@@ -113,6 +121,7 @@
     }
     header nav::-webkit-scrollbar {
       display: none;
+    }
     }
 
     #gbPricesSection,
@@ -1071,6 +1080,7 @@ const renderMobileJump = (cols, chosen) => {
         if (!bar) {
           bar = document.createElement('div');
           bar.id = 'gbMobileServerJump';
+          bar.className = 'flex items-center gap-1.5 overflow-x-auto pb-1';
           tableBox.parentElement.insertBefore(bar, tableBox);
         }
 
