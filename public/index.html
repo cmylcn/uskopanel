@@ -184,8 +184,23 @@
     }
   }
     #gbMobileServerJump { display: none; }
-    @media (min-width: 769px) {
+   @media (min-width: 769px) {
       #gbMobileServerJump { display: none !important; }
+
+      #panelGb .overflow-x-auto.overflow-y-auto table {
+        height: 100%;
+      }
+
+      #panelGb #gbMatrixBody tr {
+        height: 100%;
+      }
+
+      #panelGb #gbMatrixBody td:first-child,
+      #panelGb #gbMatrixBody td[data-srv] {
+        padding-top: 18px;
+        padding-bottom: 18px;
+        vertical-align: middle;
+      }
     }
   </style>
 </head>
