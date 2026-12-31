@@ -133,6 +133,7 @@
 
       #gbPricesSection table {
         min-width: 560px;
+        table-layout: auto;
         height: auto;
       }
 
@@ -210,7 +211,13 @@
 
       #panelGb table {
         flex: 1 1 auto;
+        width: 100%;
         height: 100%;
+      }
+
+      #panelGb table.gb-fit-cols {
+        table-layout: fixed;
+        min-width: 0;
       }
 
       #panelGb #gbMatrixBody {
@@ -1025,6 +1032,13 @@
           return true;
         });
         const cols = visibleServers.length ? visibleServers : allServers;
+
+        const tableEl = head?.parentElement;
+        if (tableEl) {
+          const fitCols = activeFilter !== 'all' && cols.length <= 5;
+          tableEl.classList.toggle('gb-fit-cols', fitCols);
+          tableEl.classList.toggle('min-w-[960px]', !fitCols);
+        }
 
         const siteMap = new Map();
         const stats = {};
