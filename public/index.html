@@ -804,7 +804,11 @@ document.addEventListener('visibilitychange', () => {
 
     localStorage.setItem('usko_active_tab', 'gb');
     setActiveTab('gb');
-    document.getElementById('brandHomeLink')?.addEventListener('click', e => { e.preventDefault(); setActiveTab('gb'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.getElementById('brandHomeLink')?.addEventListener('click', e => {
+      e.preventDefault();
+      localStorage.setItem('usko_active_tab', 'gb');
+      window.location.replace(window.location.pathname + window.location.search);
+    });
     recalc(); renderEvents(); initAuth(); syncPermBtn(); tick(); setInterval(tick, 1000);
   </script>
 
