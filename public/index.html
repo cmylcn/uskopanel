@@ -89,135 +89,149 @@
       font-weight: 900;
       box-shadow: 0 0 22px -6px rgba(251, 191, 36, 0.65);
     }
+
     /* === SADECE MOBİL (768px ve altı) — MASAÜSTÜNÜ ETKİLEMEZ === */
-  @media (max-width: 768px) {
-    html, body {
-      overflow-x: clip;
-      max-width: 100%;
+    @media (max-width: 768px) {
+      html, body {
+        overflow-x: clip;
+        max-width: 100%;
+      }
+
+      header > div {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      header > div > div:last-child {
+        flex-shrink: 0;
+        gap: 6px;
+      }
+
+      header nav {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        min-width: 0;
+        order: 3;
+        justify-content: flex-start !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+      header nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      #gbPricesSection,
+      #panelPus > .glass,
+      #panelAlarm > .glass,
+      #panelTax > .glass {
+        padding: 12px;
+      }
+
+      #gbPricesSection table {
+        min-width: 560px;
+        height: auto;
+      }
+
+      #gbMatrixHead th:first-child,
+      #gbMatrixBody td:first-child {
+        min-width: 112px;
+        max-width: 124px;
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+
+      #gbMatrixBody td:first-child img {
+        max-width: 96px;
+        height: 22px;
+      }
+
+      #gbMatrixHead th,
+      #gbMatrixBody td {
+        padding-top: 8px;
+        padding-bottom: 8px;
+        font-size: 12px;
+      }
+
+      #panelPus .grid-cols-3 {
+        grid-template-columns: 1fr;
+      }
+
+      #panelAlarm .flex.flex-wrap.items-center.gap-1\.5 {
+        gap: 6px;
+      }
+
+      #panelAlarm #volumeSlider {
+        width: 68px;
+      }
+
+      input, select, textarea {
+        font-size: 16px;
+      }
+
+      #gbMobileServerJump {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      #gbMobileServerJump::-webkit-scrollbar {
+        display: none;
+      }
     }
 
-    header > div {
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-left: 10px;
-      padding-right: 10px;
-    }
-
-    header > div > div:last-child {
-      flex-shrink: 0;
-      gap: 6px;
-    }
-
-    header nav {
-      flex: 0 0 100% !important;
-      width: 100% !important;
-      min-width: 0;
-      order: 3;
-      justify-content: flex-start !important;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    header nav::-webkit-scrollbar {
-      display: none;
-    }
-    }
-
-    #gbPricesSection,
-    #panelPus > .glass,
-    #panelAlarm > .glass,
-    #panelTax > .glass {
-      padding: 12px;
-    }
-
-    #gbPricesSection table {
-      min-width: 560px;
-      height: auto;
-    }
-
-    #gbMatrixHead th:first-child,
-    #gbMatrixBody td:first-child {
-      min-width: 112px;
-      max-width: 124px;
-      padding-left: 8px;
-      padding-right: 8px;
-    }
-
-    #gbMatrixBody td:first-child img {
-      max-width: 96px;
-      height: 22px;
-    }
-
-    #gbMatrixHead th,
-    #gbMatrixBody td {
-      padding-top: 8px;
-      padding-bottom: 8px;
-      font-size: 12px;
-    }
-
-    #panelPus .grid-cols-3 {
-      grid-template-columns: 1fr;
-    }
-
-    #panelAlarm .flex.flex-wrap.items-center.gap-1\.5 {
-      gap: 6px;
-    }
-
-    #panelAlarm #volumeSlider {
-      width: 68px;
-    }
-
-    input, select, textarea {
-      font-size: 16px;
-    }
-    #gbMobileServerJump {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    #gbMobileServerJump::-webkit-scrollbar {
-      display: none;
-    }
-  }
     #gbMobileServerJump { display: none; }
-  @media (min-width: 769px) {
+
+    /* === SADECE MASAÜSTÜ (769px ve üzeri) === */
+    @media (min-width: 769px) {
       #gbMobileServerJump { display: none !important; }
 
+      [data-panel].hidden {
+        display: none !important;
+      }
+
       #panelGb {
-        display: flex;
-        flex-direction: column;
-        min-height: calc(100vh - 170px);
+        min-height: calc(100dvh - 108px);
       }
 
-      #panelGb .overflow-x-auto.overflow-y-auto,
-      #panelGb .overflow-x-auto {
+      #panelGb #gbPricesSection {
+        min-height: calc(100dvh - 108px);
+      }
+
+      #panelGb .overflow-x-auto.overflow-y-auto {
         flex: 1 1 auto;
-        display: flex;
-        flex-direction: column;
       }
 
-      #panelGb .overflow-x-auto.overflow-y-auto table,
-      #panelGb .overflow-x-auto table {
-        flex: 1 1 auto;
-        height: 100%;
-      }
-
-      #panelGb #gbMatrixBody {
+      #panelGb table {
         height: 100%;
       }
 
       #panelGb #gbMatrixBody tr {
-        height: calc(100% / 8);
+        height: auto;
       }
 
-      #panelGb #gbMatrixBody td:first-child,
+      #panelGb #gbMatrixBody td:first-child {
+        min-width: 176px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        vertical-align: middle;
+      }
+
+      #panelGb #gbMatrixBody td:first-child img {
+        height: 30px;
+        max-width: 148px;
+        width: auto;
+        object-fit: contain;
+      }
+
       #panelGb #gbMatrixBody td[data-srv] {
-        padding-top: 18px;
-        padding-bottom: 18px;
+        padding-top: 12px;
+        padding-bottom: 12px;
         vertical-align: middle;
       }
     }
@@ -279,17 +293,17 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5" id="gbMatrixFilters">
-           <button type="button" data-filter="all" class="gb-filter-btn rounded-lg bg-slate-900/80 px-2.5 py-1 text-[11px] font-bold text-slate-300 ring-1 ring-white/10">Tümü</button>
-<button type="button" data-filter="new" class="gb-filter-btn rounded-lg bg-amber-400/20 px-2.5 py-1 text-[11px] font-bold text-amber-300 ring-1 ring-amber-400/40">Yeni</button>
-<button type="button" data-filter="old" class="gb-filter-btn rounded-lg bg-slate-900/80 px-2.5 py-1 text-[11px] font-bold text-slate-300 ring-1 ring-white/10">Diğerleri</button>
+            <button type="button" data-filter="all" class="gb-filter-btn rounded-lg bg-slate-900/80 px-2.5 py-1 text-[11px] font-bold text-slate-300 ring-1 ring-white/10">Tümü</button>
+            <button type="button" data-filter="new" class="gb-filter-btn rounded-lg bg-amber-400/20 px-2.5 py-1 text-[11px] font-bold text-amber-300 ring-1 ring-amber-400/40">Yeni</button>
+            <button type="button" data-filter="old" class="gb-filter-btn rounded-lg bg-slate-900/80 px-2.5 py-1 text-[11px] font-bold text-slate-300 ring-1 ring-white/10">Diğerleri</button>
             <select id="gbServerSelect" class="hidden"></select>
           </div>
         </div>
 
         <div class="min-h-64 flex-1 overflow-x-auto overflow-y-auto rounded-xl border border-white/10 bg-slate-950/60">
-          <table class="h-full w-full min-w-[960px] border-collapse text-left text-sm">
+          <table class="w-full min-w-[960px] border-collapse text-left text-sm">
             <thead id="gbMatrixHead" class="sticky top-0 z-20 bg-slate-900/95 text-xs uppercase tracking-wider text-slate-300"></thead>
-            <tbody id="gbMatrixBody" class="h-full divide-y divide-white/10"></tbody>
+            <tbody id="gbMatrixBody" class="divide-y divide-white/10"></tbody>
           </table>
         </div>
 
@@ -457,7 +471,7 @@
       </div>
       <div class="break-words rounded-xl border border-amber-400/40 bg-slate-950/70 px-2.5 py-2.5 text-[11px] font-extrabold leading-relaxed shadow-[0_0_18px_-4px_rgba(251,191,36,0.55)]">
         <span class="grad-text">Reklam &amp; İletişim</span>
-        <div class="mt-1 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">Mail : cmylcn33@gmail</div>
+        <div class="mt-1 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">Mail : cmylcn33@gmail.com</div>
         <div class="mt-0.5 text-cyan-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.75)]">Discord : tricksterwashere</div>
       </div>
       <div class="rounded-xl border border-white/10 bg-slate-950/60 px-2 py-2 text-[10px] text-slate-400">Dikey Alan · Açık</div>
@@ -471,7 +485,7 @@
       </div>
       <div class="break-words rounded-xl border border-cyan-400/40 bg-slate-950/70 px-2.5 py-2.5 text-[11px] font-extrabold leading-relaxed shadow-[0_0_18px_-4px_rgba(34,211,238,0.55)]">
         <span class="grad-text">Reklam &amp; İletişim</span>
-        <div class="mt-1 text-cyan-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.75)]">Mail : cmylcn33@gmail</div>
+        <div class="mt-1 text-cyan-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.75)]">Mail : cmylcn33@gmail.com</div>
         <div class="mt-0.5 text-fuchsia-300 drop-shadow-[0_0_8px_rgba(232,121,249,0.75)]">Discord : tricksterwashere</div>
       </div>
       <div class="rounded-xl border border-white/10 bg-slate-950/60 px-2 py-2 text-[10px] text-slate-400">Dikey Alan · Açık</div>
@@ -531,12 +545,14 @@
       localStorage.setItem('usko_active_tab', target);
       document.querySelectorAll('[data-panel]').forEach(el => {
         const match = el.dataset.panel === target;
+        el.hidden = !match;
         el.classList.toggle('hidden', !match);
         el.classList.toggle('flex', match);
       });
       document.querySelectorAll('.nav-tab[data-tab]').forEach(btn => {
         btn.setAttribute('aria-selected', String(btn.dataset.tab === target));
       });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     document.querySelectorAll('.nav-tab[data-tab]').forEach(btn => {
@@ -625,7 +641,7 @@
     }
 
     $('testSoundBtn').onclick = () => playAlarmBurst(3);
-   const syncPermBtn = () => {
+    const syncPermBtn = () => {
       if (!$('permBtn')) return;
       if (!('Notification' in window)) {
         $('permBtn').textContent = 'Yok';
@@ -714,20 +730,19 @@
         const el = $(`cd_${ev.id}_${t.replace(':','')}`);
         if (el) el.textContent = `${pad(Math.floor(diff/3600))}:${pad(Math.floor((diff%3600)/60))}:${pad(diff%60)}`;
         const key = `${ev.id}_${t}`, trig = lead * 60, stamp = `${new Date().toDateString()}_${key}_${lead}`;
-       if (state.active[key] && diff <= trig && diff > 0 && !state.fired[stamp]) {
-  state.fired[stamp] = true;
-  try { localStorage.setItem('usko_fired_neon', JSON.stringify(state.fired)); } catch (_) {}
-  playAlarmBurst(3);
-  if ('Notification' in window && Notification.permission === 'granted') {
-    try { new Notification(`${ev.name} (${t})`, { body: `${lead} dakika sonra başlıyor!` }); } catch (_) {}
-  }
-}
-      
+        if (state.active[key] && diff <= trig && diff > 0 && !state.fired[stamp]) {
+          state.fired[stamp] = true;
+          try { localStorage.setItem('usko_fired_neon', JSON.stringify(state.fired)); } catch (_) {}
+          playAlarmBurst(3);
+          if ('Notification' in window && Notification.permission === 'granted') {
+            try { new Notification(`${ev.name} (${t})`, { body: `${lead} dakika sonra başlıyor!` }); } catch (_) {}
+          }
+        }
       }));
     }
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) tick();
-});
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) tick();
+    });
     $('enableAllBtn').onclick = () => { EVENTS.forEach(e => e.times.forEach(t => state.active[`${e.id}_${t}`] = true)); localStorage.setItem('usko_alarms_neon', JSON.stringify(state.active)); renderEvents(); tick(); };
     $('disableAllBtn').onclick = () => { state.active = {}; localStorage.setItem('usko_alarms_neon', '{}'); renderEvents(); tick(); };
 
@@ -873,28 +888,28 @@ document.addEventListener('visibilitychange', () => {
       let activeServer = '';
 
       const SITE_URLS = {
-  sonteklif: 'https://www.sonteklif.com',
-  bynogame: 'https://www.bynogame.com',
-  kopazar: 'https://www.kopazar.com',
-  klasgame: 'https://www.klasgame.com',
-  oyuneks: 'https://www.oyuneks.com',
-  gamesatis: 'https://www.gamesatis.com',
-  bursagb: 'https://www.bursagb.com',
-  kabasakal: 'https://www.kabasakalonline.com',
-  oyunfor: 'https://www.oyunfor.com'
-};
+        sonteklif: 'https://www.sonteklif.com',
+        bynogame: 'https://www.bynogame.com',
+        kopazar: 'https://www.kopazar.com',
+        klasgame: 'https://www.klasgame.com',
+        oyuneks: 'https://www.oyuneks.com',
+        gamesatis: 'https://www.gamesatis.com',
+        bursagb: 'https://www.bursagb.com',
+        kabasakal: 'https://www.kabasakalonline.com',
+        oyunfor: 'https://www.oyunfor.com'
+      };
 
-const SITE_LOGOS = {
-  sonteklif: '/logos/sonteklif.png',
-  bynogame: '/logos/bynogame.png',
-  kopazar: '/logos/kopazar.png',
-  klasgame: '/logos/klasgame.png',
-  oyuneks: '/logos/oyuneks.png',
-  gamesatis: '/logos/gamesatis.png',
-  bursagb: '/logos/bursagb.png',
-  kabasakal: '/logos/kabasakal.png',
-  oyunfor: '/logos/oyunfor.png'
-};
+      const SITE_LOGOS = {
+        sonteklif: '/logos/sonteklif.png',
+        bynogame: '/logos/bynogame.png',
+        kopazar: '/logos/kopazar.png',
+        klasgame: '/logos/klasgame.png',
+        oyuneks: '/logos/oyuneks.png',
+        gamesatis: '/logos/gamesatis.png',
+        bursagb: '/logos/bursagb.png',
+        kabasakal: '/logos/kabasakal.png',
+        oyunfor: '/logos/oyunfor.png'
+      };
 
       const normalizeSiteKey = name =>
         String(name || '')
@@ -1029,14 +1044,14 @@ const SITE_LOGOS = {
 
         head.innerHTML = `
           <tr>
-            <th rowspan="2" class="sticky left-0 z-30 min-w-[172px] border-r border-white/10 bg-slate-900 px-4 py-3.5 text-xs font-extrabold text-slate-200 whitespace-nowrap">
+            <th rowspan="2" class="sticky left-0 z-30 min-w-[172px] border-r border-white/10 bg-slate-900 px-4 py-3 text-xs font-extrabold text-slate-200 whitespace-nowrap">
               SİTE / SERVER
             </th>
             ${cols.map(srv => {
               const isNew = NEW_SERVERS.has(srv.toLowerCase());
               const isActive = srv === activeServer;
               return `
-                <th colspan="2" class="border-l border-white/10 px-3 py-3 text-center text-xs sm:text-sm font-black whitespace-nowrap ${isActive ? 'bg-amber-400/15 text-amber-300' : 'text-cyan-300'}">
+                <th colspan="2" class="border-l border-white/10 px-3 py-2.5 text-center text-xs sm:text-sm font-black whitespace-nowrap ${isActive ? 'bg-amber-400/15 text-amber-300' : 'text-cyan-300'}">
                   ${srv}
                   ${isNew ? '<span class="ml-1 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-300">NEW</span>' : ''}
                 </th>
@@ -1045,8 +1060,8 @@ const SITE_LOGOS = {
           </tr>
           <tr class="border-t border-white/10 text-[11px] text-slate-400">
             ${cols.map(() => `
-              <th class="border-l border-white/10 px-2.5 py-2 text-center font-bold whitespace-nowrap">SATIŞ</th>
-              <th class="px-2.5 py-2 text-center font-bold whitespace-nowrap">ALIŞ</th>
+              <th class="border-l border-white/10 px-2.5 py-1.5 text-center font-bold whitespace-nowrap">SATIŞ</th>
+              <th class="px-2.5 py-1.5 text-center font-bold whitespace-nowrap">ALIŞ</th>
             `).join('')}
           </tr>
         `;
@@ -1060,7 +1075,7 @@ const SITE_LOGOS = {
           const safeName = escapeAttr(siteName);
           const logoSrc = getSiteLogo(siteName);
           const labelHtml = logoSrc
-            ? `<img src="${logoSrc}" alt="${safeName}" loading="lazy" class="h-7 sm:h-8 w-auto max-w-[136px] object-contain" onerror="var s=document.createElement('span');s.textContent=this.alt;this.replaceWith(s)" />`
+            ? `<img src="${logoSrc}" alt="${safeName}" loading="lazy" class="h-7 sm:h-8 w-auto max-w-[144px] object-contain" onerror="var s=document.createElement('span');s.textContent=this.alt;this.replaceWith(s)" />`
             : `<span>${safeName}</span>`;
 
           const siteCell = href
@@ -1069,7 +1084,7 @@ const SITE_LOGOS = {
 
           return `
             <tr class="transition-colors hover:bg-white/[0.03]">
-              <td class="sticky left-0 z-10 border-r border-white/10 bg-slate-950/95 px-4 py-4 sm:py-5 text-sm sm:text-base font-bold text-white whitespace-nowrap">
+              <td class="sticky left-0 z-10 border-r border-white/10 bg-slate-950/95 px-4 py-2.5 sm:py-3 text-sm font-bold text-white whitespace-nowrap">
                 ${siteCell}
               </td>
               ${cols.map(srv => {
@@ -1083,10 +1098,10 @@ const SITE_LOGOS = {
                 const isActive = srv === activeServer;
 
                 return `
-                  <td data-srv="${srv}" class="cursor-pointer border-l border-white/10 px-2.5 py-4 sm:py-5 text-center text-sm sm:text-base whitespace-nowrap mono ${
+                  <td data-srv="${srv}" class="cursor-pointer border-l border-white/10 px-2.5 py-2.5 sm:py-3 text-center text-sm whitespace-nowrap mono ${
                     isMinSell ? 'bg-emerald-500/20 font-black text-emerald-300' : (isActive ? 'bg-amber-400/[0.05] text-slate-100' : 'text-slate-300')
                   }">${sellValid ? sell : '-'}</td>
-                  <td data-srv="${srv}" class="cursor-pointer px-2.5 py-4 sm:py-5 text-center text-sm sm:text-base whitespace-nowrap mono ${
+                  <td data-srv="${srv}" class="cursor-pointer px-2.5 py-2.5 sm:py-3 text-center text-sm whitespace-nowrap mono ${
                     isMaxBuy ? 'bg-rose-500/20 font-black text-rose-300' : (isActive ? 'bg-amber-400/[0.05] text-amber-200' : 'text-amber-300/85')
                   }">${buyValid ? buy : '-'}</td>
                 `;
@@ -1109,7 +1124,8 @@ const SITE_LOGOS = {
         syncGbPriceForServer(servers, activeServer);
         renderMobileJump(cols, activeServer);
       };
-const renderMobileJump = (cols, chosen) => {
+
+      const renderMobileJump = (cols, chosen) => {
         const tableBox = head?.parentElement?.parentElement;
         if (!tableBox?.parentElement) return;
 
@@ -1143,16 +1159,17 @@ const renderMobileJump = (cols, chosen) => {
           th?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         };
       };
+
       async function loadGb() {
         try {
           let res;
-try {
-      res = await fetch(`https://uskopanel-prices.cmylcn33.workers.dev?t=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error('worker fail');
-    } catch {
-      res = await fetch(`https://raw.githubusercontent.com/cmylcn/uskopanel/main/public/prices.json?t=${Date.now()}`, { cache: 'no-store' });
-    }
-if (!res.ok) throw new Error('HTTP ' + res.status);
+          try {
+            res = await fetch(`https://uskopanel-prices.cmylcn33.workers.dev?t=${Date.now()}`, { cache: 'no-store' });
+            if (!res.ok) throw new Error('worker fail');
+          } catch {
+            res = await fetch(`https://raw.githubusercontent.com/cmylcn/uskopanel/main/public/prices.json?t=${Date.now()}`, { cache: 'no-store' });
+          }
+          if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           cachedData = data;
           window.__USKOPANEL_PRICES__ = data;
@@ -1199,56 +1216,56 @@ if (!res.ok) throw new Error('HTTP ' + res.status);
       });
 
       await loadGb();
-  setInterval(loadGb, 60 * 1000);
+      setInterval(loadGb, 60 * 1000);
     })();
     (() => {
-  const leadSelect = document.getElementById('leadSelect');
-  const soundSelect = document.getElementById('soundSelect');
-  const volumeSlider = document.getElementById('volumeSlider');
-  const alarmHeading = document.getElementById('alarmHeading');
+      const leadSelect = document.getElementById('leadSelect');
+      const soundSelect = document.getElementById('soundSelect');
+      const volumeSlider = document.getElementById('volumeSlider');
+      const alarmHeading = document.getElementById('alarmHeading');
 
-  const LEAD_KEY = 'usko_lead_min';
-  const SOUND_KEY = 'usko_alarm_sound';
-  const VOL_KEY = 'usko_alarm_volume';
+      const LEAD_KEY = 'usko_lead_min';
+      const SOUND_KEY = 'usko_alarm_sound';
+      const VOL_KEY = 'usko_alarm_volume';
 
-  const syncHeading = () => {
-    if (!alarmHeading || !leadSelect) return;
-    alarmHeading.textContent = `Event Alarm (${leadSelect.value}DK)`;
-  };
+      const syncHeading = () => {
+        if (!alarmHeading || !leadSelect) return;
+        alarmHeading.textContent = `Event Alarm (${leadSelect.value}DK)`;
+      };
 
-  if (leadSelect) {
-    const savedLead = localStorage.getItem(LEAD_KEY);
-    if (savedLead && leadSelect.querySelector(`option[value="${savedLead}"]`)) {
-      leadSelect.value = savedLead;
-    }
-    syncHeading();
+      if (leadSelect) {
+        const savedLead = localStorage.getItem(LEAD_KEY);
+        if (savedLead && leadSelect.querySelector(`option[value="${savedLead}"]`)) {
+          leadSelect.value = savedLead;
+        }
+        syncHeading();
 
-    leadSelect.addEventListener('change', () => {
-      localStorage.setItem(LEAD_KEY, leadSelect.value);
-      syncHeading();
-    });
-  }
+        leadSelect.addEventListener('change', () => {
+          localStorage.setItem(LEAD_KEY, leadSelect.value);
+          syncHeading();
+        });
+      }
 
-  if (soundSelect) {
-    const savedSound = localStorage.getItem(SOUND_KEY);
-    if (savedSound && soundSelect.querySelector(`option[value="${savedSound}"]`)) {
-      soundSelect.value = savedSound;
-    }
-    soundSelect.addEventListener('change', () => {
-      localStorage.setItem(SOUND_KEY, soundSelect.value);
-    });
-  }
+      if (soundSelect) {
+        const savedSound = localStorage.getItem(SOUND_KEY);
+        if (savedSound && soundSelect.querySelector(`option[value="${savedSound}"]`)) {
+          soundSelect.value = savedSound;
+        }
+        soundSelect.addEventListener('change', () => {
+          localStorage.setItem(SOUND_KEY, soundSelect.value);
+        });
+      }
 
-  if (volumeSlider) {
-    const savedVol = localStorage.getItem(VOL_KEY);
-    if (savedVol !== null) {
-      volumeSlider.value = savedVol;
-    }
-    volumeSlider.addEventListener('input', () => {
-      localStorage.setItem(VOL_KEY, volumeSlider.value);
-    });
-  }
-})();
+      if (volumeSlider) {
+        const savedVol = localStorage.getItem(VOL_KEY);
+        if (savedVol !== null) {
+          volumeSlider.value = savedVol;
+        }
+        volumeSlider.addEventListener('input', () => {
+          localStorage.setItem(VOL_KEY, volumeSlider.value);
+        });
+      }
+    })();
   </script>
 </body>
 </html>
