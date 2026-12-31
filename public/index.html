@@ -89,6 +89,80 @@
       font-weight: 900;
       box-shadow: 0 0 22px -6px rgba(251, 191, 36, 0.65);
     }
+    /* === SADECE MOBİL (768px ve altı) — MASAÜSTÜNÜ ETKİLEMEZ === */
+  @media (max-width: 768px) {
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    header > div {
+      gap: 8px;
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    header nav {
+      flex: 1 1 100%;
+      order: 3;
+      justify-content: flex-start;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    header nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    #gbPricesSection,
+    #panelPus > .glass,
+    #panelAlarm > .glass,
+    #panelTax > .glass {
+      padding: 12px;
+    }
+
+    #gbPricesSection table {
+      min-width: 560px;
+      height: auto;
+    }
+
+    #gbMatrixHead th:first-child,
+    #gbMatrixBody td:first-child {
+      min-width: 112px;
+      max-width: 124px;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    #gbMatrixBody td:first-child img {
+      max-width: 96px;
+      height: 22px;
+    }
+
+    #gbMatrixHead th,
+    #gbMatrixBody td {
+      padding-top: 8px;
+      padding-bottom: 8px;
+      font-size: 12px;
+    }
+
+    #panelPus .grid-cols-3 {
+      grid-template-columns: 1fr;
+    }
+
+    #panelAlarm .flex.flex-wrap.items-center.gap-1\.5 {
+      gap: 6px;
+    }
+
+    #panelAlarm #volumeSlider {
+      width: 68px;
+    }
+
+    input, select, textarea {
+      font-size: 16px;
+    }
+  }
   </style>
 </head>
 <body class="flex flex-col xl:min-h-dvh">
