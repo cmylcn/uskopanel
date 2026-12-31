@@ -195,43 +195,50 @@
         display: none !important;
       }
 
-      #panelGb {
-        min-height: calc(100dvh - 108px);
-      }
-
+      #panelGb,
       #panelGb #gbPricesSection {
-        min-height: calc(100dvh - 108px);
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100dvh - 104px);
       }
 
       #panelGb .overflow-x-auto.overflow-y-auto {
         flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
       }
 
       #panelGb table {
+        flex: 1 1 auto;
+        height: 100%;
+      }
+
+      #panelGb #gbMatrixBody {
         height: 100%;
       }
 
       #panelGb #gbMatrixBody tr {
-        height: auto;
+        height: calc(100% / 8);
       }
 
       #panelGb #gbMatrixBody td:first-child {
-        min-width: 176px;
-        padding-top: 10px;
-        padding-bottom: 10px;
+        min-width: 184px;
+        padding-top: 8px;
+        padding-bottom: 8px;
         vertical-align: middle;
       }
 
       #panelGb #gbMatrixBody td:first-child img {
-        height: 30px;
-        max-width: 148px;
+        height: 32px;
         width: auto;
+        max-width: 152px;
         object-fit: contain;
+        flex-shrink: 0;
       }
 
       #panelGb #gbMatrixBody td[data-srv] {
-        padding-top: 12px;
-        padding-bottom: 12px;
+        padding-top: 8px;
+        padding-bottom: 8px;
         vertical-align: middle;
       }
     }
@@ -1075,7 +1082,7 @@
           const safeName = escapeAttr(siteName);
           const logoSrc = getSiteLogo(siteName);
           const labelHtml = logoSrc
-            ? `<img src="${logoSrc}" alt="${safeName}" loading="lazy" class="h-7 sm:h-8 w-auto max-w-[144px] object-contain" onerror="var s=document.createElement('span');s.textContent=this.alt;this.replaceWith(s)" />`
+            ? `<img src="${logoSrc}" alt="${safeName}" loading="lazy" class="h-7 sm:h-8 w-auto max-w-[152px] object-contain shrink-0" onerror="var s=document.createElement('span');s.textContent=this.alt;this.replaceWith(s)" />`
             : `<span>${safeName}</span>`;
 
           const siteCell = href
