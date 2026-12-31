@@ -184,15 +184,34 @@
     }
   }
     #gbMobileServerJump { display: none; }
-   @media (min-width: 769px) {
+  @media (min-width: 769px) {
       #gbMobileServerJump { display: none !important; }
 
-      #panelGb .overflow-x-auto.overflow-y-auto table {
+      #panelGb {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 170px);
+      }
+
+      #panelGb .overflow-x-auto.overflow-y-auto,
+      #panelGb .overflow-x-auto {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #panelGb .overflow-x-auto.overflow-y-auto table,
+      #panelGb .overflow-x-auto table {
+        flex: 1 1 auto;
+        height: 100%;
+      }
+
+      #panelGb #gbMatrixBody {
         height: 100%;
       }
 
       #panelGb #gbMatrixBody tr {
-        height: 100%;
+        height: calc(100% / 8);
       }
 
       #panelGb #gbMatrixBody td:first-child,
