@@ -162,7 +162,19 @@
     input, select, textarea {
       font-size: 16px;
     }
+    #gbMobileServerJump {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    #gbMobileServerJump::-webkit-scrollbar {
+      display: none;
+    }
   }
+    #gbMobileServerJump { display: none; }
   </style>
 </head>
 <body class="flex flex-col xl:min-h-dvh">
@@ -1045,8 +1057,41 @@ const SITE_LOGOS = {
         });
 
         syncGbPriceForServer(servers, activeServer);
+        renderMobileJump(cols, activeServer);
       };
+const renderMobileJump = (cols, chosen) => {
+        const tableBox = head?.parentElement?.parentElement;
+        if (!tableBox?.parentElement) return;
 
+        let bar = document.getElementById('gbMobileServerJump');
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.id = 'gbMobileServerJump';
+          tableBox.parentElement.insertBefore(bar, tableBox);
+        }
+
+        bar.innerHTML = cols.map(srv => {
+          const active = srv === chosen;
+          return `<button type="button" data-jump-srv="${escapeAttr(srv)}" class="shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-extrabold transition ${
+            active ? 'bg-amber-400 text-slate-950' : 'bg-slate-900/90 text-cyan-200 ring-1 ring-white/15'
+          }">${escapeAttr(srv)}</button>`;
+        }).join('');
+
+        bar.onclick = e => {
+          const btn = e.target.closest('[data-jump-srv]');
+          if (!btn) return;
+          const srv = btn.getAttribute('data-jump-srv');
+          activeServer = srv;
+          if (select) select.value = srv;
+          if (pusSelect) pusSelect.value = srv;
+          syncGbPriceForServer(cachedData?.servers, srv);
+          renderMatrix(srv);
+          const th = Array.from(head.querySelectorAll('th[colspan="2"]')).find(
+            el => el.textContent.toLowerCase().includes(srv.toLowerCase())
+          );
+          th?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        };
+      };
       async function loadGb() {
         try {
           let res;
