@@ -163,23 +163,6 @@
       font-size: 16px;
     }
   }
-    header { overflow-x: clip; }
-    header > div { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
-    header > div > div:last-child { flex: 1 1 auto; justify-content: flex-end; gap: 6px; }
-    header nav {
-      flex: 0 0 100%; width: 100%; min-width: 0; order: 3;
-      justify-content: flex-start; overflow-x: auto;
-      -webkit-overflow-scrolling: touch; padding: 2px 2px 4px; scrollbar-width: none;
-    }
-    header nav::-webkit-scrollbar { display: none; }
-    header nav .nav-tab { flex: 0 0 auto; white-space: nowrap; padding: 6px 10px; font-size: 11px; }
-    #gbMobileServerJump {
-      display: flex; gap: 6px; overflow-x: auto;
-      -webkit-overflow-scrolling: touch; padding-bottom: 4px; scrollbar-width: none;
-    }
-    #gbMobileServerJump::-webkit-scrollbar { display: none; }
-  }
-  #gbMobileServerJump { display: none; }
   </style>
 </head>
 <body class="flex flex-col xl:min-h-dvh">
@@ -1062,40 +1045,7 @@ const SITE_LOGOS = {
         });
 
         syncGbPriceForServer(servers, activeServer);
-        renderMobileJump(cols, activeServer);
       };
-      const renderMobileJump = (cols, chosen) => {
-     let bar = document.getElementById('gbMobileServerJump');
-     const tableBox = head?.parentElement?.parentElement;
-     if (!bar && tableBox?.parentElement) {
-       bar = document.createElement('div');
-       bar.id = 'gbMobileServerJump';
-       tableBox.parentElement.insertBefore(bar, tableBox);
-     }
-     if (!bar) return;
-
-     bar.innerHTML = cols.map(srv => {
-       const active = srv === chosen;
-       return `<button type="button" data-jump-srv="${escapeAttr(srv)}" class="shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-extrabold transition ${
-         active ? 'bg-amber-400 text-slate-950' : 'bg-slate-900/90 text-cyan-200 ring-1 ring-white/15'
-       }">${escapeAttr(srv)}</button>`;
-     }).join('');
-
-     bar.querySelectorAll('[data-jump-srv]').forEach(btn => {
-       btn.addEventListener('click', () => {
-         const srv = btn.getAttribute('data-jump-srv');
-         activeServer = srv;
-         if (select) select.value = srv;
-         if (pusSelect) pusSelect.value = srv;
-         syncGbPriceForServer(cachedData?.servers, srv);
-         renderMatrix(srv);
-         const th = Array.from(head.querySelectorAll('th[colspan="2"]')).find(
-           el => el.textContent.toLowerCase().includes(srv.toLowerCase())
-         );
-         th?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-       });
-     });
-   };
 
       async function loadGb() {
         try {
