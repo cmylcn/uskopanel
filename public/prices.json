@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01T16:50:10Z",
-  "syncedAt": "2027-01-01T16:50:39.618Z",
+  "updatedAt": "2027-01-01T16:58:19Z",
+  "syncedAt": "2027-01-01T16:58:40.114Z",
   "servers": {
     "Atlas": {
       "unit": "1 GB (100M)",
@@ -9,14 +9,14 @@
         "label": "SonTeklif",
         "price": 1250,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "bestSell": {
         "site": "kopazar",
         "label": "Kopazar",
         "price": 1100,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "offers": [
         {
@@ -29,8 +29,8 @@
         {
           "site": "bynogame",
           "label": "ByNoGame",
-          "buy": 1270,
-          "sell": 1050,
+          "buy": 1250,
+          "sell": 1080,
           "stale": false
         },
         {
@@ -50,7 +50,7 @@
         {
           "site": "oyuneks",
           "label": "Oyuneks",
-          "buy": 1280,
+          "buy": 1250,
           "sell": 1100,
           "stale": false
         },
@@ -84,21 +84,21 @@
         "label": "SonTeklif",
         "price": 1380,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "bestSell": {
-        "site": "kopazar",
-        "label": "Kopazar",
-        "price": 1250,
+        "site": "oyuneks",
+        "label": "Oyuneks",
+        "price": 1260,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "offers": [
         {
           "site": "romaelit",
           "label": "RomaElit",
           "buy": 1380,
-          "sell": 1250,
+          "sell": 1260,
           "stale": false
         },
         {
@@ -119,7 +119,7 @@
           "site": "kopazar",
           "label": "Kopazar",
           "buy": 1400,
-          "sell": 1250,
+          "sell": 1200,
           "stale": false
         },
         {
@@ -133,7 +133,7 @@
           "site": "oyuneks",
           "label": "Oyuneks",
           "buy": 1380,
-          "sell": 1250,
+          "sell": 1260,
           "stale": false
         },
         {
@@ -166,14 +166,14 @@
         "label": "SonTeklif",
         "price": 1100,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "bestSell": {
         "site": "bynogame",
         "label": "ByNoGame",
         "price": 1030,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "offers": [
         {
@@ -241,14 +241,14 @@
         "label": "Klasgame",
         "price": 1580,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 1450,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "offers": [
         {
@@ -283,7 +283,7 @@
           "site": "oyuneks",
           "label": "Oyuneks",
           "buy": 1580,
-          "sell": 1420,
+          "sell": 1430,
           "stale": false
         },
         {
@@ -316,14 +316,14 @@
         "label": "Kopazar",
         "price": 240,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 227,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "offers": [
         {
@@ -391,14 +391,14 @@
         "label": "Klasgame",
         "price": 235,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 230,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "offers": [
         {
@@ -466,14 +466,14 @@
         "label": "SonTeklif",
         "price": 355,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 340,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "offers": [
         {
@@ -541,14 +541,14 @@
         "label": "Klasgame",
         "price": 239,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 230,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "offers": [
         {
@@ -616,14 +616,14 @@
         "label": "SonTeklif",
         "price": 320,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "bestSell": {
         "site": "sonteklif",
         "label": "SonTeklif",
         "price": 305,
         "stale": false,
-        "at": "2027-01-01T16:50:10Z"
+        "at": "2027-01-01T16:58:19Z"
       },
       "offers": [
         {
