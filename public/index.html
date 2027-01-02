@@ -2,14 +2,13 @@
 <html lang="tr" class="dark">
 <head>
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SENEN06QWH"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-SENEN06QWH');
-</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SENEN06QWH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SENEN06QWH');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>USKOPANEL — Neon KO Suite</title>
@@ -21,44 +20,93 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-0: #05070e;
-      --card: rgba(14, 20, 38, 0.72);
-      --border: rgba(255, 255, 255, 0.11);
+      --bg-0: #04060d;
+      --bg-1: #090e1c;
+      --card: rgba(11, 17, 33, 0.76);
+      --card-strong: rgba(8, 13, 26, 0.9);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hi: rgba(251, 191, 36, 0.32);
     }
+
     *, *::before, *::after { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: 'Outfit', system-ui, sans-serif;
       color: #f8fafc;
-      background:
-        radial-gradient(780px 420px at 8% -6%, rgba(251, 191, 36, 0.24), transparent 58%),
-        radial-gradient(760px 460px at 92% 4%, rgba(34, 211, 238, 0.22), transparent 58%),
-        radial-gradient(640px 420px at 52% 108%, rgba(168, 85, 247, 0.18), transparent 60%),
-        var(--bg-0);
+      background-color: var(--bg-0);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        radial-gradient(900px 480px at 8% -8%, rgba(251, 191, 36, 0.22), transparent 58%),
+        radial-gradient(820px 500px at 94% 2%, rgba(34, 211, 238, 0.20), transparent 58%),
+        radial-gradient(720px 460px at 50% 108%, rgba(168, 85, 247, 0.18), transparent 60%);
+      background-size: 44px 44px, 44px 44px, auto, auto, auto;
+      background-attachment: fixed;
       min-height: 100dvh;
       overflow-x: hidden;
     }
-    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-    .glass {
-      background: var(--card);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      box-shadow: 0 18px 45px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255,255,255,0.08);
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
     }
-    .glow-amber { box-shadow: 0 0 28px -6px rgba(251, 191, 36, 0.45); }
+
+    .glass {
+      position: relative;
+      background: linear-gradient(180deg, rgba(16, 24, 46, 0.80) 0%, rgba(9, 14, 28, 0.84) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      box-shadow:
+        0 24px 55px -26px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+
+    .panel-surface {
+      background: linear-gradient(180deg, rgba(11, 17, 34, 0.72) 0%, rgba(6, 10, 22, 0.82) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .glow-amber {
+      box-shadow: 0 0 28px -6px rgba(251, 191, 36, 0.55);
+    }
+
     .grad-text {
-      background: linear-gradient(90deg, #fde047 0%, #fb923c 42%, #22d3ee 100%);
+      background: linear-gradient(90deg, #fde047 0%, #fb923c 44%, #22d3ee 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.88); }
+    }
+    .live-dot {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    [data-panel]:not(.hidden) {
+      animation: panelIn 0.22s ease-out;
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.25); border-radius: 999px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.35); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.35), rgba(34, 211, 238, 0.35));
+      border-radius: 999px;
+    }
 
     .side-ad-rail {
       position: fixed;
-      top: 64px;
-      bottom: 12px;
-      width: 136px;
+      top: 72px;
+      bottom: 14px;
+      width: 142px;
       z-index: 20;
       display: none;
     }
@@ -68,29 +116,51 @@
         flex-direction: column;
         justify-content: space-between;
       }
-      .side-ad-left { left: 10px; }
-      .side-ad-right { right: 10px; }
+      .side-ad-left { left: 12px; }
+      .side-ad-right { right: 12px; }
+    }
+
+    .nav-shell {
+      background: rgba(8, 12, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .nav-tab {
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid transparent;
+      background: transparent;
       color: #cbd5e1;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
     }
     .nav-tab:hover {
-      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(255, 255, 255, 0.06);
       color: #fef08a;
     }
     .nav-tab[aria-selected="true"] {
-      border-color: transparent;
+      border-color: rgba(253, 224, 71, 0.45);
       background: linear-gradient(90deg, #fbbf24 0%, #f97316 100%);
       color: #05070e;
       font-weight: 900;
-      box-shadow: 0 0 22px -6px rgba(251, 191, 36, 0.65);
+      box-shadow: 0 6px 22px -6px rgba(251, 191, 36, 0.7);
     }
 
-    /* === SADECE MOBİL (768px ve altı) — MASAÜSTÜNÜ ETKİLEMEZ === */
+    .field-card {
+      background: rgba(5, 9, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .field-card:focus-within {
+      background: rgba(9, 14, 30, 0.94);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.12);
+    }
+
+    /* Sayı input oklarını sadeleştir */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      opacity: 0.35;
+    }
+
+    /* === SADECE MOBİL (768px ve altı) === */
     @media (max-width: 768px) {
       html, body {
         overflow-x: clip;
@@ -117,7 +187,7 @@
         justify-content: flex-start !important;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        padding-bottom: 2px;
+        padding: 4px;
         scrollbar-width: none;
       }
       header nav::-webkit-scrollbar {
@@ -199,7 +269,7 @@
       #panelGb #gbPricesSection {
         display: flex;
         flex-direction: column;
-        min-height: calc(100dvh - 104px);
+        min-height: calc(100dvh - 108px);
       }
 
       #panelGb .overflow-x-auto.overflow-y-auto {
@@ -242,181 +312,33 @@
         vertical-align: middle;
       }
     }
-
-/* =========================================================
-   USKOPANEL — MODERN UI LAYER
-   Visual refresh only: existing IDs, data hooks and JS logic
-   are intentionally preserved.
-   ========================================================= */
-:root{
-  --bg-0:#080b13;--card:rgba(17,24,39,.78);--border:rgba(148,163,184,.16);
-  --accent:#f5b942;--accent2:#fb7b42;--cyan:#42d5e8;
-  --muted:#94a3b8;--surface:#0c1220;
-}
-html{scroll-behavior:smooth}
-body{
-  color:#edf2fb;
-  background:
-    radial-gradient(900px 520px at 7% -12%,rgba(245,185,66,.13),transparent 62%),
-    radial-gradient(850px 520px at 100% 0%,rgba(49,190,220,.12),transparent 60%),
-    radial-gradient(700px 500px at 55% 110%,rgba(120,87,220,.10),transparent 65%),
-    #080b13;
-  letter-spacing:.005em;
-}
-body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.15;
-  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-  background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 85%);
-}
-header{
-  background:rgba(8,11,19,.82)!important;
-  border-bottom:1px solid rgba(148,163,184,.13)!important;
-  box-shadow:0 12px 40px rgba(0,0,0,.22);
-}
-header>div{max-width:1680px!important;padding-top:13px!important;padding-bottom:13px!important;gap:16px!important}
-#brandHomeLink>div:first-child{
-  width:42px!important;height:42px!important;border-radius:14px!important;
-  box-shadow:0 0 0 5px rgba(245,185,66,.07),0 8px 28px rgba(245,145,45,.22)!important;
-}
-#brandHomeLink .text-sm{font-size:15px;letter-spacing:.12em}
-#brandSubtitle{font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-.nav-tab{
-  border-radius:12px!important;padding:10px 15px!important;
-  background:rgba(20,29,45,.72)!important;border-color:rgba(148,163,184,.14)!important;
-  font-size:11px!important;letter-spacing:.045em!important;
-}
-.nav-tab:hover{transform:translateY(-1px);background:rgba(34,45,65,.9)!important}
-.nav-tab[aria-selected="true"]{
-  background:linear-gradient(135deg,#f6c65b,#f28a43)!important;color:#17130b!important;
-  box-shadow:0 7px 24px rgba(245,158,54,.22)!important;
-}
-#tsiClock{font-size:13px!important}
-#loginBtn{
-  padding:10px 16px!important;border-radius:12px!important;
-  box-shadow:0 7px 20px rgba(245,158,11,.16);letter-spacing:.02em;
-}
-main{max-width:1500px!important;gap:18px!important;padding:22px 20px 34px!important}
-.glass{
-  background:linear-gradient(145deg,rgba(20,29,46,.88),rgba(12,18,31,.88))!important;
-  border:1px solid rgba(148,163,184,.15)!important;
-  border-radius:22px!important;backdrop-filter:blur(22px)!important;
-  box-shadow:0 24px 70px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.045)!important;
-}
-#gbPricesSection,#panelPus>.glass,#panelAlarm>.glass,#panelTax>.glass{padding:22px!important}
-#gbHeading,#alarmHeading,#taxHeading{font-size:15px!important;letter-spacing:.075em!important}
-#gbSyncMeta{display:inline-flex;margin-top:7px;padding:5px 9px;border:1px solid rgba(52,211,153,.16);border-radius:8px;background:rgba(16,185,129,.07);color:#9ca3af}
-#gbMatrixFilters{gap:7px!important}
-.gb-filter-btn{
-  padding:8px 12px!important;border-radius:9px!important;transition:.2s ease;
-}
-.gb-filter-btn:hover{transform:translateY(-1px)}
-#gbPricesSection .overflow-x-auto{
-  border-radius:15px!important;border-color:rgba(148,163,184,.14)!important;
-  background:rgba(5,9,17,.62)!important;
-  scrollbar-color:rgba(148,163,184,.35) transparent;
-}
-#gbMatrixHead{background:#111a2a!important}
-#gbMatrixHead th{border-color:rgba(148,163,184,.12)!important}
-#gbMatrixBody tr{transition:background .18s ease}
-#gbMatrixBody tr:hover{background:rgba(255,255,255,.035)!important}
-#gbMatrixBody td{border-color:rgba(148,163,184,.10)!important}
-#gbMatrixBody td[data-srv]{transition:background .15s ease,color .15s ease}
-#gbMatrixBody td[data-srv]:hover{background:rgba(245,185,66,.13)!important;color:#fff!important}
-#gbMatrixBody td:first-child{background:rgba(9,14,24,.97)!important}
-#gbPricesSection>div:last-child{padding-top:3px}
-#gbSelectedServerBadge{border:1px solid rgba(66,213,232,.18);background:rgba(66,213,232,.07)!important;padding:6px 10px!important;border-radius:9px!important}
-#panelPus .rounded-2xl.border,#panelAlarm .rounded-xl.border,#panelTax .rounded-xl.border{
-  border-color:rgba(148,163,184,.14)!important;border-radius:15px!important;
-  background:rgba(7,12,22,.52)!important;
-}
-#panelPus h2{letter-spacing:.09em!important}
-#panelPus input,#panelTax input,#authModal input{
-  color:#f8fafc!important;caret-color:#f5b942;
-}
-#panelPus input:focus,#panelTax input:focus,#authModal input:focus{outline:none}
-#panelPus label:focus-within,#panelTax label:focus-within,#authModal label:focus-within{
-  border-color:rgba(245,185,66,.6)!important;box-shadow:0 0 0 3px rgba(245,185,66,.07);
-}
-#pusCenterBadge{border-radius:9px!important;letter-spacing:.08em}
-#pusServerSelect,#leadSelect,#soundSelect,#gbServerSelect{
-  border-radius:10px!important;background-color:#0b1220!important;
-  border-color:rgba(148,163,184,.2)!important;padding:9px 11px!important;
-}
-#kcPresets button{padding:8px 13px!important;border-radius:9px!important}
-#eventList>div{
-  border-radius:15px!important;padding:15px!important;
-  border-color:rgba(148,163,184,.15)!important;
-  background:linear-gradient(135deg,rgba(13,21,35,.88),rgba(9,14,25,.88))!important;
-  transition:transform .2s ease,border-color .2s ease,background .2s ease;
-}
-#eventList>div:hover{transform:translateY(-2px);border-color:rgba(66,213,232,.35)!important;background:rgba(16,27,44,.95)!important}
-#panelAlarm button,#panelAlarm select{border-radius:10px!important}
-#panelAlarm button{transition:transform .16s ease,filter .16s ease}
-#panelAlarm button:hover{transform:translateY(-1px);filter:brightness(1.08)}
-#volumeSlider{accent-color:#f5b942}
-#panelTax .grid{gap:14px!important}
-#panelTax input{border-radius:10px!important}
-#authModal{background:rgba(2,5,11,.78)!important}
-#authModal>.glass{border-radius:22px!important;padding:25px!important;box-shadow:0 30px 100px rgba(0,0,0,.55)!important}
-#authSubmitBtn{padding:13px!important;border-radius:12px!important;letter-spacing:.04em}
-#closeAuthBtn{width:32px;height:32px;background:rgba(255,255,255,.05)}
-.side-ad-rail{border-radius:18px!important;background:rgba(13,19,31,.9)!important}
-button,select{cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
-  outline:2px solid rgba(66,213,232,.8)!important;outline-offset:3px;
-}
-::selection{background:rgba(245,185,66,.28);color:#fff}
-::-webkit-scrollbar{width:8px;height:8px}
-::-webkit-scrollbar-thumb{background:rgba(148,163,184,.28);border-radius:99px}
-::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,.45)}
-@media(max-width:768px){
-  header>div{padding:10px 12px!important;gap:10px!important}
-  header nav{padding:4px 1px 7px!important;gap:7px!important}
-  .nav-tab{padding:9px 12px!important;font-size:10px!important}
-  main{padding:12px 10px 24px!important;gap:12px!important}
-  #gbPricesSection,#panelPus>.glass,#panelAlarm>.glass,#panelTax>.glass{padding:14px!important;border-radius:17px!important}
-  #gbHeading{font-size:12px!important;line-height:1.5}
-  #gbPricesSection .overflow-x-auto{max-height:62dvh}
-  #panelPus .grid-cols-3{gap:8px!important}
-  #panelPus label,#panelPus .rounded-xl{padding:10px!important}
-  #panelAlarm>div>div:first-child{align-items:flex-start}
-  #eventList{gap:9px!important}
-  #panelTax .grid{gap:9px!important}
-  #authModal>.glass{padding:18px!important}
-}
-@media(min-width:769px){
-  main{min-height:calc(100dvh - 72px)}
-  #panelGb,#panelPus,#panelAlarm,#panelTax{min-height:calc(100dvh - 116px)!important}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-}
-
   </style>
 </head>
 <body class="flex flex-col xl:min-h-dvh">
-  <header class="sticky top-0 z-30 shrink-0 border-b border-white/10 bg-[#05070e]/85 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-2">
+  <header class="sticky top-0 z-30 shrink-0 border-b border-white/10 bg-[#04060d]/82 backdrop-blur-2xl">
+    <div class="h-[2px] w-full bg-gradient-to-r from-amber-400 via-orange-500 to-cyan-400 opacity-80"></div>
+    <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-2.5">
       <div class="flex items-center gap-2.5">
-        <a href="#gb" id="brandHomeLink" class="flex items-center gap-2.5 cursor-pointer" aria-label="Ana sayfa - USKOPANEL">
-          <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 via-orange-500 to-fuchsia-500 text-sm font-black text-slate-950 glow-amber">
+        <a href="#gb" id="brandHomeLink" class="group flex items-center gap-2.5 cursor-pointer" aria-label="Ana sayfa - USKOPANEL">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 via-orange-500 to-fuchsia-500 text-sm font-black text-slate-950 glow-amber transition group-hover:scale-105">
             UP
           </div>
           <div class="leading-tight">
             <div class="flex items-center gap-2">
-              <span class="text-sm font-black tracking-wide grad-text">USKOPANEL</span>
-              <span class="rounded-md bg-cyan-400/15 px-1.5 py-0.5 text-[10px] font-bold text-cyan-300 ring-1 ring-cyan-400/30">NEON</span>
+              <span class="text-[15px] font-black tracking-wide grad-text">USKOPANEL</span>
+              <span class="rounded-md bg-cyan-400/15 px-1.5 py-0.5 text-[10px] font-extrabold text-cyan-300 ring-1 ring-cyan-400/35">NEON</span>
             </div>
-            <span id="brandSubtitle" class="hidden text-[10px] text-slate-400 sm:inline">KC · GB · Pazar · TSİ Etkinlik</span>
+            <span id="brandSubtitle" class="hidden text-[10px] font-medium text-slate-400 sm:inline">KC · GB · Pazar · TSİ Etkinlik</span>
           </div>
         </a>
         <button id="langToggleBtn" type="button" aria-label="Dil değiştir / Switch language"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-slate-900/90 px-2.5 py-1.5 text-xs font-extrabold text-white transition hover:border-amber-400/60 hover:text-amber-200">
+          class="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-slate-900/85 px-2.5 py-1.5 text-xs font-extrabold text-white transition hover:border-amber-400/60 hover:bg-slate-800/90 hover:text-amber-200">
           <span id="langFlagSlot" class="inline-flex items-center"></span>
           <span id="langLabel" class="mono tracking-wide">TR</span>
         </button>
       </div>
-      <nav aria-label="Ana Kategoriler" class="flex flex-1 items-center justify-center gap-1.5 overflow-x-auto px-1">
+
+      <nav aria-label="Ana Kategoriler" class="nav-shell flex flex-1 max-w-[680px] items-center justify-center gap-1 rounded-2xl p-1 overflow-x-auto">
         <button id="tabGb" type="button" data-tab="gb" aria-selected="true" class="nav-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold tracking-wide">
           En Ucuz Gold Bar
         </button>
@@ -432,195 +354,217 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
       </nav>
 
       <div class="flex items-center gap-2">
-        <div class="flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3 py-1.5 text-sm">
-          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
-          <span id="tsiLabel" class="text-xs font-extrabold uppercase text-emerald-300/85">TSİ</span>
-          <span id="tsiClock" class="mono text-sm font-extrabold text-emerald-200">--:--:--</span>
+        <div class="flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3 py-1.5 text-sm shadow-[0_0_18px_-8px_rgba(52,211,153,0.75)]">
+          <span class="live-dot h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+          <span id="tsiLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300/90">TSİ</span>
+          <span id="tsiClock" class="mono text-sm font-extrabold text-emerald-100">--:--:--</span>
         </div>
-        <button id="loginBtn" type="button" class="rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-3.5 py-1.5 text-xs font-extrabold text-slate-950 transition hover:brightness-110">
+        <button id="loginBtn" type="button" class="rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-3.5 py-1.5 text-xs font-black text-slate-950 shadow-[0_6px_20px_-8px_rgba(251,191,36,0.85)] transition hover:brightness-110 active:scale-[0.98]">
           Giriş / Kayıt
         </button>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-3 p-3">
+  <main class="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-3 p-3 sm:p-4">
     <!-- 1. ENUCUZGB (MATRİS GÖRÜNÜM) -->
     <section id="panelGb" data-panel="gb" class="flex min-h-[72dvh] flex-1 flex-col">
-      <div id="gbPricesSection" class="glass flex min-h-0 flex-1 flex-col rounded-2xl p-4 space-y-3">
-        <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-          <div>
-            <h1 id="gbHeading" class="text-sm sm:text-base font-black uppercase tracking-wider text-amber-300">
-              Knight Online: En Ucuz GB Fiyatları (1 GB / 100M)
-            </h1>
-            <small id="gbSyncMeta" data-price="updated-at" class="text-[11px] text-slate-400">Yükleniyor...</small>
+      <div id="gbPricesSection" class="glass flex min-h-0 flex-1 flex-col rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+          <div class="flex items-center gap-3">
+            <div class="hidden sm:flex h-10 w-10 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-300 shadow-[0_0_20px_-6px_rgba(251,191,36,0.5)]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div>
+              <h1 id="gbHeading" class="text-sm sm:text-base font-black uppercase tracking-wider grad-text">
+                Knight Online: En Ucuz GB Fiyatları (1 GB / 100M)
+              </h1>
+              <small id="gbSyncMeta" data-price="updated-at" class="text-[11px] font-medium text-slate-400">Yükleniyor...</small>
+            </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5" id="gbMatrixFilters">
-            <button type="button" data-filter="all" class="gb-filter-btn rounded-lg bg-slate-900/80 px-2.5 py-1 text-[11px] font-bold text-slate-300 ring-1 ring-white/10">Tümü</button>
-            <button type="button" data-filter="new" class="gb-filter-btn rounded-lg bg-amber-400/20 px-2.5 py-1 text-[11px] font-bold text-amber-300 ring-1 ring-amber-400/40">Yeni</button>
-            <button type="button" data-filter="old" class="gb-filter-btn rounded-lg bg-slate-900/80 px-2.5 py-1 text-[11px] font-bold text-slate-300 ring-1 ring-white/10">Diğerleri</button>
+          <div class="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-slate-950/60 p-1" id="gbMatrixFilters">
+            <button type="button" data-filter="all" class="gb-filter-btn rounded-lg bg-slate-900/80 px-3 py-1.5 text-[11px] font-bold text-slate-300 ring-1 ring-white/10 transition hover:text-white">Tümü</button>
+            <button type="button" data-filter="new" class="gb-filter-btn rounded-lg bg-amber-400/20 px-3 py-1.5 text-[11px] font-extrabold text-amber-300 ring-1 ring-amber-400/40 transition">Yeni</button>
+            <button type="button" data-filter="old" class="gb-filter-btn rounded-lg bg-slate-900/80 px-3 py-1.5 text-[11px] font-bold text-slate-300 ring-1 ring-white/10 transition hover:text-white">Diğerleri</button>
             <select id="gbServerSelect" class="hidden"></select>
           </div>
         </div>
 
-        <div class="min-h-64 flex-1 overflow-x-auto overflow-y-auto rounded-xl border border-white/10 bg-slate-950/60">
+        <div class="min-h-64 flex-1 overflow-x-auto overflow-y-auto rounded-2xl border border-white/10 bg-slate-950/70 shadow-inner">
           <table class="w-full min-w-[960px] border-collapse text-left text-sm">
-            <thead id="gbMatrixHead" class="sticky top-0 z-20 bg-slate-900/95 text-xs uppercase tracking-wider text-slate-300"></thead>
-            <tbody id="gbMatrixBody" class="divide-y divide-white/10"></tbody>
+            <thead id="gbMatrixHead" class="sticky top-0 z-20 bg-slate-900/95 backdrop-blur-md text-xs uppercase tracking-wider text-slate-300"></thead>
+            <tbody id="gbMatrixBody" class="divide-y divide-white/[0.07]"></tbody>
           </table>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-          <div class="flex items-center gap-3">
-            <span class="inline-flex items-center gap-1.5"><i class="h-2 w-2 rounded-full bg-emerald-400"></i><span id="legendMinSell">En düşük satış</span></span>
-            <span class="inline-flex items-center gap-1.5"><i class="h-2 w-2 rounded-full bg-rose-400"></i><span id="legendMaxBuy">En yüksek alış</span></span>
-            <span id="gbSelectedServerBadge" class="rounded bg-white/5 px-2 py-0.5 font-bold text-cyan-300">Aktif: -</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.07] bg-slate-950/50 px-3.5 py-2 text-[11px] text-slate-400">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-300/90"><i class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></i><span id="legendMinSell">En düşük satış</span></span>
+            <span class="inline-flex items-center gap-1.5 font-semibold text-rose-300/90"><i class="h-2 w-2 rounded-full bg-rose-400 shadow-[0_0_8px_#fb7185]"></i><span id="legendMaxBuy">En yüksek alış</span></span>
+            <span id="gbSelectedServerBadge" class="rounded-lg bg-cyan-400/10 px-2.5 py-0.5 font-extrabold text-cyan-300 ring-1 ring-cyan-400/25">Aktif: -</span>
           </div>
-          <span id="gbClickHint">Bir hücreye tıklayınca PUS Hesaplayıcı o sunucuya geçer.</span>
+          <span id="gbClickHint" class="text-slate-400">Bir hücreye tıklayınca PUS Hesaplayıcı o sunucuya geçer.</span>
         </div>
       </div>
     </section>
 
     <!-- 2. PUS (SAYFA): ITEM KC KARŞILIĞI + 1 GB (100M) & DÖNÜŞÜM + POWER UP STORE -->
     <section id="panelPus" data-panel="pus" class="hidden min-h-[72dvh] flex-1 flex-col">
-      <div class="glass flex flex-1 flex-col space-y-3 rounded-2xl p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
-          <div class="flex items-center gap-2">
-            <span id="pusCenterBadge" class="rounded-lg bg-amber-400/15 px-2.5 py-1 text-xs font-black uppercase text-amber-300 ring-1 ring-amber-400/35">PUS Merkezi</span>
-            <span id="pusSubtitle" class="text-xs text-slate-400">Power Up Store · Dönüşüm · Item KC</span>
+      <div class="glass flex flex-1 flex-col space-y-4 rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="pusCenterBadge" class="rounded-xl bg-amber-400/15 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/35">PUS Merkezi</span>
+            <span id="pusSubtitle" class="text-xs font-medium text-slate-400">Power Up Store · Dönüşüm · Item KC</span>
           </div>
-          <div class="flex items-center gap-2">
-            <label id="pusServerLabel" for="pusServerSelect" class="text-xs font-bold text-slate-300">Sunucu:</label>
-            <select id="pusServerSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1 text-xs font-bold text-white outline-none"></select>
+          <div class="flex items-center gap-2 rounded-xl border border-white/10 bg-slate-950/70 px-3 py-1.5">
+            <label id="pusServerLabel" for="pusServerSelect" class="text-xs font-bold text-slate-400">Sunucu:</label>
+            <select id="pusServerSelect" class="bg-transparent text-xs font-extrabold text-amber-300 outline-none cursor-pointer"></select>
           </div>
         </div>
 
-        <div class="rounded-2xl border border-white/10 bg-slate-950/55 p-3.5">
-          <h2 id="itemKcTitle" class="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">Item KC Karşılığı</h2>
-          <div class="grid grid-cols-3 gap-2.5">
-            <label class="rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-fuchsia-400">
-              <span class="block text-[10px] text-slate-400">Item KC</span>
-              <input id="itemKcInput" type="number" min="0" value="400" class="mono w-full bg-transparent text-base font-bold text-white outline-none" />
+        <div class="panel-surface rounded-2xl p-4 sm:p-5">
+          <div class="mb-3 flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-fuchsia-400 shadow-[0_0_8px_#e879f9]"></span>
+            <h2 id="itemKcTitle" class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">Item KC Karşılığı</h2>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <label class="field-card rounded-2xl px-4 py-3 focus-within:border-fuchsia-400/80">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-fuchsia-300/80">Item KC</span>
+              <input id="itemKcInput" type="number" min="0" value="400" class="mono mt-0.5 w-full bg-transparent text-xl font-extrabold text-white outline-none" />
             </label>
-            <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
-              <div class="text-[10px] text-slate-400">TL</div>
-              <div id="itemTlOut" class="mono text-base font-extrabold text-white">240.00 TL</div>
+            <div class="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">TL</div>
+              <div id="itemTlOut" class="mono mt-0.5 text-xl font-black text-white">240.00 TL</div>
             </div>
-            <div class="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-2.5">
-              <div class="text-[10px] text-emerald-200">M / K</div>
-              <div id="itemMOut" class="mono text-base font-extrabold text-emerald-300">18.46 M</div>
+            <div class="rounded-2xl border border-emerald-400/35 bg-emerald-400/10 px-4 py-3 shadow-[0_0_24px_-12px_rgba(52,211,153,0.65)]">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-200">M / K</div>
+              <div id="itemMOut" class="mono mt-0.5 text-xl font-black text-emerald-300">18.46 M</div>
             </div>
           </div>
         </div>
 
-        <div class="rounded-2xl border border-white/10 bg-slate-950/55 p-3.5">
-          <div class="mb-2.5 flex items-center justify-between gap-2">
-            <h2 id="gbConvTitle" class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">1 GB (100M) &amp; Dönüşüm</h2>
-            <span id="mUnitBadge" data-price="m-tl" class="mono rounded-lg bg-cyan-400/15 px-2.5 py-1 text-[11px] font-bold text-cyan-200 ring-1 ring-cyan-400/35">
+        <div class="panel-surface rounded-2xl p-4 sm:p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+              <h2 id="gbConvTitle" class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">1 GB (100M) &amp; Dönüşüm</h2>
+            </div>
+            <span id="mUnitBadge" data-price="m-tl" class="mono rounded-xl bg-cyan-400/15 px-3 py-1 text-[11px] font-extrabold text-cyan-200 ring-1 ring-cyan-400/35">
               1M = 13.00 TL
             </span>
           </div>
-          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
-            <label class="flex items-center justify-between rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-cyan-400">
-              <span class="text-[11px] font-bold text-cyan-300">1 GB</span>
-              <input id="gbPriceInput" data-gb-price type="number" min="1" value="1300" class="mono w-24 bg-transparent text-right text-base font-bold text-white outline-none" />
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-4">
+            <label class="field-card flex items-center justify-between rounded-2xl px-4 py-3 focus-within:border-cyan-400/80">
+              <span class="text-xs font-extrabold text-cyan-300">1 GB</span>
+              <input id="gbPriceInput" data-gb-price type="number" min="1" value="1300" class="mono w-28 bg-transparent text-right text-lg font-extrabold text-white outline-none" />
             </label>
-            <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
-              <div class="text-[10px] text-slate-400">10M</div>
-              <div id="val10m" class="mono text-sm font-bold text-white">130.0 TL</div>
+            <div class="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">10M</div>
+              <div id="val10m" class="mono mt-0.5 text-base font-extrabold text-white">130.0 TL</div>
             </div>
-            <div class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
-              <div class="text-[10px] text-slate-400">100K</div>
-              <div id="val100k" class="mono text-sm font-bold text-white">1.30 TL</div>
+            <div class="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">100K</div>
+              <div id="val100k" class="mono mt-0.5 text-base font-extrabold text-white">1.30 TL</div>
             </div>
-            <div class="rounded-xl border border-amber-400/30 bg-amber-400/10 px-3.5 py-2.5">
-              <div class="text-[10px] text-amber-200">KC → M</div>
-              <div id="valKcToM" class="mono text-sm font-extrabold text-amber-300">18.46 M</div>
+            <div class="rounded-2xl border border-amber-400/35 bg-amber-400/10 px-4 py-3 shadow-[0_0_24px_-12px_rgba(251,191,36,0.65)]">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-200">KC → M</div>
+              <div id="valKcToM" class="mono mt-0.5 text-base font-black text-amber-300">18.46 M</div>
             </div>
           </div>
         </div>
 
-        <div class="rounded-2xl border border-white/10 bg-slate-950/55 p-3.5">
-          <div class="mb-2.5 flex items-center justify-between gap-2">
+        <div class="panel-surface rounded-2xl p-4 sm:p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
               <h2 id="pusTitle" class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Power Up Store</h2>
-              <span id="pusStatus" class="text-[11px] font-semibold text-emerald-300">Hazır</span>
+              <span id="pusStatus" class="rounded-lg bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-300 ring-1 ring-emerald-400/25">Hazır</span>
             </div>
-            <span id="kcUnitBadge" data-price="kc-tl" class="mono rounded-lg bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold text-amber-200 ring-1 ring-amber-400/35">
+            <span id="kcUnitBadge" data-price="kc-tl" class="mono rounded-xl bg-amber-400/15 px-3 py-1 text-[11px] font-extrabold text-amber-200 ring-1 ring-amber-400/35">
               1 KC = 0.6000 TL
             </span>
           </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <label class="rounded-xl border border-amber-400/25 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-amber-400">
-              <span id="kcInputLabel" class="block text-[10px] font-bold uppercase text-amber-300/80">Cash (KC)</span>
-              <input id="kcInput" type="number" min="1" value="400" class="mono mt-0.5 w-full bg-transparent text-lg font-bold text-white outline-none" />
+          <div class="grid grid-cols-2 gap-3">
+            <label class="field-card rounded-2xl border-amber-400/25 px-4 py-3 focus-within:border-amber-400">
+              <span id="kcInputLabel" class="block text-[10px] font-bold uppercase tracking-wider text-amber-300/85">Cash (KC)</span>
+              <input id="kcInput" type="number" min="1" value="400" class="mono mt-0.5 w-full bg-transparent text-xl font-extrabold text-white outline-none" />
             </label>
-            <label class="rounded-xl border border-cyan-400/25 bg-slate-950/70 px-3.5 py-2.5 focus-within:border-cyan-400">
-              <span id="tlInputLabel" class="block text-[10px] font-bold uppercase text-cyan-300/80">Karşılığı (TL)</span>
-              <input id="tlInput" type="number" min="0" step="0.01" value="240" class="mono mt-0.5 w-full bg-transparent text-lg font-bold text-white outline-none" />
+            <label class="field-card rounded-2xl border-cyan-400/25 px-4 py-3 focus-within:border-cyan-400">
+              <span id="tlInputLabel" class="block text-[10px] font-bold uppercase tracking-wider text-cyan-300/85">Karşılığı (TL)</span>
+              <input id="tlInput" type="number" min="0" step="0.01" value="240" class="mono mt-0.5 w-full bg-transparent text-xl font-extrabold text-white outline-none" />
             </label>
           </div>
-          <div id="kcPresets" class="mt-2.5 flex flex-wrap gap-1.5"></div>
+          <div id="kcPresets" class="mt-3.5 flex flex-wrap gap-2"></div>
         </div>
       </div>
     </section>
 
     <!-- 3. EVENTALARM -->
     <section id="panelAlarm" data-panel="alarm" class="hidden min-h-[72dvh] flex-1 flex-col">
-      <div class="glass flex flex-1 flex-col rounded-2xl p-4">
-        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 id="alarmHeading" class="text-sm font-extrabold uppercase tracking-wider text-cyan-300">Event Alarm (1DK)</h2>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <label id="leadLabel" for="leadSelect" class="text-[11px] font-bold text-amber-300 whitespace-nowrap drop-shadow-[0_0_8px_rgba(251,191,36,0.9)]">Etkinlikten kaç dk önce alarm çalsın:</label>
-            <select id="leadSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1.5 text-xs font-extrabold text-white outline-none">
+      <div class="glass flex flex-1 flex-col rounded-3xl p-4 sm:p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+          <div class="flex items-center gap-2.5">
+            <div class="hidden sm:flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 text-cyan-300">
+              <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <h2 id="alarmHeading" class="text-sm sm:text-base font-black uppercase tracking-wider text-cyan-300">Event Alarm (1DK)</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-slate-950/60 p-1.5">
+            <label id="leadLabel" for="leadSelect" class="px-1.5 text-[11px] font-bold text-amber-300 whitespace-nowrap drop-shadow-[0_0_8px_rgba(251,191,36,0.85)]">Etkinlikten kaç dk önce alarm çalsın:</label>
+            <select id="leadSelect" class="rounded-lg border border-white/15 bg-slate-900 px-2.5 py-1.5 text-xs font-extrabold text-white outline-none">
               <option value="1" selected>1 dk</option>
               <option value="3">3 dk</option>
               <option value="5">5 dk</option>
               <option value="10">10 dk</option>
             </select>
-            <button id="enableAllBtn" type="button" class="rounded-lg bg-emerald-400 px-2.5 py-1.5 text-xs font-extrabold text-slate-950 hover:brightness-110">Tümünü Aç</button>
-            <button id="disableAllBtn" type="button" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:bg-white/10">Kapat</button>
-            <select id="soundSelect" class="rounded-lg border border-white/15 bg-slate-950/80 px-2.5 py-1.5 text-xs font-extrabold text-white outline-none">
+            <button id="enableAllBtn" type="button" class="rounded-lg bg-emerald-400 px-2.5 py-1.5 text-xs font-black text-slate-950 transition hover:brightness-110">Tümünü Aç</button>
+            <button id="disableAllBtn" type="button" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-bold text-slate-200 transition hover:bg-white/10">Kapat</button>
+            <select id="soundSelect" class="rounded-lg border border-white/15 bg-slate-900 px-2.5 py-1.5 text-xs font-extrabold text-white outline-none">
               <option value="chime" selected>Çan</option>
               <option value="pulse">Bip</option>
               <option value="synth">Siren</option>
             </select>
-            <button id="testSoundBtn" type="button" class="rounded-lg border border-amber-400/40 bg-amber-400/15 px-2.5 py-1.5 text-xs font-bold text-amber-200 hover:bg-amber-400/25">Test</button>
-            <button id="permBtn" type="button" class="rounded-lg border border-cyan-400/40 bg-cyan-400/15 px-2.5 py-1.5 text-xs font-bold text-cyan-200 hover:bg-cyan-400/25">İzin</button>
-            <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.7" class="w-20 accent-amber-400" title="Ses" />
+            <button id="testSoundBtn" type="button" class="rounded-lg border border-amber-400/40 bg-amber-400/15 px-2.5 py-1.5 text-xs font-bold text-amber-200 transition hover:bg-amber-400/25">Test</button>
+            <button id="permBtn" type="button" class="rounded-lg border border-cyan-400/40 bg-cyan-400/15 px-2.5 py-1.5 text-xs font-bold text-cyan-200 transition hover:bg-cyan-400/25">İzin</button>
+            <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.7" class="mx-1 w-20 accent-amber-400" title="Ses" />
           </div>
         </div>
-        <div id="eventList" class="grid flex-1 grid-cols-1 gap-2.5 overflow-y-auto pr-1 md:grid-cols-2"></div>
+        <div id="eventList" class="grid flex-1 grid-cols-1 gap-3 overflow-y-auto pr-1 md:grid-cols-2"></div>
       </div>
     </section>
 
     <!-- 4. PAZAR KESİNTİ -->
     <section id="panelTax" data-panel="tax" class="hidden min-h-[72dvh] flex-1 flex-col">
-      <div class="glass rounded-2xl p-5">
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 id="taxHeading" class="text-sm font-extrabold uppercase tracking-wider text-amber-300">Pazar Kesinti Hesaplayıcı</h2>
-            <p id="taxSubtitle" class="text-xs text-slate-400">Coins girişine göre vergi sonrası net M ve aktif GB kuru üzerinden net TL.</p>
+      <div class="glass rounded-3xl p-5 sm:p-6">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="hidden sm:flex h-10 w-10 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-300">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+            </div>
+            <div>
+              <h2 id="taxHeading" class="text-sm sm:text-base font-black uppercase tracking-wider text-amber-300">Pazar Kesinti Hesaplayıcı</h2>
+              <p id="taxSubtitle" class="text-xs text-slate-400">Coins girişine göre vergi sonrası net M ve aktif GB kuru üzerinden net TL.</p>
+            </div>
           </div>
-          <div class="flex items-center gap-2 text-xs">
-            <span id="taxRateLabel" class="text-slate-400">Vergi %</span>
+          <div class="flex items-center gap-2 rounded-xl border border-amber-400/30 bg-slate-950/75 px-3 py-1.5 text-xs">
+            <span id="taxRateLabel" class="font-bold text-slate-300">Vergi %</span>
             <input id="marketTaxInput" type="number" min="0" max="50" step="0.5" value="3"
-              class="mono w-20 rounded-lg border border-white/15 bg-slate-950/70 px-2.5 py-1 text-center text-sm font-bold text-amber-300 outline-none" />
+              class="mono w-16 bg-transparent text-center text-sm font-black text-amber-300 outline-none" />
           </div>
         </div>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <label class="flex flex-col rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 focus-within:border-amber-400">
-            <span id="coinsLabel" class="text-[11px] font-bold uppercase text-slate-400">Coins</span>
-            <input id="marketCoinsInput" type="number" min="0" placeholder="Coins..." class="mono mt-1 w-full bg-transparent text-lg font-bold text-white outline-none" />
+        <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+          <label class="field-card flex flex-col rounded-2xl px-5 py-4 focus-within:border-amber-400">
+            <span id="coinsLabel" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Coins</span>
+            <input id="marketCoinsInput" type="number" min="0" placeholder="Coins..." class="mono mt-1.5 w-full bg-transparent text-2xl font-black text-white outline-none" />
           </label>
-          <div class="rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-3">
-            <div id="netMLabel" class="text-[11px] text-emerald-200/80">Net M</div>
-            <div id="marketNetM" class="mono mt-1 text-xl font-extrabold text-emerald-300">0.00 M</div>
+          <div class="rounded-2xl border border-emerald-400/35 bg-emerald-400/10 px-5 py-4 shadow-[0_0_24px_-12px_rgba(52,211,153,0.65)]">
+            <div id="netMLabel" class="text-[11px] font-bold uppercase tracking-wider text-emerald-200/85">Net M</div>
+            <div id="marketNetM" class="mono mt-1.5 text-2xl font-black text-emerald-300">0.00 M</div>
           </div>
-          <div class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
-            <div id="netTlLabel" class="text-[11px] text-slate-400">Net TL</div>
-            <div id="marketNetTl" class="mono mt-1 text-xl font-extrabold text-white">0.00 TL</div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4">
+            <div id="netTlLabel" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Net TL</div>
+            <div id="marketNetTl" class="mono mt-1.5 text-2xl font-black text-white">0.00 TL</div>
           </div>
         </div>
       </div>
@@ -629,55 +573,55 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
     <!-- Sol ve Sağ Dikey Reklam / İş Birliği Alanları -->
     <aside class="side-ad-rail side-ad-left glass rounded-2xl p-3 text-center" aria-label="Sol Sponsor Alanı">
       <div class="space-y-2">
-        <span class="inline-block rounded bg-amber-400/15 px-2 py-0.5 text-[10px] font-black uppercase text-amber-300 ring-1 ring-amber-400/30">Sponsor</span>
+        <span class="inline-block rounded-lg bg-amber-400/15 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/35">Sponsor</span>
         <div data-i18n="adTitle" class="text-xs font-extrabold uppercase tracking-wider text-white">Reklam &amp; İş Birliği</div>
         <p data-i18n="adLeftDesc" class="text-[11px] leading-snug text-slate-400">Sol dikey banner, GB/KC vitrini veya sunucu sponsorluğu.</p>
       </div>
-      <div class="break-words rounded-xl border border-amber-400/40 bg-slate-950/70 px-2.5 py-2.5 text-[11px] font-extrabold leading-relaxed shadow-[0_0_18px_-4px_rgba(251,191,36,0.55)]">
+      <div class="break-words rounded-xl border border-amber-400/40 bg-slate-950/80 px-2.5 py-2.5 text-[11px] font-extrabold leading-relaxed shadow-[0_0_20px_-6px_rgba(251,191,36,0.6)]">
         <span data-i18n="adContact" class="grad-text">Reklam &amp; İletişim</span>
         <div class="mt-1 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.75)]">Mail : cmylcn33@gmail.com</div>
         <div class="mt-0.5 text-cyan-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.75)]">Discord : tricksterwashere</div>
       </div>
-      <div data-i18n="adSlotOpen" class="rounded-xl border border-white/10 bg-slate-950/60 px-2 py-2 text-[10px] text-slate-400">Dikey Alan · Açık</div>
+      <div data-i18n="adSlotOpen" class="rounded-xl border border-white/10 bg-slate-950/60 px-2 py-2 text-[10px] font-semibold text-slate-400">Dikey Alan · Açık</div>
     </aside>
 
     <aside class="side-ad-rail side-ad-right glass rounded-2xl p-3 text-center" aria-label="Sağ Sponsor Alanı">
       <div class="space-y-2">
-        <span class="inline-block rounded bg-cyan-400/15 px-2 py-0.5 text-[10px] font-black uppercase text-cyan-300 ring-1 ring-cyan-400/30">Partner</span>
+        <span class="inline-block rounded-lg bg-cyan-400/15 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-cyan-300 ring-1 ring-cyan-400/35">Partner</span>
         <div data-i18n="partnerTitle" class="text-xs font-extrabold uppercase tracking-wider text-white">Klan &amp; Yayın</div>
         <p data-i18n="adRightDesc" class="text-[11px] leading-snug text-slate-400">Sağ dikey banner, etkinlik duyurusu ve özel iş birliği.</p>
       </div>
-      <div class="break-words rounded-xl border border-cyan-400/40 bg-slate-950/70 px-2.5 py-2.5 text-[11px] font-extrabold leading-relaxed shadow-[0_0_18px_-4px_rgba(34,211,238,0.55)]">
+      <div class="break-words rounded-xl border border-cyan-400/40 bg-slate-950/80 px-2.5 py-2.5 text-[11px] font-extrabold leading-relaxed shadow-[0_0_20px_-6px_rgba(34,211,238,0.6)]">
         <span data-i18n="adContact" class="grad-text">Reklam &amp; İletişim</span>
         <div class="mt-1 text-cyan-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.75)]">Mail : cmylcn33@gmail.com</div>
         <div class="mt-0.5 text-fuchsia-300 drop-shadow-[0_0_8px_rgba(232,121,249,0.75)]">Discord : tricksterwashere</div>
       </div>
-      <div data-i18n="adSlotOpen" class="rounded-xl border border-white/10 bg-slate-950/60 px-2 py-2 text-[10px] text-slate-400">Dikey Alan · Açık</div>
+      <div data-i18n="adSlotOpen" class="rounded-xl border border-white/10 bg-slate-950/60 px-2 py-2 text-[10px] font-semibold text-slate-400">Dikey Alan · Açık</div>
     </aside>
   </main>
 
   <!-- AUTH MODAL -->
   <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-md">
-    <div class="glass w-full max-w-sm rounded-2xl p-5">
-      <div class="mb-3 flex items-center justify-between">
-        <div class="flex gap-1.5 rounded-xl bg-slate-950/70 p-1">
-          <button id="tabLogin" type="button" class="rounded-lg bg-amber-400 px-3 py-1 text-xs font-extrabold text-slate-950">Giriş</button>
-          <button id="tabRegister" type="button" class="rounded-lg px-3 py-1 text-xs font-bold text-slate-300 hover:text-white">Kayıt Ol</button>
+    <div class="glass w-full max-w-sm rounded-3xl p-5 sm:p-6">
+      <div class="mb-4 flex items-center justify-between">
+        <div class="flex gap-1.5 rounded-xl border border-white/10 bg-slate-950/80 p-1">
+          <button id="tabLogin" type="button" class="rounded-lg bg-amber-400 px-3.5 py-1.5 text-xs font-black text-slate-950">Giriş</button>
+          <button id="tabRegister" type="button" class="rounded-lg px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white">Kayıt Ol</button>
         </div>
-        <button id="closeAuthBtn" type="button" class="rounded-lg px-2 py-1 text-xs text-slate-400 hover:bg-white/10 hover:text-white">✕</button>
+        <button id="closeAuthBtn" type="button" class="rounded-xl border border-white/10 px-2.5 py-1 text-xs text-slate-400 transition hover:bg-white/10 hover:text-white">✕</button>
       </div>
-      <form id="authForm" class="space-y-2.5">
-        <label class="block rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 focus-within:border-amber-400">
-          <span id="authUserLabel" class="block text-[10px] font-bold uppercase text-slate-400">E-posta veya Kullanıcı Adı</span>
-          <input id="authUser" type="text" required placeholder="oyuncu@mail.com veya Kullanıcı Adı" class="mt-0.5 w-full bg-transparent text-sm text-white outline-none" />
+      <form id="authForm" class="space-y-3">
+        <label class="field-card block rounded-2xl px-3.5 py-2.5 focus-within:border-amber-400">
+          <span id="authUserLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">E-posta veya Kullanıcı Adı</span>
+          <input id="authUser" type="text" required placeholder="oyuncu@mail.com veya Kullanıcı Adı" class="mt-0.5 w-full bg-transparent text-sm font-medium text-white outline-none" />
         </label>
-        <label class="block rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 focus-within:border-cyan-400">
-          <span id="authPassLabel" class="block text-[10px] font-bold uppercase text-slate-400">Şifre</span>
-          <input id="authPass" type="password" required placeholder="en az 6 karakter" class="mt-0.5 w-full bg-transparent text-sm text-white outline-none" />
+        <label class="field-card block rounded-2xl px-3.5 py-2.5 focus-within:border-cyan-400">
+          <span id="authPassLabel" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Şifre</span>
+          <input id="authPass" type="password" required placeholder="en az 6 karakter" class="mt-0.5 w-full bg-transparent text-sm font-medium text-white outline-none" />
         </label>
-        <p id="authMsg" class="hidden text-xs font-semibold text-emerald-300"></p>
-        <p id="authErr" class="hidden text-xs font-semibold text-rose-400"></p>
-        <button id="authSubmitBtn" type="submit" class="w-full rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 py-2.5 text-xs font-black text-slate-950 hover:brightness-110">
+        <p id="authMsg" class="hidden rounded-xl border border-emerald-400/25 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-300"></p>
+        <p id="authErr" class="hidden rounded-xl border border-rose-400/25 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-300"></p>
+        <button id="authSubmitBtn" type="submit" class="w-full rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 py-3 text-xs font-black uppercase tracking-wider text-slate-950 shadow-[0_8px_24px_-10px_rgba(251,191,36,0.85)] transition hover:brightness-110">
           Giriş Yap
         </button>
       </form>
@@ -889,7 +833,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
       localStorage.setItem('usko_lang', currentLang);
       document.documentElement.lang = t().htmlLang;
 
-      // Aktif dili ve bayrağını göster; tıklayınca diğer dile geçer
       const nextLang = currentLang === 'tr' ? 'en' : 'tr';
       $('langFlagSlot').innerHTML = FLAG_SVG[nextLang];
       $('langLabel').textContent = nextLang.toUpperCase();
@@ -988,7 +931,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
       b.type = 'button';
       b.textContent = `${kc}`;
       b.dataset.kc = kc;
-      b.className = 'kc-preset mono rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-bold text-slate-300 transition hover:border-amber-400/60 hover:text-amber-200';
+      b.className = 'kc-preset mono rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-bold text-slate-300 transition hover:border-amber-400/60 hover:text-amber-200';
       b.onclick = () => {
         const unit = (Number($('tlInput').value) || 0) / Math.max(1, Number($('kcInput').value) || 1);
         $('kcInput').value = kc;
@@ -1009,7 +952,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 
       const ok = kc > 0 && tl >= 0;
       $('pusStatus').textContent = ok ? t().pusReady : t().pusMissing;
-      $('pusStatus').className = ok ? 'text-[11px] font-semibold text-emerald-300' : 'text-[11px] font-bold text-rose-400';
+      $('pusStatus').className = ok
+        ? 'rounded-lg bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-300 ring-1 ring-emerald-400/25'
+        : 'rounded-lg bg-rose-500/15 px-2 py-0.5 text-[11px] font-bold text-rose-300 ring-1 ring-rose-400/25';
 
       const kcUnit = ok ? tl / kc : 0;
       const mPrice = gb / 100;
@@ -1024,8 +969,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
       document.querySelectorAll('.kc-preset').forEach(b => {
         const active = Number(b.dataset.kc) === kc;
         b.className = active
-          ? 'kc-preset mono rounded-lg bg-gradient-to-r from-amber-300 to-orange-400 px-2.5 py-1 text-[11px] font-black text-slate-950 glow-amber'
-          : 'kc-preset mono rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-bold text-slate-300 transition hover:border-amber-400/60 hover:text-amber-200';
+          ? 'kc-preset mono rounded-xl bg-gradient-to-r from-amber-300 to-orange-400 px-3 py-1.5 text-[11px] font-black text-slate-950 glow-amber'
+          : 'kc-preset mono rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-bold text-slate-300 transition hover:border-amber-400/60 hover:text-amber-200';
       });
 
       const netM = (coins * (1 - tax / 100)) / 1_000_000;
@@ -1099,14 +1044,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
       EVENTS.forEach(ev => {
         const displayName = t().eventNames[ev.id] || ev.name;
         const card = document.createElement('div');
-        card.className = 'rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5';
+        card.className = 'panel-surface rounded-2xl px-4 py-3.5 transition hover:border-cyan-400/30';
         const slots = ev.times.map(tSlot => {
           const key = `${ev.id}_${tSlot}`, on = !!state.active[key];
           return `
             <button type="button" role="switch" aria-checked="${on}" data-key="${key}"
               class="alarm-toggle mono flex items-center gap-2.5 rounded-xl border px-3 py-1.5 text-sm font-bold transition ${
                 on
-                  ? 'border-amber-400/60 bg-amber-400/15 text-amber-200'
+                  ? 'border-amber-400/60 bg-amber-400/15 text-amber-200 shadow-[0_0_16px_-8px_rgba(251,191,36,0.75)]'
                   : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/25'
               }">
               <span class="font-extrabold text-white">${tSlot}</span>
@@ -1118,9 +1063,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
           `;
         }).join('');
         card.innerHTML = `
-          <div class="mb-2 flex items-center justify-between">
+          <div class="mb-2.5 flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="rounded bg-cyan-400/15 px-2 py-0.5 text-xs font-black text-cyan-300">${ev.tag}</span>
+              <span class="rounded-lg bg-cyan-400/15 px-2.5 py-0.5 text-[11px] font-black tracking-wide text-cyan-300 ring-1 ring-cyan-400/25">${ev.tag}</span>
               <span class="text-sm font-extrabold text-white">${displayName}</span>
             </div>
           </div>
@@ -1183,8 +1128,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
     };
     const setTab = mode => {
       authMode = mode;
-      $('tabLogin').className = mode === 'login' ? 'rounded-lg bg-amber-400 px-3 py-1 text-xs font-extrabold text-slate-950' : 'rounded-lg px-3 py-1 text-xs font-bold text-slate-300';
-      $('tabRegister').className = mode === 'register' ? 'rounded-lg bg-cyan-400 px-3 py-1 text-xs font-extrabold text-slate-950' : 'rounded-lg px-3 py-1 text-xs font-bold text-slate-300';
+      $('tabLogin').className = mode === 'login' ? 'rounded-lg bg-amber-400 px-3.5 py-1.5 text-xs font-black text-slate-950' : 'rounded-lg px-3.5 py-1.5 text-xs font-bold text-slate-300';
+      $('tabRegister').className = mode === 'register' ? 'rounded-lg bg-cyan-400 px-3.5 py-1.5 text-xs font-black text-slate-950' : 'rounded-lg px-3.5 py-1.5 text-xs font-bold text-slate-300';
       $('authSubmitBtn').textContent = mode === 'login' ? t().loginSubmit : t().registerSubmit;
       clearAuthMessages();
     };
@@ -1192,8 +1137,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
       const label = state.user?.user_metadata?.username || state.user?.email?.split('@')[0];
       $('loginBtn').textContent = label ? `${label} · ${t().logoutSuffix}` : t().loginRegister;
       $('loginBtn').className = label
-        ? 'rounded-xl border border-emerald-400/50 bg-emerald-500/20 px-3.5 py-1.5 text-xs font-extrabold text-emerald-200'
-        : 'rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-3.5 py-1.5 text-xs font-extrabold text-slate-950 transition hover:brightness-110';
+        ? 'rounded-xl border border-emerald-400/50 bg-emerald-500/20 px-3.5 py-1.5 text-xs font-extrabold text-emerald-200 transition hover:bg-emerald-500/30'
+        : 'rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-3.5 py-1.5 text-xs font-black text-slate-950 shadow-[0_6px_20px_-8px_rgba(251,191,36,0.85)] transition hover:brightness-110 active:scale-[0.98]';
     };
     const closeModal = () => { $('authModal').classList.add('hidden'); $('authModal').classList.remove('flex'); };
 
@@ -1479,7 +1424,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 
         head.innerHTML = `
           <tr>
-            <th rowspan="2" class="sticky left-0 z-30 min-w-[172px] border-r border-white/10 bg-slate-900 px-4 py-3 text-xs font-extrabold text-slate-200 whitespace-nowrap">
+            <th rowspan="2" class="sticky left-0 z-30 min-w-[172px] border-r border-white/10 bg-slate-900/95 px-4 py-3 text-xs font-extrabold text-slate-200 whitespace-nowrap">
               ${lp.siteServerHeader}
             </th>
             ${cols.map(srv => {
@@ -1488,7 +1433,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
               return `
                 <th colspan="2" class="border-l border-white/10 px-3 py-2.5 text-center text-xs sm:text-sm font-black whitespace-nowrap ${isActive ? 'bg-amber-400/15 text-amber-300' : 'text-cyan-300'}">
                   ${srv}
-                  ${isNew ? '<span class="ml-1 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-300">NEW</span>' : ''}
+                  ${isNew ? '<span class="ml-1 rounded-md bg-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-300 ring-1 ring-emerald-400/25">NEW</span>' : ''}
                 </th>
               `;
             }).join('')}
@@ -1518,8 +1463,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
             : `<span class="inline-flex items-center">${labelHtml}</span>`;
 
           return `
-            <tr class="transition-colors hover:bg-white/[0.03]">
-              <td class="sticky left-0 z-10 border-r border-white/10 bg-slate-950/95 px-4 py-2.5 sm:py-3 text-sm font-bold text-white whitespace-nowrap">
+            <tr class="transition-colors hover:bg-white/[0.04]">
+              <td class="sticky left-0 z-10 border-r border-white/10 bg-[#080d1a]/95 px-4 py-2.5 sm:py-3 text-sm font-bold text-white whitespace-nowrap">
                 ${siteCell}
               </td>
               ${cols.map(srv => {
@@ -1533,11 +1478,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
                 const isActive = srv === activeServer;
 
                 return `
-                  <td data-srv="${srv}" class="cursor-pointer border-l border-white/10 px-2.5 py-2.5 sm:py-3 text-center text-sm whitespace-nowrap mono ${
-                    isMinSell ? 'bg-emerald-500/20 font-black text-emerald-300' : (isActive ? 'bg-amber-400/[0.05] text-slate-100' : 'text-slate-300')
+                  <td data-srv="${srv}" class="cursor-pointer border-l border-white/10 px-2.5 py-2.5 sm:py-3 text-center text-sm whitespace-nowrap mono transition hover:bg-white/[0.06] ${
+                    isMinSell ? 'bg-emerald-500/20 font-black text-emerald-300 shadow-[inset_0_0_0_1px_rgba(52,211,153,0.35)]' : (isActive ? 'bg-amber-400/[0.05] text-slate-100' : 'text-slate-300')
                   }">${sellValid ? sell : '-'}</td>
-                  <td data-srv="${srv}" class="cursor-pointer px-2.5 py-2.5 sm:py-3 text-center text-sm whitespace-nowrap mono ${
-                    isMaxBuy ? 'bg-rose-500/20 font-black text-rose-300' : (isActive ? 'bg-amber-400/[0.05] text-amber-200' : 'text-amber-300/85')
+                  <td data-srv="${srv}" class="cursor-pointer px-2.5 py-2.5 sm:py-3 text-center text-sm whitespace-nowrap mono transition hover:bg-white/[0.06] ${
+                    isMaxBuy ? 'bg-rose-500/20 font-black text-rose-300 shadow-[inset_0_0_0_1px_rgba(251,113,133,0.35)]' : (isActive ? 'bg-amber-400/[0.05] text-amber-200' : 'text-amber-300/85')
                   }">${buyValid ? buy : '-'}</td>
                 `;
               }).join('')}
@@ -1636,9 +1581,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
         btn.addEventListener('click', () => {
           activeFilter = btn.getAttribute('data-filter') || 'all';
           document.querySelectorAll('.gb-filter-btn').forEach(b => {
-            b.className = 'gb-filter-btn rounded-lg bg-slate-900/80 px-2.5 py-1 text-[11px] font-bold text-slate-300 ring-1 ring-white/10';
+            b.className = 'gb-filter-btn rounded-lg bg-slate-900/80 px-3 py-1.5 text-[11px] font-bold text-slate-300 ring-1 ring-white/10 transition hover:text-white';
           });
-          btn.className = 'gb-filter-btn rounded-lg bg-amber-400/20 px-2.5 py-1 text-[11px] font-bold text-amber-300 ring-1 ring-amber-400/40';
+          btn.className = 'gb-filter-btn rounded-lg bg-amber-400/20 px-3 py-1.5 text-[11px] font-extrabold text-amber-300 ring-1 ring-amber-400/40 transition';
           renderMatrix(activeServer);
         });
       });
